@@ -3,7 +3,7 @@ function menu(force){head.classList.toggle('open',force??!head.classList.contain
 head.onclick=e=>{if(e.target.closest('a'))menu(false)}
 function scrollEffects(){
  head.classList.toggle('solid',scrollY>45)
- if(!motion.matches&&scrollY<innerHeight*1.5){
+ if(scene&&!motion.matches&&scrollY<innerHeight*1.5){
  scene.style.transform='translateY('+scrollY*.27+'px)'
  $('h1').style.transform='translateY('+scrollY*.13+'px)'
  $('h1').style.opacity=Math.max(0,1-scrollY/innerHeight*1.75)
@@ -112,13 +112,13 @@ function plan(){
  })
 }
 function downloadTrip(){
- let t=tours[trip.route],lines=['ANDAMAN TOURS & TRAVELS',t?t[0]:'Custom shortlist','Arrival: '+(trip.date||'Flexible'),'Travellers: '+trip.people,'']
+ let t=tours[trip.route],lines=['GST TOUR & TRAVELS',t?t[0]:'Custom shortlist','Arrival: '+(trip.date||'Flexible'),'Travellers: '+trip.people,'']
  if(t)t[3].forEach((d,i)=>{let label='Day '+(i+1);if(trip.date){let date=new Date(trip.date+'T12:00:00');date.setDate(date.getDate()+i);label+=' · '+date.toLocaleDateString('en-IN',{dateStyle:'medium'})}lines.push(label,d,'')})
  if(trip.saved.length)lines.push('SAVED PLACES — check connections separately','')
  trip.saved.forEach(i=>{let p=places[i];lines.push(p[0]+' · '+p[2],p[4],p[5],p[6],'')})
  lines.push('No reservations included. Confirm local access and ferry services.','https://dss.andamannicobar.gov.in/','https://tourism.andamannicobar.gov.in/')
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='Andaman-itinerary.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
-function sources(){show(()=>panel.innerHTML=`<h2>Sources & photography</h2><p>The opening landscape is an AI illustration inspired by Havelock. Each destination guide links to its visitor information and original image source. Regional views are marked in the guide. Photographs belong to their respective owners.</p><p>Tourism and travel information</p>${gov}<br>${dss}<br>${link('https://northmiddle.andaman.nic.in/tourist-places/','North & Middle Andaman district')}<br>${link('https://southandaman.nic.in/tourist-places/','South Andaman district')}<p>History and background</p>${link('https://censusindia.gov.in/nada/index.php/catalog/1435/download/4512/DH_2011_3500_PART_B_DCHB_ANDAMAN_NICOBAR_ISLANDS.pdf','Census of India · District handbook')}<br>${link('https://artculture.andamannicobar.gov.in/heritagestructure','Directorate of Art & Culture')}<br>${link('https://ddm.andamannicobar.gov.in/earthquake','Directorate of Disaster Management')}<br>${link('https://www.pib.gov.in/PressReleasePage.aspx?PRID=2054647','Naming of Sri Vijaya Puram')}`)}
+function sources(){show(()=>panel.innerHTML=`<h2>Sources & photography</h2><p>The island maps on the home page and the Destinations page are simplified from Natural Earth coastline data and are not for navigation. Each destination guide links to its visitor information and original image source. Regional views are marked in the guide. Photographs belong to their respective owners.</p><p>Tourism and travel information</p>${gov}<br>${dss}<br>${link('https://northmiddle.andaman.nic.in/tourist-places/','North & Middle Andaman district')}<br>${link('https://southandaman.nic.in/tourist-places/','South Andaman district')}<p>History and background</p>${link('https://censusindia.gov.in/nada/index.php/catalog/1435/download/4512/DH_2011_3500_PART_B_DCHB_ANDAMAN_NICOBAR_ISLANDS.pdf','Census of India · District handbook')}<br>${link('https://artculture.andamannicobar.gov.in/heritagestructure','Directorate of Art & Culture')}<br>${link('https://ddm.andamannicobar.gov.in/earthquake','Directorate of Disaster Management')}<br>${link('https://www.pib.gov.in/PressReleasePage.aspx?PRID=2054647','Naming of Sri Vijaya Puram')}`)}
 const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal');io.unobserve(e.target)}}),{threshold:.07})
 document.querySelectorAll('.card,article,.block h2,.expcopy').forEach(el=>io.observe(el))

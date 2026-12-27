@@ -1,0 +1,96 @@
+/* Shared by the pages with stamps: destinations, the six islands and all the places. The palette is at the top of style.css.
+   The first blocks say which colour each kind of place and each island has. */
+.poster{--paper:var(--cream);--hand:Brush,cursive}
+/* The colour of a stamp tells the kind of place */
+.coast{--tint:var(--sea);--on-tint:var(--ink)}
+.nature{--tint:var(--gold);--on-tint:var(--ink)}
+.heritage{--tint:var(--deep);--on-tint:var(--cream)}
+.adventure{--tint:var(--button);--on-tint:var(--cream)}
+/* The islands: background, words, big name, land, then the shallow water from far to near.
+   If a background changes from pale to dark, change 'light' or 'dark' in templates/atlas.py too and rebuild */
+.r1{--bg:var(--gold);--on:var(--ink);--name:var(--button);--land:var(--coral);--g1:color-mix(in oklab,var(--gold) 62%,var(--cream));--g2:color-mix(in oklab,var(--gold) 24%,var(--cream));--g3:var(--cream);--near:color-mix(in oklab,var(--coral) 24%,var(--gold))}
+.r2{--bg:var(--deep);--on:var(--cream);--name:var(--gold);--land:var(--gold);--g1:color-mix(in oklab,var(--deep) 82%,var(--button));--g2:color-mix(in oklab,var(--deep) 52%,var(--button));--g3:var(--button);--near:color-mix(in oklab,var(--deep) 62%,var(--ink))}
+.r3{--bg:var(--sea);--on:var(--ink);--name:var(--deep);--land:var(--button);--g1:color-mix(in oklab,var(--sea) 52%,var(--gold));--g2:var(--gold);--g3:var(--cream);--near:color-mix(in oklab,var(--coral) 34%,var(--gold))}
+.r4{--bg:var(--button);--on:var(--cream);--name:var(--cream);--land:var(--gold);--g1:color-mix(in oklab,var(--button) 80%,var(--deep));--g2:color-mix(in oklab,var(--button) 46%,var(--deep));--g3:var(--deep);--near:color-mix(in oklab,var(--button) 62%,var(--deep))}
+.r5{--bg:var(--ink);--on:var(--cream);--name:var(--sea);--land:var(--coral);--g1:color-mix(in oklab,var(--ink) 66%,var(--deep));--g2:color-mix(in oklab,var(--ink) 22%,var(--deep));--g3:color-mix(in oklab,var(--deep) 62%,var(--button));--near:color-mix(in oklab,var(--ink) 52%,var(--deep))}
+.r6{--bg:color-mix(in oklab,var(--coral) 36%,var(--gold));--on:var(--ink);--name:var(--ink);--land:var(--button);--g1:color-mix(in oklab,var(--bg) 58%,var(--gold));--g2:var(--gold);--g3:var(--cream);--near:color-mix(in oklab,var(--coral) 58%,var(--gold))}
+
+.defs{position:absolute;width:0;height:0}
+.poster [data-tone=paper]{--fill:var(--button);--on-fill:var(--cream);--press:var(--ink);--on-press:var(--cream);--ring:var(--ink)}
+.poster header.away:not(.open):not(:focus-within) .brand{translate:0 -240%}
+@media(max-aspect-ratio:1/1),(max-width:760px),(max-height:540px){.poster header.solid:not([data-tone=dark]):not(.open) #plan{box-shadow:none}}
+/* A pale line keeps the red trip button in sight where the page behind it is red */
+.poster header:not([data-tone=dark]):not(.open) #plan{box-shadow:0 0 0 3px var(--paper)}
+.isle-art{overflow:visible}
+.ring{fill:none;stroke-linejoin:round}.ring.g1{stroke:var(--g1)}.ring.g2{stroke:var(--g2)}.ring.g3{stroke:var(--g3)}
+.others{fill:var(--near)}.it{fill:var(--land);stroke:var(--land);stroke-linejoin:round;stroke-width:3}
+
+/* --- A stamp. Everything on it is measured in --s, the distance between two holes: 16 wide, 19 high */
+.stamps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--cols),calc(var(--s)*16));grid-auto-rows:calc(var(--s)*19);grid-auto-flow:dense}
+.stamp,.token{--r:calc(var(--s)*.29);
+ -webkit-mask:radial-gradient(circle closest-side,#0000 var(--r),#000 calc(var(--r) + .7px)) calc(var(--s)*-.5) calc(var(--s)*-.5)/var(--s) var(--s),linear-gradient(#000 0 0) 50%/calc(100% - 2.4*var(--r)) calc(100% - 2.4*var(--r)) no-repeat;
+ mask:radial-gradient(circle closest-side,#0000 var(--r),#000 calc(var(--r) + .7px)) calc(var(--s)*-.5) calc(var(--s)*-.5)/var(--s) var(--s),linear-gradient(#000 0 0) 50%/calc(100% - 2.4*var(--r)) calc(100% - 2.4*var(--r)) no-repeat}
+.stamp{position:relative;padding:calc(var(--s)*.92);background:var(--paper);color:var(--on-tint)}
+.stamp a{position:relative;display:flex;flex-direction:column;height:100%;background:var(--tint);overflow:hidden}
+.photo{position:relative;height:calc(var(--s)*10.4);overflow:hidden;flex:none}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .6s cubic-bezier(.2,.7,.2,1)}
+.stamp a:hover img{scale:1.06}
+.stamp b{font:900 calc(var(--s)*1.68)/.98 var(--display);padding:calc(var(--s)*.62) calc(var(--s)*.7) 0;text-wrap:balance}
+.stamp:not(.big,.wide) b.long{font-size:calc(var(--s)*1.44)}.stamp:not(.big,.wide) b.longer{font-size:calc(var(--s)*1.22)}
+.town{margin-top:auto;padding:0 calc(var(--s)*.7) calc(var(--s)*.58);font-size:max(12px,calc(var(--s)*.84));line-height:1.25;font-weight:600}
+.kind{position:absolute;left:0;top:0;display:flex;align-items:center;gap:.4em;background:var(--tint);color:var(--on-tint);font-size:max(11.5px,calc(var(--s)*.8));font-weight:700;line-height:1;padding:.55em .75em .55em .6em;border-radius:0 0 .7em 0}
+.poster main .kind svg{width:1.25em;height:1.25em}
+.regional{position:absolute;right:0;bottom:0;background:var(--paper);color:var(--ink);font-size:max(11.5px,calc(var(--s)*.76));font-weight:600;line-height:1;padding:.5em .7em;border-radius:.6em 0 0 0}
+.about{display:none}
+.tear{position:absolute;top:calc(var(--s)*1.4);right:calc(var(--s)*1.4);display:grid;place-items:center;width:max(44px,calc(var(--s)*2.1));height:max(44px,calc(var(--s)*2.1));border-radius:50%;background:var(--paper);color:var(--ink);transition:background .2s,color .2s,scale .2s}
+.tear:hover{background:var(--ink);color:var(--cream);scale:1.08}
+.tear i{width:42%;height:42%;background:linear-gradient(currentColor 0 0) 50%/100% 3px no-repeat,linear-gradient(currentColor 0 0) 50%/3px 100% no-repeat}
+.tear span{display:none}
+.stamp a:focus-visible,.tear:focus-visible{outline-offset:-5px;outline-width:4px}
+.stamp.heritage a:focus-visible,.stamp.adventure a:focus-visible{outline-color:var(--cream)}
+
+/* Big and wide stamps on a sheet */
+.stamp.big{grid-column:span 2;grid-row:span 2}.stamp.wide{grid-column:span 2}
+.stamp.big .photo{height:auto;flex:1;min-height:0}.stamp.big b{font-size:calc(var(--s)*3.1);line-height:.95;padding:calc(var(--s)*1.1) calc(var(--s)*1.2) 0}
+.stamp.big .town,.stamp.wide .town{margin-top:.5em;font-size:max(12.5px,calc(var(--s)*.95))}.stamp.big .town{padding-inline:calc(var(--s)*1.2)}
+.stamp.big .about{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;flex:none;margin:.6em calc(var(--s)*1.2) calc(var(--s)*1.1);font-size:max(13px,calc(var(--s)*.98));line-height:1.45}
+.stamp.big .kind{font-size:calc(var(--s)*1.05)}
+.stamp.wide a{display:grid;grid-template-columns:55% 1fr;grid-template-rows:auto auto 1fr;align-content:start}
+.stamp.wide .photo{grid-row:1/-1;height:100%}.stamp.wide b{font-size:calc(var(--s)*2.25);line-height:.95;padding-top:max(calc(var(--s)*3.9),calc(48px + var(--s)*.5))}
+/* Pointing at + starts to tear the stamp off */
+.stamp{transition:rotate .25s,translate .25s}
+@media(hover:hover){.stamp:not(.out):has(.tear:hover){z-index:2;rotate:1.8deg;translate:calc(var(--s)*.25) calc(var(--s)*-.35)}}
+
+/* The hole a torn stamp leaves */
+.stamp.out{-webkit-mask:none;mask:none;background:var(--bg);color:var(--on)}
+.stamp.out a{background:none;justify-content:center;align-items:center;text-align:center;gap:.4em;padding-bottom:calc(var(--s)*3.6)}
+.stamp.out :is(.photo,.kind,.about,.regional){display:none}
+.stamp.out b{padding:0!important}.stamp.out .town{margin:0;padding:0}
+.stamp.wide.out a{display:flex}
+.stamp.out .tear,.stamp.wide.out .tear{top:auto;bottom:calc(var(--s)*2.2);right:auto;left:50%;translate:-50% 0;width:max-content;padding:0 1.2em;border-radius:99px;background:none;color:inherit;box-shadow:inset 0 0 0 2px;font-weight:700;font-size:max(13px,calc(var(--s)*.86))}
+.stamp.out .tear:hover,.stamp.wide.out .tear:hover{background:var(--on);color:var(--bg)}
+.stamp.out .tear i{display:none}.stamp.out .tear span{display:inline}
+.stamp.back{animation:back .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes back{from{scale:1.3;rotate:-5deg;opacity:0}}
+/* A stamp in the air: --s, size and place are set by stamps.js */
+.fly{position:fixed;z-index:9;margin:0;list-style:none;pointer-events:none;will-change:transform}
+.fly .tear{display:none}
+.postmark{position:absolute;z-index:4;color:var(--ink);opacity:.86;overflow:visible}
+.postmark text{fill:currentColor;font-family:DM,sans-serif}
+
+/* --- The islands stay in reach at the bottom of the screen */
+.dock{position:fixed;z-index:4;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));translate:-50% 0;display:flex;border:3px solid var(--paper);border-radius:4px;background:var(--paper);box-shadow:0 0 0 2px var(--ink);transition:transform .45s cubic-bezier(.3,0,.1,1),visibility 0s .45s;transform:translateY(calc(100% + 40px));visibility:hidden}
+.dock.on{transform:none;visibility:visible;transition-delay:0s}
+.dock a{display:grid;place-items:center;height:46px;padding:0 1.15em;background:var(--bg);color:var(--on);font:900 1.22rem/1 var(--display);transition:translate .3s cubic-bezier(.2,1.5,.4,1),padding .3s}
+.dock a+a{border-left:3px dotted var(--paper)}
+.dock a[aria-current]{translate:0 -9px;box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink);z-index:1;border-color:transparent}
+.dock a:hover{padding-inline:1.45em}
+@media(max-width:699px) and (max-aspect-ratio:3/2){
+ .dock{left:10px;right:10px;translate:none;bottom:calc(10px + env(safe-area-inset-bottom))}
+ .dock a{flex:auto;padding:0 .3em;font-size:clamp(.92rem,4.1vw,1.2rem)}.dock a:hover{padding-inline:.3em}
+}
+@media(min-width:1900px){.dock a{font-size:1.15vw;height:2.5em}}
+@media(max-height:540px) and (min-aspect-ratio:3/2){
+ .dock{left:auto;right:var(--edge);translate:none;bottom:8px}.dock a{height:38px;font-size:1rem;padding:0 .75em}.dock a:hover{padding-inline:.75em}
+ .tear{padding:4px;background-clip:content-box}
+}

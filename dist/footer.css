@@ -1,0 +1,43 @@
+/* The end of every page (templates/footer.py): links on land, a ferry, and the six islands in the sea */
+.poster footer{--side:max(var(--edge),20px);--sea-in:var(--button);display:block;position:relative;z-index:2;padding:0;background:var(--deep);color:var(--cream);font-size:clamp(1rem,.94rem + .3vw,1.32rem);line-height:1.5;font-weight:500;overflow:clip}
+.poster footer svg{stroke:none;fill:currentColor}
+.poster footer :is(ul,p){margin:0;padding:0;list-style:none}
+.poster footer .f-white{fill:#fff}.poster footer .f-cream{fill:var(--cream)}.poster footer .f-gold{fill:var(--gold)}.poster footer .f-coral{fill:var(--coral)}.poster footer .f-ink{fill:var(--ink)}
+.foot-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.2fr) auto;gap:3em clamp(32px,6vw,150px);align-items:start;padding:clamp(52px,7vw,150px) var(--side) 0}
+.poster footer .brand{display:block;width:max-content;max-width:100%;margin:0;font-size:1em;--logo-leaf:var(--gold);--logo-tail:#e9a48f}
+.poster footer .brand svg{display:block;width:clamp(230px,21vw,520px);height:auto}
+.foot-hello p{max-width:25em;margin:1.5em 0 1.4em!important}.foot-reach{display:flex;flex-wrap:wrap;gap:12px}
+.poster footer :is(a,button):focus-visible{outline:3px solid var(--cream);outline-offset:4px;border-radius:6px}.poster footer .btn:focus-visible{border-radius:99px}
+.foot-pages ul{display:grid;grid-template-columns:auto auto;grid-template-rows:repeat(3,auto);grid-auto-flow:column;justify-content:start;gap:.1em clamp(26px,3.4vw,90px)}
+.poster footer .foot-pages{display:block;position:static;padding:0;background:none}
+.poster footer .foot-pages a{display:inline-flex;align-items:center;min-height:44px;padding:.1em 0;font:900 clamp(1.7rem,2.75vw,4.3rem)/1.05 var(--display);color:var(--gold);text-decoration:none;transition:color .2s,translate .25s}
+.poster footer .foot-pages a:hover,.poster footer .foot-pages [aria-current]{color:var(--cream)}.poster footer .foot-pages a:hover{translate:.18em 0;text-decoration:none}
+.foot-extra button{min-height:44px;padding:.25em 0;font:inherit;font-weight:700;color:inherit;text-align:left;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em;transition:text-underline-offset .25s}.foot-extra button:hover{text-underline-offset:.45em}
+/* the harbour */
+.foot-harbour{position:relative;margin-top:clamp(10px,2vw,40px)}
+.foot-shore{display:block;width:100%;height:clamp(150px,17vw,400px)}.poster footer .foot-far{fill:color-mix(in oklab,var(--deep) 70%,var(--ink))}.poster footer .foot-near{fill:var(--ink)}
+.foot-sea{--h:clamp(12px,1.5vw,32px)}
+.poster footer .foot-sea{display:block;position:relative;z-index:1;padding:calc(var(--h) + 1vw) var(--side) max(22px,env(safe-area-inset-bottom));background:var(--sea-in)}
+.foot-sea:before,.foot-sea:after{content:'';position:absolute;left:0;right:calc(var(--h)*-8);bottom:calc(100% - 1px);height:var(--h);background:var(--sea-in);--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5C10 5 10 0 20 0S30 5 40 5 50 10 60 10 70 5 80 5V11H0Z'/%3E%3C/svg%3E") 0 0/calc(var(--h)*8) 100% repeat-x;-webkit-mask:var(--wave);mask:var(--wave)}
+.foot-sea:before{z-index:-1;bottom:calc(100% + var(--h)*.35);height:calc(var(--h)*1.2);background:var(--coral);-webkit-mask-position:calc(var(--h)*3) 0;mask-position:calc(var(--h)*3) 0;opacity:.75}
+.poster footer .foot-sea ul{display:flex;justify-content:space-between;gap:1vw}
+.poster footer .foot-sea a{display:block;padding:.3em 0;color:var(--cream);text-decoration:none;font-weight:600;transition:translate .3s cubic-bezier(.2,1.4,.4,1),color .2s}
+.foot-sea b{display:block;font:900 clamp(2.2rem,4.7vw,8rem)/.9 var(--display);letter-spacing:.005em}
+.poster footer .foot-sea a:is(:hover,[aria-current]){color:var(--gold);text-decoration:none}.poster footer .foot-sea a:hover{translate:0 -6px}
+.foot-sea p{margin-top:1.8em!important;font-size:.92em}
+.foot-ferry{position:absolute;z-index:0;left:0;top:clamp(150px,17vw,400px);width:clamp(118px,13vw,330px);translate:calc(var(--x,30vw) - 50%) calc(-100% + clamp(2px,.5vw,12px))}
+.foot-ferry svg{display:block;width:100%;height:auto}
+.live .foot-ferry{transition:translate var(--time,1.6s) cubic-bezier(.45,.05,.25,1)}.live .foot-ferry svg{transition:scale .3s;animation:foot-bob 4s ease-in-out infinite alternate}.foot-ferry.back svg{scale:-1 1}
+.live .foot-sea:after{animation:foot-drift 9s linear infinite}
+@keyframes foot-bob{from{translate:0 1px;rotate:-.8deg}to{translate:0 -3px;rotate:.8deg}}
+@keyframes foot-drift{to{translate:calc(var(--h)*-8) 0}}
+.poster footer:not(.near-by) .foot-ferry svg,.poster footer:not(.near-by) .foot-sea:after{animation-play-state:paused}
+@media(max-width:1000px){.foot-top{grid-template-columns:minmax(0,1fr) auto}.foot-hello{grid-column:1/-1}}
+@media(max-width:700px){
+ .foot-top{gap:2em 24px;padding-top:56px}.poster footer .brand svg{width:min(74vw,290px)}
+ .foot-reach .btn{flex:1 1 auto}
+ .poster footer .foot-sea ul{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:.5em 14px}
+ .poster footer .foot-sea a{min-height:44px}.foot-sea b{font-size:clamp(1.6rem,10vw,3.6rem)}
+}
+@media(max-width:520px){.foot-top{grid-template-columns:minmax(0,1fr)}.foot-pages ul{gap:.1em clamp(20px,8vw,34px)}.poster footer .foot-pages a{font-size:clamp(1.65rem,8vw,2rem)}.foot-extra{display:flex;flex-wrap:wrap;gap:0 26px}}
+.poster footer nav a:after{content:none}

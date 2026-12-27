@@ -1,5 +1,4 @@
 function refresh(){
- if($('#planner'))renderPlan()
  const add=$('#add'),use=$('#use')
  if(add){
   let i=Number(add.dataset.id)

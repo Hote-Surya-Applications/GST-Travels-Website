@@ -1,0 +1,90 @@
+/* The page of one trip: a long drawn landscape that moves sideways. The palette is at the top of style.css, header and buttons in poster.css.
+   --low is the height of the ground. panorama.js moves the strip and the vehicles and mixes the colours of day and night. */
+.panorama{--low:21svh;--ride:10svh;--sky:var(--gold);--far:var(--sea);--water:color-mix(in oklab,var(--coral) 42%,var(--sea));background:var(--gold)}
+.panorama .defs{position:absolute;width:0;height:0}
+.drive{position:relative;color:var(--ink);background:var(--sky);--ring:var(--ink)}
+/* only tells the header if it is day or night. A small element of its own, so that the landscape is not restyled each time */
+.hour{position:absolute;inset:0;visibility:hidden}
+.drive ol{display:contents;list-style:none}
+.poster h1{margin:0;padding:0;text-shadow:none;animation:none;color:var(--deep);font:900 1rem/.8 var(--display);text-transform:uppercase}
+.panorama .c-button{fill:var(--button)}
+.poster h1 b{display:block}.poster h1 i{display:block;font-style:normal;white-space:nowrap}
+.poster h1 .wide,.poster h1 .tall{font-size:min(var(--maxw)/var(--w),var(--maxh)/var(--n)/.8)}.poster h1 .tall{display:none}
+.hello{--maxw:64vw;--maxh:38svh}.poster main .hello .sum{font-size:1.25em;font-weight:600;max-width:30em;margin:1em 0 1.2em}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.sign{background:var(--cream);color:var(--ink);border-radius:18px}
+.words{padding:1.5em 1.7em 1.6em}.poster main .words h2,.poster main .last h2{color:var(--deep);font-size:min(3.6em,7svh);margin:.08em 0 .3em}.words .nth{font:900 1.7em/1 var(--display);color:var(--button)}.words p:last-child{font-size:1.08em}
+.shot{display:block;padding:10px 10px 0;transition:background .25s,color .25s}.pic{position:relative;display:block;overflow:hidden;border-radius:11px}.pic img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .6s}.shot:hover img{scale:1.05}
+.shot b{display:grid;align-items:center;min-height:2.3em;padding:.35em .3em;font:900 1.35em/1 var(--display);text-wrap:balance}.shot:hover{background:var(--deep);color:var(--cream)}
+.regional{position:absolute;left:8px;bottom:8px;padding:.25em .7em;border-radius:99px;background:var(--cream);color:var(--ink);font-size:.8rem;font-weight:700}
+.poster main .prop{display:block;flex:none}.stay p{font-weight:700}
+.last{padding:1.8em 2em 2em}.last p{font-size:1.15em}.last p b,.fee b{font-family:var(--display);font-weight:900}.last p b{font-size:1.8em;line-height:1.2;color:var(--button)}.last .acts{margin-top:1.3em}
+.stars{display:none}
+
+/* --- The moving landscape */
+.live .drive .pin{background:var(--sky)}
+.live .strip{left:0;top:0;bottom:var(--bar);display:flex;will-change:transform;z-index:2}
+.live .seg{display:flex;flex:none;height:100%}
+.live .gap{display:block;flex:none;width:max(62svh,46vw)}
+.live .ground{position:relative;display:flex;flex:none;align-items:flex-end;gap:7svh;padding:0 6svh;height:100%}
+.live .ground:before{content:"";position:absolute;z-index:-2;inset:auto -1px calc(-1*var(--bar)) -1px;height:calc(var(--low) + var(--bar));background:var(--deep)}
+.live .ground:after{content:"";position:absolute;z-index:-1;inset:auto 0 calc(var(--low) - 4.4svh) 0;height:5px;background:repeating-linear-gradient(90deg,var(--gold) 0 5svh,transparent 0 9svh);opacity:.75}
+.live .cl{padding-left:24svh}.live .cl:before{border-top-left-radius:26svh 100%}.live .cl:after{left:22svh}
+.live .cr{padding-right:26svh}.live .cr:before{border-top-right-radius:26svh 100%}.live .cr:after{right:22svh}
+.poster main .prop{height:calc(var(--h)*1svh);width:calc(var(--h)*1svh*var(--r))}
+.live .poster main .prop{margin-bottom:calc(var(--low) - 2px)}
+.live .sign{position:relative;flex:none;margin-bottom:calc(var(--low) + var(--ride) + 2.4svh)}
+.live .sign:before{content:"";position:absolute;z-index:-1;top:60%;bottom:calc(-1*var(--ride) - 3svh);left:14%;right:14%;border:solid var(--ink);border-width:0 1.3svh}
+.live .words{width:clamp(20rem,60svh,40rem)}.live .shot{width:min(58svh,44vw)}.live .pic{height:min(35svh,29vw)}
+.live .shot:nth-of-type(even){margin-bottom:calc(var(--low) + var(--ride) + 6svh)}
+.live .stay{position:relative;margin:0 13svh 0 9svh}.clouds{display:none}.live .clouds{display:block;left:0;top:0;width:0;height:0;will-change:transform;z-index:0}.poster main .clouds svg{position:absolute;height:calc(var(--c)*1svh);width:auto;fill:var(--cream)}.live .stay p{position:absolute;left:50%;translate:-50% 0;bottom:calc(var(--low) + 28svh);white-space:nowrap;padding:.5em 1.1em;border-radius:12px;background:var(--ink);color:var(--gold);font:900 1.5em/1 var(--display);box-shadow:0 0 0 4px var(--gold)}
+.live .start .ground{padding:0 0 0 var(--edge);gap:8vw}.live .hello{width:calc(100vw - 2*var(--edge));margin-bottom:calc(var(--low) + 5svh)}
+.live .finish .ground{width:calc(100vw + 46svh);gap:0;justify-content:space-between;padding-right:calc(50vw - min(24rem,42vw))}
+.live .last{width:min(48rem,84vw)}
+.poster main .hills{position:absolute;left:0;bottom:calc(var(--bar) + var(--low) - 3svh);height:30svh;width:330svh;min-width:0;fill:var(--far);will-change:transform;z-index:0}
+.drive .sea{display:none}.live .drive .sea{display:block;left:0;right:0;bottom:0;height:calc(var(--bar) + var(--low) - 2.4svh);background:var(--water);z-index:1}
+.poster main .waves{position:absolute;left:0;bottom:calc(100% - 1px);height:1.8svh;width:240svh;min-width:200vw;fill:var(--water);will-change:transform}
+.live .stars{display:block;inset:0 0 40% 0}.stars i{position:absolute;width:5px;height:5px;rotate:45deg;background:var(--gold)}
+.rides{display:none}.live .rides{display:block;left:0;bottom:calc(var(--bar) + var(--low) - 3.4svh);z-index:3;width:0;height:0;pointer-events:none}
+.poster main .ride{position:absolute;left:0;bottom:0;height:calc(var(--ride)*1.12);will-change:transform;transform-origin:50% 100%}.poster main .plane{height:calc(var(--ride)*1.75)}.poster main .ferry{height:calc(var(--ride)*1.45);bottom:-1svh}
+.wheel{transform-box:fill-box;transform-origin:center}.live .far :is(.prop,img){visibility:hidden}
+/* the days */
+.miles{color:var(--cream);--ring:var(--cream)}.miles div{display:flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:99px;background:var(--ink)}
+.miles a{display:grid;place-items:center;min-width:44px;height:44px;padding:0 .7em;border-radius:99px;font-weight:700}.miles a:hover{background:var(--deep)}.miles [aria-current]{background:var(--gold);color:var(--ink)}.miles a:focus-visible{outline-offset:-4px}
+.live .miles{left:50%;translate:-50% 0;bottom:calc(var(--bar) + 2.6svh);z-index:4}.live .miles div{flex-wrap:nowrap}
+
+/* --- Without movement: a normal list of days */
+html:not(.live) .drive .pin{height:auto;min-height:0;overflow:visible}html:not(.live) .drive .pin>*{position:static}html:not(.live) .drive .pin>.hills,html:not(.live) .prop,html:not(.live) .gap{display:none}
+html:not(.live) .start{padding:17svh var(--edge) 9svh}html:not(.live) .seg:not(.start){padding:0 var(--edge) 9svh;display:flex;flex-wrap:wrap;gap:24px}html:not(.live) .seg:not(.start) .ground{display:contents}
+html:not(.live) .words{flex:1 1 24rem}html:not(.live) .shot{flex:0 1 20rem}html:not(.live) .pic{aspect-ratio:4/3}html:not(.live) .stay{flex:0 0 100%}html:not(.live) .seg{scroll-margin-top:20px}
+html:not(.live) .miles{padding:0 var(--edge) 9svh}html:not(.live) .miles div{border-radius:26px;width:fit-content}html:not(.live) .last{flex:1}
+
+/* --- Price, map, next trip */
+.cost{position:relative;z-index:1;background:var(--ink);color:var(--cream);padding:15svh var(--edge);display:grid;grid-template-columns:1.25fr 1fr;gap:4vw 6vw;align-items:center}
+.poster main .cost h2{color:var(--gold);font-size:var(--lg)}.poster main .fee{font-size:1.2em;margin:.7em 0 1.2em}.fee b{font-size:1.9em;color:var(--gold)}
+.cost dl{margin:0}.cost dl div{display:grid;grid-template-columns:8.5em 1fr;gap:1em;padding:.85em 0;border-top:2px solid color-mix(in oklab,var(--cream) 18%,transparent)}.cost dt{font-weight:700;color:var(--gold)}.cost dd{margin:0}
+.poster main .terms{font-size:.92em;margin:1.1em 0 1.8em}
+.poster main .mapbox{width:100%;height:auto;max-height:76svh;overflow:hidden;border-radius:24px;fill:none}.isles{fill:var(--deep)}.sea-way{stroke:var(--gold);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.spot{stroke:var(--cream);stroke-width:20;stroke-linecap:round}.mapbox text{fill:var(--cream);font:700 29px DM,sans-serif;paint-order:stroke;stroke:var(--ink);stroke-width:8;stroke-linejoin:round}
+.onward{position:relative;z-index:1;display:grid;justify-items:center;gap:.6em;padding:13svh var(--edge) 14svh;text-align:center;background:var(--sea);color:var(--ink);font-weight:700;font-size:1.15em;transition:background .35s,color .35s;--ring:var(--ink)}
+.onward b{font:900 var(--xl)/.86 var(--display);text-transform:uppercase;color:var(--deep);text-wrap:balance;transition:color .35s}.onward:hover{background:var(--button);color:var(--cream)}.onward:hover b{color:var(--cream)}.onward:focus-visible{outline-offset:-8px!important}
+
+@media(max-aspect-ratio:1/1),(max-width:760px) and (max-aspect-ratio:3/2){
+ .panorama{--low:22svh;--ride:8svh}
+ .hello{--maxw:calc(100vw - 2*var(--edge));--maxh:36svh}.poster h1 .wide{display:none}.poster h1 .tall{display:block}
+ .live .hello{align-self:flex-start;margin:calc(76px + 2svh) 0 0}.poster main .hello .sum{font-size:1.08em;margin:.9em 0 1em}
+ .words{padding:1.2em 1.3em 1.3em}.poster main .words h2,.poster main .last h2{font-size:min(9.6vw,5.4svh)}.words p:last-child{font-size:1.02em}
+ .live .words{width:min(86vw,34rem)}.live .shot{width:min(78vw,46svh)}.live .pic{height:min(62vw,36svh)}.live .sign{margin-bottom:calc(var(--low) + var(--ride) + 5svh)}.live .sign:before{bottom:calc(-1*var(--ride) - 6svh)}.live .stay{margin:0 6svh 0 4svh}
+ .live .ground{gap:5svh;padding:0 7vw}.live .cl{padding-left:16svh}.live .cr{padding-right:18svh}.live .gap{width:90vw}
+ .live .cl:before{border-top-left-radius:16svh 100%}.live .cr:before{border-top-right-radius:16svh 100%}.live .cl:after{left:14svh}.live .cr:after{right:14svh}
+ .poster main .prop{--s:.92svh;height:calc(var(--h)*var(--s));width:calc(var(--h)*var(--s)*var(--r))}.live .stay p{bottom:calc(var(--low) + 26svh);font-size:1.25em}
+ .live .finish .ground{padding-right:8vw;width:calc(100vw + 60svh)}.last{padding:1.4em}
+ .poster main .hills{height:20svh}.live .miles{left:10px;right:10px;translate:none}.live .miles div{justify-content:space-between;gap:0;max-width:34rem;margin:auto}.live .miles a{flex:1 1 0;min-width:0;padding:0;font-size:.95rem}.live .miles a:is(:first-child,:last-child){flex-grow:1.5}
+ .cost{grid-template-columns:1fr;padding-block:11svh}.cost dl div{grid-template-columns:6.2em 1fr}.mapbox text{font-size:36px}
+}
+@media(max-height:760px) and (min-aspect-ratio:3/2){.hello{--maxh:32svh}.live .hello{margin-bottom:calc(var(--low) + 3svh)}}
+@media(max-height:540px) and (min-aspect-ratio:3/2){
+ .panorama{--low:20svh;--ride:10svh}.miles a{height:32px;min-width:36px}.live .miles{bottom:calc(var(--bar) + 1svh)}
+ .words{padding:.9em 1.2em 1em}.live .words{width:min(56vw,29rem)}.poster main .words h2,.poster main .last h2{font-size:1.9rem}.words .nth{font-size:1.2em}.shot b{font-size:1.1em}.live .stay p{font-size:1.1em}
+ .hello{--maxh:27svh;--maxw:56vw}.poster main .hello .sum{font-size:1.05em;margin:.7em 0 .8em}.live .hello{margin-bottom:calc(var(--low) + 3svh)}.last{padding:1em 1.4em}.live .sign{margin-bottom:calc(var(--low) + var(--ride) + 1svh)}.last .acts{margin-top:.7em}
+ .cost{padding-block:60px}
+}

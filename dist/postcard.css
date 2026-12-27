@@ -1,0 +1,126 @@
+/* The page of a place: a postcard that turns over, three neighbours on the map of the island, and the next place.
+   The palette is at the top of style.css, header and buttons in poster.css, kinds, islands and stamps in stamps.css. */
+/* What each kind does with the big name: letters, their edge, the shade, and the quiet pattern behind the card */
+.turn,.next{background:var(--tint);color:var(--on-tint);--type:var(--button);--rim:var(--cream);--shade:var(--deep);--print:color-mix(in oklab,var(--tint) 74%,var(--cream))}
+.nature{--type:var(--deep);--shade:var(--ink)}
+.heritage{--type:var(--gold);--rim:var(--ink);--shade:var(--ink);--print:color-mix(in oklab,var(--tint) 84%,var(--ink))}
+.adventure{--type:var(--cream);--rim:var(--ink);--shade:var(--ink);--print:color-mix(in oklab,var(--tint) 84%,var(--deep))}
+.turn,.next{position:relative;overflow:clip}
+.live .turn{height:370vh;height:370lvh}
+.live .near{height:220vh;height:220lvh}
+.face{inset:0}.face>*{position:absolute}
+.pattern{inset:-6% calc(-6% - var(--size)) -6% -6%;background:var(--print);will-change:transform;-webkit-mask:var(--tile) 0 50%/var(--size);mask:var(--tile) 0 50%/var(--size)}
+/* it drifts by one tile, so the loop has no seam */
+.live .pattern{animation:drifting 46s linear infinite}
+@keyframes drifting{to{translate:calc(var(--size)*-1) 0}}
+
+.coast{--size:16vw;--tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Cpath d='M-40 50q20-40 40 0t40 0 40 0 40 0 40 0 40 0' fill='none' stroke='%23000' stroke-width='15'/%3E%3C/svg%3E")}
+.nature{--size:19vw;--tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 170'%3E%3Cg id='a'%3E%3Cpath d='M82 8C30 6 4 30 7 66L1 85l9 4 7-14C58 82 84 54 82 8Z'/%3E%3C/g%3E%3Cpath transform='translate(182 84) scale(-1 1)' d='M82 8C30 6 4 30 7 66L1 85l9 4 7-14C58 82 84 54 82 8Z'/%3E%3C/svg%3E")}
+.heritage{--size:15vw;--tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 170'%3E%3Cpath d='M12 170V75a63 63 0 0 1 126 0v95h-34V78a29 29 0 0 0-58 0v92Z'/%3E%3C/svg%3E")}
+.adventure{--size:20vw;--tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 110'%3E%3Cpath d='M-10 96 50 22l50 62 50-62 60 74' fill='none' stroke='%23000' stroke-width='17'/%3E%3C/svg%3E")}
+
+/* --- The picture side. --f runs from 0 (the first screen) to 1 (the whole photo), --g turns the card */
+.picture{--v:min(84vw,calc((100svh - 150px)*var(--ratio)),calc(var(--own)*2.1));--x:18vw;--y:-7svh;--k:.7;--tilt:4deg;
+ left:50%;top:calc(50% + 26px);width:var(--v);aspect-ratio:var(--ratio);margin-left:calc(var(--v)/-2);margin-top:calc(var(--v)/var(--ratio)/-2);
+ background:var(--paper);padding:clamp(8px,.8vw,18px);box-shadow:0 clamp(6px,.7vw,16px) 0 color-mix(in oklab,var(--tint) 72%,var(--ink));will-change:transform;
+ transform:perspective(2200px) translate(calc(var(--x)*(1 - var(--f,0))),calc(var(--y)*(1 - var(--f,0)))) rotate(calc(var(--tilt)*(1 - var(--f,0)))) scale(calc((var(--k) + (1 - var(--k))*var(--f,0))*var(--grow,1))) rotateY(calc(var(--g,0)*90deg))}
+.picture img{display:block;width:100%;height:100%;object-fit:cover}
+.name{left:var(--edge);bottom:calc(var(--bar) + 15svh);font:900 1em/.8 var(--display);text-transform:uppercase;letter-spacing:.014em;color:var(--type);
+ font-size:min(calc((100vw - 2*var(--edge))/var(--w)),calc(54svh/(.8*var(--n))))}
+.name span,.name small{display:block;white-space:nowrap;will-change:transform;-webkit-text-stroke:.05em var(--rim);paint-order:stroke fill;
+ text-shadow:.012em .012em 0 var(--shade),.024em .024em 0 var(--shade),.036em .036em 0 var(--shade),.048em .048em 0 var(--shade),.06em .06em 0 var(--shade)}
+.name small{font-size:.3em;margin-top:.35em}
+.tall{display:none}
+.sign{left:var(--edge);right:var(--edge);bottom:calc(var(--bar) + 4svh);display:flex;align-items:center;justify-content:space-between;gap:20px;will-change:transform}
+.place{display:flex;align-items:center;gap:.6em;font:400 clamp(1.5rem,min(2.3vw,4.2svh),3.2rem)/1.1 var(--hand)}
+.place .kind{position:static;border-radius:99px;background:var(--type);color:var(--rim);font:700 max(15px,.52em)/1 DM,sans-serif;padding:.75em 1.1em .75em .9em}
+.heritage .place .kind,.adventure .place .kind{color:var(--ink)}
+
+/* --- The written side: message left, stamp and address right */
+.message{--b:min(90vw,calc((100svh - 118px)*1.5));--u:calc(var(--b)/100);left:50%;top:calc(50% + 26px);width:var(--b);min-height:calc(var(--b)/1.5);margin-left:calc(var(--b)/-2);
+ display:grid;grid-template-columns:55fr 45fr;grid-template-rows:1fr auto;background:var(--paper);color:var(--ink);padding:calc(var(--u)*3.4);font-size:max(15px,calc(var(--u)*1.72));
+ --fill:var(--button);--on-fill:var(--cream);--press:var(--ink);--on-press:var(--cream);--ring:var(--ink);box-shadow:0 clamp(6px,.7vw,16px) 0 color-mix(in oklab,var(--tint) 72%,var(--ink));will-change:transform;
+ transform:translateY(calc(-50% + var(--up,0px))) perspective(2200px) rotateY(calc((var(--g,0) - 2)*90deg)) scale(var(--grow,1))}
+.write{padding-right:calc(var(--u)*3.4);display:flex;flex-direction:column;align-items:flex-start}
+.message .kind{position:static;border-radius:99px;font-size:.86em;padding:.6em 1em .6em .8em}
+.opening{font:900 calc(var(--u)*var(--big))/1.02 var(--display);color:var(--button);margin-top:calc(var(--u)*2)!important;text-wrap:balance!important}
+.body{margin-top:calc(var(--u)*1.4)!important}
+.ps{margin-top:auto;padding-top:calc(var(--u)*2)}
+.poster main .ps h2{font:800 1em/1.3 DM,sans-serif;letter-spacing:0}
+.ps p{font:400 calc(var(--u)*2.5)/1.2 var(--hand);color:var(--deep);margin-top:.3em!important}
+.send{border-left:3px dotted color-mix(in oklab,var(--ink) 34%,var(--paper));padding-left:calc(var(--u)*3.4);display:flex;flex-direction:column}
+.post{position:relative;align-self:flex-end;--s:calc(var(--u)*1.26);width:calc(var(--s)*16);height:calc(var(--s)*19)}
+.post .stamp{position:absolute;inset:0;rotate:2.5deg}
+.post{filter:drop-shadow(0 0 .8px color-mix(in srgb,var(--ink) 75%,#0000))}
+.poster main .post .postmark{width:calc(var(--s)*23);height:auto;left:calc(var(--s)*-15);top:calc(var(--s)*3);rotate:-7deg;pointer-events:none}
+.hole{position:absolute;inset:0;border:2px dashed color-mix(in oklab,var(--ink) 45%,var(--paper));display:grid;place-items:center;text-align:center;font-weight:700}
+.post.out .stamp{visibility:hidden}
+address{font:400 calc(var(--u)*3.3)/1.05 var(--hand);color:var(--deep);margin-top:calc(var(--u)*1.6)}
+address>*{display:block;border-bottom:2px solid var(--ink);padding:calc(var(--u)*.75) 0 calc(var(--u)*.35)}
+address a:hover{color:var(--button)}
+.message .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:calc(var(--u)*2.2)}
+.links{display:flex;flex-wrap:wrap;gap:0 1.6em;margin-top:calc(var(--u)*1)!important}
+.credit{grid-column:1/-1;font-size:.86em;margin-top:calc(var(--u)*1.6)!important}
+.credit a{display:inline-block;text-decoration:underline;text-underline-offset:.25em;margin-right:.7em}
+
+/* --- The neighbours: three postcards next to the map of the island */
+.near{position:relative;background:var(--bg);color:var(--on)}
+.near .pin{overflow:clip}
+.map{left:19.5%;top:52%;height:calc(76%*var(--high));aspect-ratio:var(--wide);translate:-50% -50%}
+.poster main .map .isle-art{position:absolute;inset:0;width:100%;height:100%}
+.poster main .spot{text-wrap:nowrap}
+.spot{position:absolute;margin:0;background:var(--paper);color:var(--ink);border-radius:99px;font-weight:700;line-height:1;padding:.6em .95em .6em 2.1em;translate:-1.1em -50%}
+.spot:before{content:'';position:absolute;left:.62em;top:50%;width:.95em;height:.95em;border-radius:50%;translate:0 -50%;background:var(--button);box-shadow:inset 0 0 0 .22em var(--ink)}
+.near h2{color:var(--name)}
+.say{left:40%;right:var(--edge);top:max(100px,14svh)}
+.poster main .near h2{font-size:min(8.2vw,14.5svh)}.say .btn{margin-top:1.3em}
+.hand{list-style:none;margin:0;padding:0;left:40.5%;bottom:calc(var(--bar) + 9svh);display:flex;--w:min(19.4vw,33svh)}
+.hand li{width:var(--w);will-change:transform}.hand li+li{margin-left:calc(var(--w)*-.09)}
+.mini{display:block;background:var(--paper);color:var(--ink);padding:clamp(6px,.6vw,14px);box-shadow:0 clamp(4px,.4vw,10px) 0 color-mix(in oklab,var(--ink) 34%,#0000);transition:rotate .3s,translate .3s,scale .3s}
+.hand li:nth-child(1) .mini{rotate:-6deg}.hand li:nth-child(2) .mini{rotate:2.5deg;translate:0 -9%}.hand li:nth-child(3) .mini{rotate:7deg;translate:0 5%}
+.hand li:hover{z-index:1}.hand .mini:is(:hover,:focus-visible){rotate:0deg;scale:1.07}
+.quiet .mini{rotate:none!important;translate:none!important}
+.shot{display:block;position:relative;aspect-ratio:1.35;overflow:hidden}.shot img{display:block;width:100%;height:100%;object-fit:cover}.shot .kind{font-size:.78em}
+.mini b{display:block;font:900 1.55em/1 var(--display);padding:.45em .2em 0}.mini .long{font-size:1.25em}.from{display:block;padding:.2em .35em .3em;font-weight:600;font-size:.92em}
+.next .pin{display:block}
+/* A quiet place: nothing swings or drifts, and the tip is set in plain letters */
+.quiet .pattern{animation:none}.quiet .picture{--tilt:0deg}.quiet .post .stamp{rotate:none}
+.quiet .ps p{font:600 calc(var(--u)*1.72)/1.45 DM,sans-serif;color:inherit}
+/* Without motion both sides stand below each other */
+html:not(.live) .turn .pin{height:auto;overflow:visible}html:not(.live) .turn .face{position:relative;height:100svh;min-height:540px}
+html:not(.live) .message{position:relative;left:auto;top:auto;transform:none;margin:0 auto;translate:0 -2svh}html:not(.live) .turn{padding-bottom:6svh}
+
+/* Smaller screens: a tall photo, the message in one column with the address beside the stamp */
+@media(max-aspect-ratio:1/1),(max-width:760px) and (max-aspect-ratio:3/2){
+ .wide{display:none}.tall{display:block}
+ .picture{--shape:.8;--v:min(86vw,calc((100svh - 210px)*var(--shape)),calc(var(--own)*2.1));--x:4vw;--y:calc(-11svh - var(--bar)/2);--k:.9;--tilt:3.5deg;aspect-ratio:var(--shape);margin-top:calc(var(--v)/var(--shape)/-2)}
+ .name{bottom:calc(var(--bar) + 164px);font-size:min(calc((100vw - 2*var(--edge))/var(--w)),calc(40svh/(.8*var(--n))))}
+ .sign{bottom:calc(var(--bar) + 20px);flex-direction:column;align-items:flex-start;gap:14px}
+ .coast{--size:34vw}.nature{--size:42vw}.heritage{--size:32vw}.adventure{--size:44vw}
+ .message{--b:min(calc(100vw - 24px),760px);min-height:0;grid-template-columns:1fr auto;grid-template-rows:auto;padding:calc(var(--u)*5);font-size:max(15.5px,calc(var(--u)*2.7));column-gap:calc(var(--u)*5)}
+ .write,.send{display:contents}.message>*>*,.credit{grid-column:1/-1}
+ .message .write .kind{grid-area:1/1;align-self:start;justify-self:start}
+ .message address{grid-area:1/1;align-self:end;margin:0;font-size:max(20px,calc(var(--u)*5))}address>*{padding:calc(var(--u)*1.7) 0 calc(var(--u)*.5)}
+ .message .post{grid-area:1/2;justify-self:end;--s:max(8.3px,calc(var(--u)*2.15))}
+ .poster main .post .postmark{width:calc(var(--s)*16);left:calc(var(--s)*-5.5);top:calc(var(--s)*9.6)}
+ .opening{font-size:max(25px,calc(var(--u)*var(--big)*1.7));margin-top:calc(var(--u)*4.5)!important}.body{margin-top:.7em!important}
+ .ps{padding-top:calc(var(--u)*3.4)}.ps p{font-size:max(20px,calc(var(--u)*5))}.quiet .ps p{font-size:1em}
+ .message .acts{margin-top:calc(var(--u)*4)}.links{margin-top:.5em!important}.credit{margin-top:.6em!important}
+ .say{left:var(--edge);right:var(--edge);top:calc(62px + 3svh)}.poster main .near h2{font-size:min(15.5vw,7.6svh);width:min-content}.say .btn{margin-top:.8em;min-height:46px}
+ .map{left:93%;top:25%;height:calc(38%*var(--high))}.r3 .map,.r4 .map{left:98%}.r6 .map{left:86%}
+ .hole{place-items:start center;padding-top:1.7em}.credit a{padding:.7em 0}.spot{padding:0;width:26px;height:26px;overflow:hidden;color:#0000;translate:-50% -50%}.spot:before{left:0;width:100%;height:100%;box-shadow:inset 0 0 0 6px var(--ink)}
+ .hand{left:var(--edge);right:var(--edge);bottom:calc(var(--bar) + 4svh);display:grid;gap:1.6svh;--w:auto}.hand li+li{margin:0}
+ .mini{display:grid;grid-template-columns:44% 1fr;grid-template-rows:1fr auto;column-gap:.7em}.shot{grid-row:1/-1;aspect-ratio:auto;height:min(13.4svh,19svh - 45px,34vw)}.mini b{align-self:end;padding:0}.mini .long{font-size:1.2em}.from{padding:.3em 0 .5em}
+ .hand li:nth-child(1) .mini{rotate:-2deg}.hand li:nth-child(2) .mini{rotate:1.6deg;translate:none}.hand li:nth-child(3) .mini{rotate:-1deg;translate:none}
+}
+@media(max-width:350px){.place{font-size:1.15rem}.mini b{font-size:1.25em}.mini .long{font-size:1.05em}}
+/* Wide, short windows: the heading takes one line, so the cards have room */
+@media(max-height:790px) and (min-aspect-ratio:3/2){.poster main .near h2{font-size:min(5.5vw,12svh);white-space:nowrap}.say .btn{margin-top:1em}.hand{--w:min(19.4vw,38svh)}}
+/* Phones on their side: the written side is wider than the screen is high, and moves up while you read */
+@media(max-height:540px) and (min-aspect-ratio:3/2){
+ .message{--b:min(88vw,780px);font-size:14.5px}
+ .name{bottom:calc(var(--bar) + 20svh)}.say{top:58px}.say .btn{margin-top:.6em;min-height:38px;padding-block:.3em}
+ .hand{bottom:calc(var(--bar) + 5svh);--w:min(19vw,38svh)}.mini b{font-size:1.2em}.mini .long{font-size:1em;padding-top:.4em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.from{font-size:.85em}
+}
+/* Very large screens: the words grow with the screen */
+@media(min-width:1900px){.postcard main{font-size:1.1vw}.postcard main .btn{min-height:2.7em}}

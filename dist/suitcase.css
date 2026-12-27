@@ -1,0 +1,152 @@
+/* The planner page: a suitcase that opens on the packed places, luggage tags, the days and the card to send.
+   The palette is at the top of style.css, header and buttons in poster.css, stamps and island colours in stamps.css. */
+.suitcase{--peach:var(--sea);--in:color-mix(in oklab,var(--deep) 62%,var(--ink))}
+.poster main .small{font-size:max(13.5px,.82em)}
+.fact{display:block;font-weight:700}.fact span{display:block;font-size:.9em}
+.poster .fact :is(input,select){width:100%;height:1.9em;margin:.1em 0 0;padding:0 .1em;border:0;border-bottom:3px solid;border-radius:0;font:900 var(--big)/1.2 var(--display);background-color:transparent;color:inherit;cursor:pointer;color-scheme:light}
+
+/* --- The suitcase. --u is 1% of its width; suitcase.js moves the lid (--lid turns it) and the bag */
+.case{background:var(--sea);color:var(--ink);--big:var(--md)}
+.live .case{height:330vh;height:330lvh}
+.case .pin{--high:max(96px,17svh);--cw:min(50vw,47svh*1.62);--ch:calc(var(--cw)/1.62);--u:calc(var(--cw)/100);--foot:calc(var(--bar) + var(--high) + 2.6svh)}
+.poster .case h1{left:0;right:0;top:max(70px,9.5svh);margin:0;padding:0;text-align:center;font:900 min(15.6vw,31svh)/.8 var(--display);letter-spacing:.004em;text-transform:uppercase;color:var(--deep);text-shadow:none;animation:none}
+.floor{left:0;right:0;bottom:0;height:calc(var(--bar) + var(--high) + 7svh);background:var(--gold)}
+.bag{left:calc(50% - var(--cw)/2);bottom:var(--foot);width:var(--cw);height:var(--ch);transform-origin:50% 50%}
+.trunk,.lid,.outer,.inner,.lining{position:absolute;inset:0;border-radius:calc(var(--u)*4.5)}
+.trunk{inset:calc(var(--u)*-1.3) 0 0;background:var(--deep)}
+.trunk:before{content:'';position:absolute;left:3%;right:3%;bottom:calc(var(--u)*-4.6);height:calc(var(--u)*3);border-radius:50%;background:color-mix(in oklab,var(--ink) 22%,var(--gold))}
+.lining{inset:calc(var(--u)*2.6) calc(var(--u)*2) calc(var(--u)*2);background:var(--in);border-radius:calc(var(--u)*3);overflow:hidden}
+.handle{position:absolute;left:37%;width:26%;height:calc(var(--u)*10);bottom:calc(100% - var(--u));border:calc(var(--u)*2.5) solid var(--ink);border-bottom:0;border-radius:calc(var(--u)*4.5) calc(var(--u)*4.5) 0 0}
+.wheel{position:absolute;top:calc(100% - var(--u));left:9%;width:calc(var(--u)*7);height:calc(var(--u)*3.6);border-radius:0 0 calc(var(--u)*2) calc(var(--u)*2);background:var(--ink)}.w2{left:auto;right:9%}
+.thing{position:absolute}.poster main .thing svg{display:block;width:100%;overflow:visible;fill:none}
+.poster main .inside{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;color:var(--gold);font:900 calc(var(--xl)*.86/var(--z,2.6))/.86 var(--display);padding:0 18%}
+.inside b{font-size:2em;line-height:.8}
+/* The lid is one flat layer above the case with its own perspective (suitcase.js). Shared 3D layers let iPhones draw the things in the case through the lid */
+.lid{transform-origin:50% 100%}
+.outer{background:repeating-linear-gradient(90deg,#0000 0 calc(var(--u)*3.4),color-mix(in oklab,var(--button) 86%,var(--deep)) 0 calc(var(--u)*3.8)) calc(var(--u)*1.5) 0,var(--button);overflow:hidden;box-shadow:inset 0 0 0 calc(var(--u)*.9) var(--deep)}
+.inner{display:none;background:var(--deep)}.inner i{position:absolute;inset:calc(var(--u)*2.4);border-radius:calc(var(--u)*3);background:var(--in);border:calc(var(--u)*.6) dashed color-mix(in oklab,var(--gold) 55%,var(--in))}
+.strap{position:absolute;top:0;bottom:0;width:7%;background:var(--deep)}.s1{left:15%}.s2{right:15%}
+.corner{position:absolute;width:calc(var(--u)*11);height:calc(var(--u)*11);background:var(--ink)}
+.k1{left:0;top:0;border-radius:0 0 100% 0}.k2{right:0;top:0;border-radius:0 0 0 100%}.k3{left:0;bottom:0;border-radius:0 100% 0 0}.k4{right:0;bottom:0;border-radius:100% 0 0 0}
+.latch{position:absolute;top:calc(var(--u)*-2.2);width:calc(var(--u)*8.5);height:calc(var(--u)*7.5);border-radius:calc(var(--u)*1.2);background:var(--gold);box-shadow:inset 0 0 0 calc(var(--u)*.8) var(--coral),0 calc(var(--u)*.5) 0 var(--ink);transform-origin:50% 0}.l1{left:14.3%}.l2{right:14.3%}
+.stuck{position:absolute;inset:0;--s:calc(var(--u)*1.24)}
+.stuck .stamp{position:absolute;left:var(--x);top:var(--y);width:calc(var(--s)*16);height:calc(var(--s)*19);rotate:var(--r);list-style:none}
+.face{display:flex;flex-direction:column;height:100%;background:var(--tint);overflow:hidden}
+.stuck .town{display:none}.stuck .stamp b{font-size:calc(var(--s)*1.9)}.stuck .stamp b.long{font-size:calc(var(--s)*1.6)}.stuck .stamp b.longer{font-size:calc(var(--s)*1.32)}
+.stuck .ghost{position:absolute;left:var(--x);top:var(--y);width:calc(var(--s)*15);height:calc(var(--s)*18);rotate:var(--r);border:calc(var(--u)*.45) dashed var(--gold);border-radius:calc(var(--u)*1);display:grid;place-items:center;text-align:center;color:var(--gold);font:900 calc(var(--u)*4.7)/1 var(--display);background:color-mix(in oklab,var(--button) 60%,var(--deep))}
+.stuck .extra{position:absolute;right:4%;top:44%;display:grid;place-items:center;width:calc(var(--u)*11);height:calc(var(--u)*11);border-radius:50%;background:var(--ink);color:var(--cream);font:900 calc(var(--u)*4.4)/1 var(--display);rotate:8deg}
+.palm{position:absolute;right:3.5%;bottom:5%;width:calc(var(--u)*15);rotate:12deg}.poster main .palm svg{display:block;width:100%}
+
+/* The label on the handle says which trip is chosen */
+.label-tag{--w:clamp(120px,calc(var(--cw)*.215),320px);left:calc(50% + var(--cw)*.105);bottom:calc(var(--foot) + var(--ch) + var(--cw)*.055);width:var(--w);translate:0 100%;padding:calc(var(--w)*.21) calc(var(--w)*.08) calc(var(--w)*.09);text-align:center;background:radial-gradient(circle at 50% calc(var(--w)*.11),var(--ink) calc(var(--w)*.045),#0000 calc(var(--w)*.05)),var(--paper);border-radius:calc(var(--w)*.2) calc(var(--w)*.2) calc(var(--w)*.05) calc(var(--w)*.05);box-shadow:0 0 0 3px var(--ink);transform-origin:50% 8%;transform:rotate(-7deg);color:var(--ink)}
+.label-tag b{display:block;font:900 calc(var(--w)*.155)/.95 var(--display);text-wrap:balance}.label-tag span{display:block;margin-top:.4em;font-size:max(12px,calc(var(--w)*.078));line-height:1.25;font-weight:600}
+.label-tag:hover{background-color:var(--gold)}
+.ask{left:0;right:0;bottom:0;height:calc(var(--bar) + var(--high));padding:0 var(--edge) var(--bar);display:flex;align-items:center;justify-content:center;gap:3vw}
+.ask .fact{width:min(17em,20vw)}.ask .fact+.fact{width:min(9em,10vw)}
+/* an empty date is a blank box on an iPhone */
+@supports(-webkit-touch-callout:none){.fact:has(.empty){position:relative}.fact:has(.empty):after{content:"Pick a date";position:absolute;left:.1em;bottom:0;font:900 var(--big)/1.9 var(--display);opacity:.75;white-space:nowrap;pointer-events:none}}
+/* the calendar button inside a date field takes the focus too */
+.poster .fact input:focus-within{outline:3px solid var(--ring);outline-offset:4px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+
+/* --- Packed places: one packing cube for each island */
+.packed{position:relative;background:var(--in);color:var(--cream);padding:4svh var(--edge) 18svh;text-align:center}
+.live .packed .count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html:not(.live) .packed{padding-top:16svh}.poster .packed h2{color:var(--gold)}
+.packed .hint{font-size:1.15em;margin-bottom:4svh;margin-top:1em}
+.cubes{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,1.6vw,34px);margin-bottom:5svh;--s:clamp(11.5px,.86vw,23px)}
+.cube{position:relative;background:var(--bg);color:var(--on);border-radius:clamp(18px,2vw,44px);padding:clamp(20px,2vw,44px);box-shadow:0 0 0 3px color-mix(in oklab,var(--gold) 40%,var(--in));max-width:100%;text-align:left}
+.cube:before{content:'';position:absolute;inset:clamp(7px,.6vw,14px);border:2px dashed;border-radius:inherit;opacity:.4;pointer-events:none}
+.poster main .cube h3{font-size:clamp(1.9rem,3vw,4.6rem);color:var(--name);margin:0 .1em .5em}.cube h3 small{font:600 1rem/1 DM,sans-serif;color:var(--on);margin-left:.5em;white-space:nowrap}
+.cube ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:calc(var(--s)*.8)}
+.cube .stamp{width:calc(var(--s)*16);height:calc(var(--s)*19)}
+.cube .stamp:not(.out) .tear i{rotate:45deg}
+.cube.none{--bg:#0000;--on:var(--gold);--name:var(--gold);box-shadow:none;text-align:center}.cube.none:before{opacity:1;inset:0}
+.none ul{justify-content:center;margin-top:1.4em}.none li{width:calc(var(--s)*13);height:calc(var(--s)*15);border:2px dashed;border-radius:8px;opacity:.5}
+.none p{max-width:26em}
+
+/* --- The trips are luggage tags on a rail. The colour tells the number of days, as on the island pages */
+.choose{position:relative;background:var(--paper);color:var(--ink);padding:17svh var(--edge) 15svh;overflow-x:clip;--cols:5}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:4vw;margin-bottom:7svh}
+.poster main .choose h2{color:var(--button);flex:none}.intro p{max-width:25em;font-size:1.1em}.intro .more{display:inline;padding:0}
+.tags{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:6svh clamp(12px,1.4vw,30px)}
+.cell{position:relative;display:flex}
+.cell:before{content:'';position:absolute;left:-60vw;right:-60vw;top:-4px;height:8px;background:var(--ink)}
+.hang{position:relative;flex:1;padding-top:clamp(34px,5svh,70px);display:flex;transform-origin:50% 0}
+.hang:before{content:'';position:absolute;left:50%;top:0;height:clamp(66px,calc(5svh + 34px),110px);width:3px;margin-left:-1.5px;background:var(--ink);z-index:1}
+.tag{--c:clamp(22px,2.3vw,52px);position:relative;flex:1;display:flex;flex-direction:column;padding:clamp(58px,4.6vw,104px) clamp(16px,1.4vw,32px) clamp(18px,1.5vw,34px);background:var(--gold);color:var(--ink);cursor:pointer;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,0 100%,0 var(--c));-webkit-mask:radial-gradient(circle at 50% 30px,#0000 9px,#000 9.7px);mask:radial-gradient(circle at 50% 30px,#0000 9px,#000 9.7px)}
+.tag.d5{background:var(--button);color:var(--cream)}.tag.d7{background:var(--sea)}.tag.mine{background:var(--ink);color:var(--cream)}
+.poster .tag input{position:absolute;width:1px;height:1px;opacity:0;padding:0;margin:0;left:50%;top:40%}
+.many{font-weight:700;display:flex;align-items:baseline;gap:.4em}.many b{font:900 clamp(4rem,6.4vw,10rem)/.78 var(--display);letter-spacing:-.02em}
+.tag .name{font:900 clamp(1.45rem,1.95vw,3rem)/.98 var(--display);margin:.65em 0 .35em;text-wrap:balance}
+.via{font-size:.92em;line-height:1.4;margin-bottom:1.3em}.cost{margin-top:auto;padding-top:.9em;border-top:2px solid;font-size:.92em;line-height:1.4}.cost b{font-size:1.25em}
+.chosen{position:absolute;right:-.2em;top:clamp(62px,5vw,112px);background:var(--ink);color:var(--cream);font:900 clamp(1.15rem,1.4vw,2.2rem)/1 var(--display);padding:.42em .8em .36em .7em;rotate:-5deg;scale:0;transition:scale .3s cubic-bezier(.3,1.6,.5,1)}
+.mine .chosen,.d5 .chosen{background:var(--gold);color:var(--ink)}
+.tag:after{content:'';position:absolute;inset:0;border:0 solid var(--ink);border-bottom-width:0;transition:border-width .2s;pointer-events:none}
+.tag:has(:checked):after{border-bottom-width:clamp(9px,.8vw,18px)}.tag.mine:has(:checked):after{border-color:var(--coral)}
+.tag :checked~.chosen{scale:1}
+.tag:has(:focus-visible):after{border-width:5px}.tag.mine:has(:focus-visible):after{border-color:var(--gold)}
+.tag{transition:translate .3s cubic-bezier(.2,1.4,.4,1)}
+@media(hover:hover){.tag:hover{translate:0 8px}}
+.tag:has(:checked){translate:0 14px}
+
+/* --- Day by day. A red line runs from photo to photo and a small suitcase rolls along it */
+.trek{position:relative;background:var(--gold);color:var(--ink);padding:17svh var(--edge) 16svh;overflow-x:clip}
+.plan-head{display:grid;grid-template-columns:1.25fr 1fr;gap:3vw 6vw;align-items:end;margin-bottom:13svh}
+.poster main .trek h2{color:var(--button)}.plan-head>p{font-size:1.15em}.plan-head .acts{grid-column:1/-1}
+.price{background:var(--paper);padding:1.5em 1.7em 1.1em;border-radius:6px;rotate:1.4deg}
+.price .sum{font:900 var(--md)/1 var(--display);color:var(--button);display:block;margin:.35em 0 .3em}
+.poster .price details{border:0;border-top:2px dashed var(--rule);margin-top:1em}.poster .price summary{padding:.8em 0 .5em;font-size:1em}.poster .price details p{padding:0 0 .8em;animation:none;font-size:.95em}
+.legs{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:clamp(90px,17svh,240px)}
+.poster main .road{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:none}
+.road path{stroke:var(--coral);stroke-width:7;stroke-linecap:round}.road path:first-child{stroke:color-mix(in oklab,var(--coral) 45%,var(--gold));stroke-dasharray:1 17}
+.leg{position:relative;display:grid;grid-template-columns:52fr 48fr;align-items:center;gap:5vw}
+.leg .shot{position:relative;margin:0;aspect-ratio:1.5;background:var(--paper);padding:clamp(8px,.8vw,18px);rotate:-2deg}.leg:nth-child(even) .shot{order:1;rotate:2deg}.leg:nth-child(even){grid-template-columns:48fr 52fr}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.leg .day{display:flex;align-items:baseline;gap:.35em;font-weight:700;font-size:1.1em}.leg .day b{font:900 clamp(5.4rem,11.5vw,17rem)/.76 var(--display);color:var(--button)}
+.poster main .leg h3{font-size:var(--lg);font-size:clamp(2rem,3.7vw,5.6rem);margin:.42em 0 .3em}.leg .words p{max-width:27em;font-size:1.1em}
+.leg .night{display:inline-block;margin-top:1em;font-weight:700}
+.roller{position:absolute;left:0;top:0;width:clamp(44px,4vw,84px);z-index:2;pointer-events:none}.poster main .roller svg{display:block;width:100%;overflow:visible;translate:-50% -72%}
+
+/* --- The card to send, lying on the closed suitcase */
+.send{position:relative;background:repeating-linear-gradient(90deg,#0000 0 3.4vw,color-mix(in oklab,var(--button) 88%,var(--deep)) 0 3.7vw),var(--button);color:var(--cream);padding:17svh var(--edge) 17svh;overflow-x:clip}
+.send .strap{width:6vw}.send .s1{left:9vw}.send .s2{right:9vw}
+.poster main .send h2{position:relative;text-align:center;margin-bottom:.4em}
+.form-card{position:relative;max-width:min(1180px,100%);margin:auto;background:var(--paper);color:var(--ink);border-radius:clamp(20px,3vw,56px) clamp(20px,3vw,56px) 8px 8px;display:grid;grid-template-columns:1.55fr 1fr;--fill:var(--button);--on-fill:var(--cream);--press:var(--ink);--on-press:var(--cream);--ring:var(--ink);--big:var(--md)}
+.facts,.ways{padding:clamp(24px,3.4vw,68px)}.facts{display:grid;grid-template-columns:1.5fr 1fr;gap:1.5em 2em;align-content:start}
+.answers{grid-column:1/-1;display:grid;gap:1.1em}.answers p span{display:block;font-weight:700;font-size:.9em}.answers p b{font:900 var(--md)/1.05 var(--display);display:block}
+.answers ul{margin:.3em 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.4em}.answers li{background:var(--gold);border-radius:99px;padding:.3em .85em;font-size:.92em;font-weight:600;line-height:1.3}
+.ways{border-left:4px dotted var(--rule);display:flex;flex-direction:column;gap:12px}.ways .btn[hidden]{display:none}.ways p:last-child{margin-top:auto}
+
+/* --- The chosen trip stays in sight while you look at the tags and the days */
+.tally{position:fixed;z-index:4;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,180%);visibility:hidden;transition:transform .45s cubic-bezier(.3,0,.1,1),visibility 0s .45s;display:flex;align-items:center;gap:1.4em;background:var(--ink);color:var(--cream);border-radius:99px;padding:7px 7px 7px 1.7em;box-shadow:0 0 0 3px var(--paper);--fill:var(--gold);--on-fill:var(--ink);--press:var(--white);--on-press:var(--ink);--ring:var(--coral)}
+.tally.on{transform:translate(-50%,0);visibility:visible;transition-delay:0s}
+.poster main .tally p{line-height:1.25;text-wrap:nowrap}.tally b{font:900 1.35em/1 var(--display)}.poster .tally .btn{white-space:nowrap}
+.tally span{display:block;font-size:.86em}
+
+@media(min-width:1181px){.cell:last-child{grid-column:span 2}}
+@media(max-width:1180px){.choose{--cols:3}}
+@media(max-aspect-ratio:1/1),(max-width:760px) and (max-aspect-ratio:3/2){
+ .case .pin{--high:max(206px,27svh);--cw:min(86vw,33svh*1.22,max(150px,100svh - 484px)*1.22);--ch:calc(var(--cw)/1.22)}
+ .poster .case h1{font-size:min(21.5vw,13svh,(100svh - 380px)*.29);line-height:.82;top:calc(66px + 2.4svh);left:0;right:0;max-width:5.4em;margin:0 auto}
+ .ask{flex-wrap:wrap;align-content:center;gap:1.6svh 24px;justify-content:flex-start}.ask .fact{width:auto;flex:1.6}.ask .fact+.fact{width:auto;flex:1}.ask .acts{width:100%}.ask .btn{flex:1;padding-inline:.6em}
+ .stuck{--s:calc(var(--u)*1.55)}.label-tag{--w:clamp(104px,calc(var(--cw)*.31),260px);left:calc(50% + var(--cw)*.14)}
+ .poster main .inside{padding:0 6%}
+ .cubes{--s:min(calc((100vw - 2*var(--edge) - 60px)/33),17px)}
+ .intro{display:block}.intro p{margin-top:1em!important}
+ .plan-head{grid-template-columns:1fr;margin-bottom:9svh}
+ .legs{padding-left:clamp(38px,9vw,90px);gap:9svh}.roller{width:clamp(32px,7vw,64px)}.leg,.leg:nth-child(even){grid-template-columns:1fr;gap:1.4em}.leg:nth-child(even) .shot{order:0}
+ .form-card{grid-template-columns:1fr}.ways{border-left:0;border-top:4px dotted var(--rule)}
+}
+@media(max-width:760px) and (max-aspect-ratio:3/2){
+ .choose{--cols:2}.tag{padding-inline:14px}.tag .name{font-size:1.4rem}.via,.cost{font-size:.88em}.cell:last-child:nth-child(odd){grid-column:1/-1}
+ .tally{left:10px;right:10px;transform:translateY(180%);justify-content:space-between;padding-left:1.3em;gap:.8em}.tally.on{transform:none}.tally p{min-width:0;overflow:hidden;text-overflow:ellipsis}.tally p *{overflow:hidden;text-overflow:ellipsis}.tally .btn{padding-inline:1.1em}
+}
+.shot .regional{right:clamp(8px,.8vw,18px);bottom:clamp(8px,.8vw,18px)}
+@media(min-width:600px) and (max-aspect-ratio:1/1){.cubes{--s:min(calc((100vw - 2*var(--edge) - 90px)/51),20px)}}
+@media(max-width:350px){.choose{--cols:1}.tags{gap:20px}}
+@media(max-height:540px) and (min-aspect-ratio:3/2){
+ .case .pin{--high:66px;--cw:min(44vw,43svh*1.62)}.poster .case h1{top:52px;font-size:min(14vw,34svh)}.ask .fact span{font-size:12px;line-height:1}.ask{--big:1.2rem}
+ .tally{bottom:8px}.tally .btn{min-height:40px}.trek,.choose,.send{padding-block:70px}
+}
+@media(min-width:1900px){.form-card{max-width:62vw}.tally{font-size:1.05em}}

@@ -1,0 +1,95 @@
+/* The Experiences page: a climb down from the summit to the reef. The palette is at the top of style.css,
+   header and buttons in poster.css. The drawings are made in templates/descent.py. */
+.descent{--skin:color-mix(in oklab,var(--ink) 34%,var(--sea));--water:color-mix(in oklab,var(--coral) 34%,var(--sea));--far:color-mix(in oklab,var(--coral) 46%,var(--sea));--h:var(--ink);--gap:clamp(110px,11vw,230px);--man:clamp(58px,min(7vw,13.5svh),150px)}
+.world{position:relative}
+/* --- The summit */
+.summit{position:relative;height:100vh;height:100svh;min-height:480px;background:var(--sea);color:var(--ink);--top:max(58svh,26.25vw + 15svh)}
+.poster .summit h1{position:absolute;left:0;right:0;top:max(76px,11svh);margin:0;padding:0;text-align:center;font:900 calc(min(91vw,41svh*var(--w))/var(--w))/.79 var(--display);letter-spacing:.014em;text-transform:uppercase;color:var(--deep);text-shadow:none;animation:none}
+.poster main .hill{position:absolute;left:0;bottom:-1px;width:100%;height:var(--top);fill:none}.poster main .hill.back{height:calc(var(--top) - 1svh)}
+.start{position:absolute;left:var(--edge);right:var(--edge);bottom:3.4svh;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.6svh;color:var(--cream);--fill:var(--gold);--on-fill:var(--ink);--press:var(--white);--on-press:var(--ink);--ring:var(--cream)}
+.start p{max-width:27em;font-size:1.12em}
+
+/* --- The zones */
+.zone{position:relative;background:var(--bg);color:var(--on);padding:24svh var(--edge) 26svh;min-height:130svh;display:grid;align-items:center;--rim:var(--gold)}
+.peak{--bg:var(--button);--on:var(--cream);--head:var(--gold);padding-top:14svh}
+.wood{--bg:var(--deep);--on:var(--cream);--head:var(--sea);--dusk:color-mix(in oklab,var(--deep) 70%,var(--ink));--rim:var(--coral)}
+.cavern{--bg:var(--ink);--on:var(--cream);--head:var(--gold);--rim:var(--deep);padding-top:32svh}
+.creek{--bg:var(--gold);--on:var(--ink);--head:var(--button);--dusk:color-mix(in oklab,var(--coral) 26%,var(--gold));--rim:var(--deep);padding:36svh var(--edge) 40svh}
+.shallow{--bg:var(--water);--on:var(--ink);--head:var(--deep);--rim:var(--deep)}
+.reef{--bg:var(--deep);--on:var(--cream);--head:var(--gold);--rim:var(--coral);padding-bottom:max(46svh,38vw)}
+/* the way down */
+.zone:after{content:'';position:absolute;left:50%;top:0;bottom:0;width:5px;margin-left:-2.5px;background:radial-gradient(circle,var(--head) 2.4px,#0000 2.9px) 50% 0/5px 19px;opacity:.75}
+.reef:after{bottom:30svh}
+.act{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:center}
+.zone:nth-of-type(odd) .shape{order:1}
+.shape{display:block;position:relative;aspect-ratio:1.18;background:var(--rim);width:100%;transition:scale .5s cubic-bezier(.2,.8,.2,1)}
+.shape:hover{scale:1.025}
+.shape span{position:absolute;inset:3.4%;overflow:hidden}.shape img{display:block;width:100%;height:112%;object-fit:cover}
+.peak :is(.shape,.shape span){clip-path:url(#f-peak)}.peak .shape span{inset:5.5% 4.5% 1.5%}
+.wood :is(.shape,.shape span){clip-path:url(#f-wood)}
+.cavern :is(.shape,.shape span){clip-path:url(#f-cavern)}
+.creek :is(.shape,.shape span){clip-path:url(#f-creek)}
+.shallow :is(.shape,.shape span){clip-path:url(#f-shallow)}.shallow .shape{aspect-ratio:1.42}.shallow .shape span{inset:6% 4.3%}
+.reef :is(.shape,.shape span){clip-path:url(#f-reef)}.reef .shape{aspect-ratio:1;width:min(100%,84svh);justify-self:center}
+.poster main .act h2{color:var(--head);font-size:clamp(2.6rem,min(5.4vw,11svh),8.4rem)}
+.act p{max-width:27em;margin:1.1em 0 0;font-size:1.12em}.poster main .act .words>p{margin-top:1em}.stops{font-weight:700}
+.poster main .view-note{font-size:max(13.5px,.82em);margin-top:1.2em!important}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.6em}.keep[hidden]{display:none}
+.keep.in{background:var(--on);color:var(--bg);box-shadow:none}
+.also{margin-top:2.6em}.poster main .also h3{font:700 1em/1.3 DM,sans-serif;letter-spacing:0}
+.also ul{list-style:none;margin:.8em 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.also a{display:flex;align-items:center;gap:.7em;min-height:56px;padding:5px 1.2em 5px 5px;border-radius:99px;background:var(--cream);color:var(--ink);font-weight:600;font-size:.95em;line-height:1.2;transition:background .2s}.also a:hover{background:var(--sea)}.shallow .also a:hover{background:var(--gold)}
+.also img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+
+/* --- Drawings between and behind the zones */
+.poster main .edge{position:absolute;left:50%;translate:-50% 0;width:max(100%,1000px);height:auto;pointer-events:none;fill:none;overflow:visible}
+.edge.up{bottom:calc(100% - 1px)}.edge.down{top:-1px}
+.edge.bed{bottom:-2px}
+.poster main .deco{position:absolute;pointer-events:none;fill:none}
+.poster main .leaves{width:min(34vw,560px);top:16%}.leaves.l{left:0}.leaves.r{right:0}
+.poster main .birds{width:min(44vw,760px);left:28%;top:3%;fill:var(--sea)}
+.poster main .grove{width:min(44vw,900px);bottom:0}.grove.l{left:0}.grove.r{right:0}
+.poster main .rays{inset:0;width:100%;height:100%}
+.poster main .shoal{width:min(46vw,780px);left:8%;top:5%}
+.poster main .one{width:clamp(130px,15vw,300px);left:9%;top:7%}.poster main .two{width:clamp(90px,10vw,200px);right:12%;bottom:30%}
+.finds{position:absolute;inset:0;pointer-events:none;background:color-mix(in oklab,var(--gold) 13%,var(--ink))}html:not(.live) .finds{background:none}.poster main .finds .deco{inset:0;width:100%;height:100%}
+/* bats and crystals show only where the lamp shines: --x and --y come from descent.js */
+.live .finds{-webkit-mask:radial-gradient(circle min(30vw,46svh) at var(--x,50%) var(--y,40%),#000 30%,#0000);mask:radial-gradient(circle min(30vw,46svh) at var(--x,50%) var(--y,40%),#000 30%,#0000)}
+.swim{animation:glide 9s ease-in-out infinite alternate}@keyframes glide{from{transform:translate(-3vw,6px)}to{transform:translate(4vw,-10px)}}
+
+/* --- The traveller stays in the middle of the screen while the islands go by */
+.guide{position:absolute;z-index:2;left:0;right:0;top:50svh;bottom:52svh;pointer-events:none;display:none}
+.live .guide{display:block}
+.figure{position:sticky;top:44svh;width:var(--man);aspect-ratio:.8;margin-left:calc(50% - var(--man)/2);filter:drop-shadow(2.5px 0 var(--cream)) drop-shadow(-2.5px 0 var(--cream)) drop-shadow(0 2.5px var(--cream)) drop-shadow(0 -2.5px var(--cream))}
+.poster main .figure svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;scale:0;opacity:0;transition:scale .35s cubic-bezier(.3,1.5,.5,1),opacity .15s}
+.poster main .figure svg.on{scale:1;opacity:1}
+.air{animation:air 2.4s ease-in infinite}@keyframes air{from{transform:translateY(14px);opacity:0}30%{opacity:1}to{transform:translateY(-34px);opacity:0}}
+
+/* --- How deep are you? */
+.poster .gauge{position:fixed;z-index:4;right:18px;top:50%;translate:0 -50%;display:none;flex-direction:column;align-items:stretch;gap:0;padding:8px;background:var(--ink);color:var(--cream);border-radius:22px;box-shadow:0 0 0 3px var(--cream);transform:translateX(160%);visibility:hidden;transition:transform .45s cubic-bezier(.3,0,.1,1),visibility 0s .45s;font-size:.95rem;--ring:var(--coral)}
+.poster .gauge.on{transform:none;visibility:visible;transition-delay:0s}
+.gauge a{display:flex;align-items:center;min-height:38px;padding:0 1em;border-radius:15px;font-weight:700;line-height:1}.gauge a:hover{text-decoration:none;background:var(--deep)}.gauge a[aria-current]{background:var(--gold);color:var(--ink)}
+@media(min-width:1100px) and (min-height:541px){.live .gauge{display:flex}.live .zone{padding-right:max(var(--edge),135px);padding-left:max(var(--edge),135px)}}
+
+.ashore{position:relative;background:var(--gold);color:var(--ink);padding:15svh var(--edge) 17svh;display:grid;grid-template-columns:1.25fr 1fr;gap:3vw 7vw;align-items:end}
+.poster main .ashore h2{color:var(--button);font-size:var(--lg)}.ashore p{font-size:1.12em}
+
+/* --- Phones: the way down runs along the left side */
+@media(max-aspect-ratio:1/1),(max-width:760px) and (max-aspect-ratio:3/2){
+ .descent{--man:clamp(54px,10vw,96px);--lane:calc(var(--man) + 26px)}
+ .poster .summit h1{font-size:min(calc(91vw/var(--w)),17svh);top:calc(76px + 5svh)}.summit{--top:62svh}
+ .start{gap:14px;bottom:5svh}
+ .zone,.creek{padding:20svh max(20px,var(--edge)) 20svh var(--lane);min-height:0}.cavern{padding-top:26svh}.creek{padding-top:30svh;padding-bottom:36svh}.reef{padding-bottom:max(40svh,60vw)}
+ .zone:after{left:calc(var(--lane)/2)}
+ html:not(.live) .zone{padding-left:max(20px,var(--edge))}html:not(.live) .zone:after{display:none}
+ .act{grid-template-columns:1fr;gap:4svh}.zone:nth-of-type(odd) .shape{order:0}
+ .poster main .act h2{font-size:clamp(2.2rem,10.4vw,5rem)}
+ .guide{bottom:46svh}.poster main .figure :is(.g-creek,.g-shallow,.g-reef).on{scale:.7}.figure{margin-left:calc(var(--lane)/2 - var(--man)/2)}
+ .poster main .grove{width:70vw}.grove.l{left:-22vw}.grove.r{right:-22vw}
+ .poster main .birds{width:70vw;left:24%}.poster main .shoal{width:76vw}
+ .live .finds{-webkit-mask-image:radial-gradient(circle 46vw at var(--x,50%) var(--y,40%),#000 30%,#0000);mask-image:radial-gradient(circle 46vw at var(--x,50%) var(--y,40%),#000 30%,#0000)}
+ .ashore{grid-template-columns:1fr}
+}
+@media(min-width:1900px){.poster .gauge{font-size:.72vw}.gauge a{min-height:2.7em}}
+@media(max-height:540px) and (min-aspect-ratio:3/2){.poster .summit h1{font-size:min(calc(91vw/var(--w)),26svh)}.summit{min-height:0}.start{bottom:8px;flex-direction:row;justify-content:center;gap:20px}.start p{max-width:27em}.poster .summit h1{top:60px}.ashore{padding-block:60px}}
+html:not(.live) .edge+.act{margin:0}

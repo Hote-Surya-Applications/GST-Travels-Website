@@ -1,0 +1,64 @@
+/* The History page: a cut trunk whose rings are the chapters. The palette is at the top of style.css, header and buttons in poster.css.
+   This page is quiet on purpose: dark red instead of bright red for the headings, slow movement, nothing that jumps. */
+.rings{--wood:var(--gold);--line:color-mix(in oklab,var(--coral) 17%,var(--gold));--late:color-mix(in oklab,var(--coral) 42%,var(--sea));--bark:var(--deep);--night:var(--ink);background:var(--ink)}
+.tree{position:relative;background:var(--wood);color:var(--ink)}
+.slab{display:none}
+.live .slab{display:block;position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--ink)}
+.live .flow{position:relative;z-index:1;margin-top:-100vh;margin-top:-100lvh;pointer-events:none}.live .flow :is(a,p,h1,h2){pointer-events:auto}
+.slab canvas{position:absolute;inset:0;width:100%;height:100%}
+.shots img{position:absolute;left:0;top:0;border-radius:50%;object-fit:cover;box-shadow:0 0 0 .5em var(--cream);will-change:transform,opacity;visibility:hidden}
+/* --- The opening */
+.opening{height:100vh;height:100svh;min-height:480px;padding:0 var(--edge);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;color:var(--cream);background:var(--ink);--fill:var(--gold);--on-fill:var(--ink);--press:var(--white);--on-press:var(--ink);--ring:var(--cream)}
+.live .opening{background:none;margin-bottom:75vh}
+.poster .opening h1{margin:0 0 .22em;padding:0;font:900 min(13.6vw,30svh)/.8 var(--display);letter-spacing:.004em;text-transform:uppercase;text-shadow:none;animation:none;color:var(--gold)}
+.opening p{font-size:1.2em;max-width:23em;margin-bottom:1.5em!important}
+.poster main .slice{width:min(100%,78svh);justify-self:center;overflow:visible}.live .slice{display:none}
+.poster main .bark{fill:var(--bark)}.poster main .sapwood{fill:var(--wood)}.poster main .ring-lines{fill:none;stroke:var(--late)}
+
+/* --- The chapters */
+.eras{list-style:none;margin:0;padding:0}
+.era{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding:16svh var(--edge)}
+.live .era{min-height:135vh}
+.era figure{margin:0;width:min(100%,66svh);aspect-ratio:1;justify-self:center}.era figure img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 0 0 .5em var(--cream),0 0 0 .8em var(--late)}
+.live .era figure{visibility:hidden}
+.told{max-width:37em}
+.poster main .told h2{color:var(--deep);font-size:clamp(2.5rem,min(5vw,10svh),7.6rem);margin:.12em 0 .42em}
+.told .when{font:900 clamp(1.4rem,1.9vw,2.8rem)/1 var(--display);color:var(--button)}
+.told h2~p{margin-top:.9em;font-size:1.08em;line-height:1.55}
+.from{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6em 1.6em;margin-top:1.7em}
+.whole-tree{display:none}
+.live .whole-tree{display:block;margin-top:70vh;height:100vh;height:100lvh;padding:0 var(--edge) var(--bar) 56vw;align-content:center;color:var(--cream);opacity:0;transition:opacity .5s}.live .whole-tree.on{opacity:1}
+.poster main .whole-tree h2{color:var(--gold);font-size:var(--lg);margin-bottom:.4em}.whole-tree p{font-size:1.15em;max-width:25em}
+.marks{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .4s,visibility 0s .4s;z-index:2}.marks.on{visibility:visible;opacity:1;transition-delay:0s}
+.marks a{position:absolute;left:0;top:0;padding:.55em .8em;border-radius:99px;font:900 clamp(1.05rem,1.5vw,2.2rem)/1 var(--display);color:var(--cream);white-space:nowrap}.marks a:hover{background:var(--gold);color:var(--ink)}
+
+/* --- The years stay in reach */
+.years{background:var(--deep);color:var(--cream)}.years div{display:flex;flex-wrap:wrap;justify-content:center;padding:8px}
+.years a{flex:none;display:grid;place-items:center;min-width:48px;height:44px;padding:0 .85em;border-radius:99px;font-weight:700;white-space:nowrap;transition:background .25s,color .25s}.years a:hover{background:color-mix(in oklab,var(--deep) 50%,var(--ink))}.years [aria-current]{background:var(--gold);color:var(--ink)}
+.live .years{position:fixed;z-index:4;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,190%);visibility:hidden;transition:transform .5s cubic-bezier(.3,0,.1,1),visibility 0s .5s;border-radius:99px;box-shadow:0 0 0 3px var(--cream);max-width:calc(100vw - 2*var(--edge));overflow:hidden;--ring:var(--cream)}
+.live .years div{flex-wrap:nowrap;justify-content:flex-start;padding:5px;overflow-x:auto;scrollbar-width:none;position:relative}.years div::-webkit-scrollbar{display:none}.live .years a:focus-visible{outline-offset:-4px}
+.live .years.on{transform:translate(-50%,0);visibility:visible;transition-delay:0s}
+
+/* --- The places and the sources */
+.stand{position:relative;z-index:1;background:var(--cream);color:var(--ink);padding:16svh var(--edge) 9svh;--ring:var(--ink)}
+.stand>div{display:grid;grid-template-columns:1.2fr 1fr;gap:3vw 6vw;align-items:end;margin-bottom:7svh}.poster main .stand h2,.poster main .reading-list h2{color:var(--deep);font-size:var(--lg)}.stand p{font-size:1.15em;max-width:26em}
+.stand ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4svh 2.4vw}
+.stand li a{display:block;text-align:center}.stand li img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 0 .35em var(--gold),0 0 0 .6em var(--late);transition:box-shadow .3s;margin:0 0 1.3em;scale:.94}.stand li a:hover img{box-shadow:0 0 0 .35em var(--gold),0 0 0 .6em var(--deep)}
+.stand b{display:block;font:900 clamp(1.15rem,1.5vw,2.3rem)/1.05 var(--display);text-wrap:balance}
+.reading-list{position:relative;z-index:1;background:var(--cream);color:var(--ink);padding:9svh var(--edge) 15svh;--ring:var(--ink);display:grid;grid-template-columns:1fr 1.4fr;gap:3vw 6vw}
+.reading-list ul{list-style:none;margin:0;padding:0}.reading-list li{border-top:2px solid var(--rule)}.reading-list li:last-child{border-bottom:2px solid var(--rule)}
+.reading-list a{display:block;padding:1em 0;font-weight:600}.reading-list a:hover{text-decoration:underline;text-underline-offset:.3em}
+
+@media(max-aspect-ratio:1/1),(max-width:760px) and (max-aspect-ratio:3/2){
+ .opening{grid-template-columns:1fr;align-content:start;padding-top:calc(74px + 3svh);gap:3svh}.poster .opening h1{font-size:min(21vw,13svh)}.opening p{font-size:1.08em;margin-bottom:1em!important}
+ .poster main .slice{width:min(80vw,40svh)}
+ .era{grid-template-columns:1fr;gap:5svh;padding-block:11svh;align-content:center}.era figure{width:min(66vw,42svh)}
+ /* the photo stays in the middle of the trunk, the text comes over it on a card */
+ .live .era{min-height:0;display:block;padding:92svh 14px 0}.live .era figure{display:none}
+ .live .told{max-width:min(100%,40em);margin:0 auto;padding:28px 22px 30px;border-radius:28px;background:var(--cream);box-shadow:0 10px 34px #35070f26}
+ .live .whole-tree{padding:calc(74px + 3svh) var(--edge) 0;align-content:start;margin-top:10vh}.live .opening{margin-bottom:0}
+ .live .years{left:10px;right:10px;max-width:none;transform:translateY(190%)}.live .years.on{transform:none}
+ .stand>div,.reading-list{grid-template-columns:1fr}.stand ul{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-height:540px) and (min-aspect-ratio:3/2){.live .years a{height:36px}.years{font-size:.9rem}.live .years{bottom:6px}.opening{min-height:0;padding-top:44px}.poster .opening h1{font-size:min(11vw,25svh)}.opening p{font-size:1em;margin-bottom:1em!important}.stand,.reading-list{padding-block:60px}.told h2~p{line-height:1.45}}
+@media(min-width:1900px){.years a{height:2.6em}}

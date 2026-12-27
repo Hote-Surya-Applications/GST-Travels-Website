@@ -1,0 +1,32 @@
+/* The enquiry letter on the planner page (letter.js): an airmail letter over the page */
+.letter{--band:clamp(9px,1.1vw,16px);width:min(860px,100vw - 20px);max-height:min(94vh,1100px);max-height:min(94svh,1100px);border-radius:6px;background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain;--fill:var(--button);--on-fill:var(--cream);--press:var(--ink);--on-press:var(--cream);--ring:var(--ink)}
+.letter::backdrop{background:color-mix(in oklab,var(--ink) 78%,#0000);backdrop-filter:none}
+.sheet{position:relative;margin:0;padding:calc(var(--band) + clamp(18px,3.4vw,46px)) calc(var(--band) + clamp(14px,3.6vw,50px)) 0;font-size:1.05rem;line-height:1.5}
+.sheet:before{content:'';position:absolute;inset:0;pointer-events:none;border:var(--band) solid;border-image:repeating-linear-gradient(-45deg,var(--coral) 0 calc(var(--band)*1.5),var(--paper) 0 calc(var(--band)*3),var(--deep) 0 calc(var(--band)*4.5),var(--paper) 0 calc(var(--band)*6)) 1}
+.sheet :is(h2,h3,p,dl,dd,ol){margin:0}
+.top{display:flex;justify-content:space-between;gap:20px}
+.letter .logo{display:block;height:66px;width:172px;max-width:100%;--logo-leaf:var(--button);stroke:none}
+.address{display:grid;grid-template-columns:auto 1fr;gap:.15em .9em;margin-top:1.3em!important;align-content:start}.address dt{font-weight:700}.address dd{overflow-wrap:anywhere}
+.franked{flex:none;padding:0 48px 0 0;--s:clamp(6.2px,.95vw,9px)}.franked .stamp{width:calc(var(--s)*16);height:calc(var(--s)*19);rotate:4deg;list-style:none;box-shadow:none;background:var(--gold)}
+.letter .franked .face{display:flex;flex-direction:column;height:100%;background:var(--tint);overflow:hidden}.letter .franked :is(.town,.kind,.regional){display:none}
+.shut{position:absolute;z-index:2;right:calc(var(--band) + 8px);top:calc(var(--band) + 8px);width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--cream)}.shut svg{width:20px;height:20px}.shut:hover{background:var(--button)}
+.sheet h2{font:900 clamp(2.4rem,6.4vw,4.2rem)/.95 var(--display);letter-spacing:.01em;color:var(--button);margin-top:.55em}.sheet h2:focus{outline:none}
+.lead{font-size:1.12em;margin-top:.5em!important}
+/* the trip is a ticket with a row of holes */
+.voucher{margin-top:1.3em;background:var(--button);color:var(--cream);padding:1.3em 1.4em 1.4em;--hole:radial-gradient(circle at 50% 0,#0000 6px,#000 6.7px) 0 0/22px 51% repeat-x,radial-gradient(circle at 50% 100%,#0000 6px,#000 6.7px) 0 100%/22px 51% repeat-x;-webkit-mask:var(--hole);mask:var(--hole)}
+.voucher .what{display:block;font:900 clamp(1.8rem,4.6vw,2.9rem)/1 var(--display)}
+.voucher dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:.8em 1.6em;margin-top:1em}.voucher dt{font-size:.88em;font-weight:700}.voucher dd{font-weight:600;font-size:1.06em;line-height:1.35}
+.sheet h3{font:900 1.55rem/1.1 var(--display);color:var(--deep);margin:1.35em 0 .45em}.wish p{margin-top:.3em}.wish p b:after{content:': '}
+.own{display:grid;grid-template-columns:1fr 1fr;gap:1em 1.4em;margin-top:1.7em}.own label{font-weight:700;font-size:.95em}.own .full{grid-column:1/-1}
+.own :is(input,textarea){display:block;width:100%;margin-top:.35em;padding:.6em .75em;border:2px solid var(--ink);border-radius:8px;background:var(--white,#fff);color:var(--ink);font:500 max(16px,1.05rem)/1.4 DM,sans-serif;resize:vertical}
+.own :is(input,textarea):focus-visible{outline:3px solid var(--button);outline-offset:2px}.own textarea::placeholder{color:var(--soft);opacity:1}
+.please ol{padding-left:1.3em}.please li{padding-left:.25em}.please li::marker{font-weight:700;color:var(--button)}
+/* the buttons stay in sight while you read */
+.post{position:sticky;bottom:0;margin:1.8em calc(-1*clamp(14px,3.6vw,50px)) var(--band);padding:14px clamp(14px,3.6vw,50px) 16px;background:var(--gold);display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.sheet{padding-bottom:0}.sheet:after{content:'';display:block;height:1px}
+.post p{flex:1 1 14em;font-size:.92em;line-height:1.4}
+@media(max-width:600px){.own{grid-template-columns:1fr}.franked{padding:52px 0 0}.top{gap:10px}.post{gap:8px;padding-block:10px 12px}.post .btn{flex:1 1 0;padding-inline:.4em;min-height:48px;font-size:15px;white-space:nowrap}.post p{flex-basis:100%}.letter .logo{height:50px;width:144px}.address{display:block}.address dd+dt{margin-top:.5em}}
+@media(max-height:540px){.post{position:static}}
+.post .more{display:inline;padding:0;min-height:0;font-size:inherit}
+@media(max-width:360px){.franked{--s:4.8px}.address dd{font-size:13.5px}.post .btn{font-size:14px;padding-inline:.2em}.top{gap:4px}.sheet .post{column-gap:6px}}
+.letter{scroll-padding:30px 0 170px}@media(max-height:540px){.letter{scroll-padding-bottom:20px}}

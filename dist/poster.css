@@ -1,0 +1,89 @@
+/* Shared by the full-scroll pages: home, destinations, the islands and the places. The palette is at the top of style.css.
+   home.css, atlas.css, island.css and postcard.css add each page's own colours and scenes. */
+@font-face{font-family:Londrina;src:url(londrina.ttf);font-weight:100 1000;font-display:swap}
+.poster{
+ --sea:var(--lagoon);--deep:var(--lagoon-ink);--white:#fff;
+ --title:var(--button);--menu:var(--button);
+ --display:Londrina,DM,sans-serif;
+ --edge:4.5vw;--bar:0px;
+ --xl:clamp(3.1rem,min(10.6vw,19svh),14rem);
+ --lg:clamp(2.6rem,min(6.6vw,12svh),8.6rem);
+ --md:clamp(1.55rem,min(2.5vw,4.6svh),3.2rem);
+ background:var(--cream);
+}
+/* Buttons and focus lines are red on pale scenes and sand on dark ones */
+.poster,.poster [data-tone=light]{--fill:var(--button);--on-fill:var(--cream);--press:var(--ink);--on-press:var(--cream);--ring:var(--ink)}
+.poster [data-tone=dark],.poster header.open{--fill:var(--gold);--on-fill:var(--ink);--press:var(--white);--on-press:var(--ink);--ring:var(--cream)}
+@supports(height:1lvh){.poster{--bar:calc(100lvh - 100svh)}}
+.live{scroll-behavior:auto}
+.poster main{font-size:clamp(1rem,.94rem + .3vw,1.32rem);line-height:1.5;font-weight:500;overflow-x:clip}
+.poster main svg{width:auto;height:auto;stroke:none;fill:currentColor}
+.poster main h2,.poster main h3{font-family:var(--display);font-weight:900;letter-spacing:-.005em;line-height:.92;margin:0;text-wrap:balance}
+.poster main h2{font-size:var(--xl)}
+.poster main p{margin:0;text-wrap:pretty}
+.poster section{scroll-margin-top:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.poster main .c-white{fill:var(--white)}.c-cream{fill:var(--cream)}.c-gold{fill:var(--gold)}.c-coral{fill:var(--coral)}.c-deep{fill:var(--deep)}.c-ink{fill:var(--ink)}.c-peach{fill:var(--peach)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.7em 1.5em;border-radius:99px;font-weight:700;line-height:1.2;transition:background .25s,color .25s,scale .25s}
+.btn:active{scale:.96}
+.btn.fill{background:var(--fill);color:var(--on-fill)}.btn.line{box-shadow:inset 0 0 0 2px currentColor}
+.btn:hover{background:var(--press);color:var(--on-press);box-shadow:none}
+.more{display:inline-block;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em;padding:.35em 0;transition:text-underline-offset .25s}
+.more:hover{text-underline-offset:.45em}
+.poster :focus-visible{outline:3px solid var(--ring);outline-offset:4px}
+.pin{position:relative;height:100vh;height:100svh;min-height:540px;overflow:clip}
+.pin>*{position:absolute}
+.off,.off *{animation-play-state:paused!important}
+.live .pin{position:sticky;top:0;height:100vh;height:100lvh}
+
+/* Header: a logo, a trip button and a full-screen menu */
+.poster header{color:var(--ink);padding:22px var(--edge);pointer-events:none;transition:color .35s}
+.poster header.solid,.poster header.open{background:none;box-shadow:none;padding-block:22px}
+.poster header[data-tone=dark],.poster header.open{color:var(--cream)}
+.poster header .brand,.poster header .tools{position:relative;z-index:2;pointer-events:auto;transition:translate .5s cubic-bezier(.6,0,.1,1)}
+.poster header.away:not(.open):not(:focus-within) :is(.brand,.tools){translate:0 -240%}
+/* the sea in the logo always has its own colour: red on light scenes, gold on dark ones */
+.poster header .brand{--logo-leaf:var(--button)}.poster header[data-tone=dark] .brand,.poster header.open .brand{--logo-leaf:var(--gold);--logo-tail:#e9a48f}
+/* once the page moves, the logo stands on its own plate, so it stays clear over titles and photos (phones: a bar, further down) */
+.poster header .brand{border-radius:6px;transition:translate .5s cubic-bezier(.6,0,.1,1),background .3s,box-shadow .3s}
+.poster header:is(.solid,[data-tone=paper]):not(.open) .brand{color:var(--ink);--logo-leaf:var(--button);--logo-tail:initial;background:var(--cream);box-shadow:0 0 0 14px var(--cream),0 4px 22px 12px #35070f1f}
+.poster header .tools{gap:10px}
+.poster header .icon{width:52px;height:52px;border-radius:50%;background:var(--cream);color:var(--ink);transition:background .25s}
+.poster header .icon:hover{background:var(--gold)}
+.poster header #plan{min-height:52px;padding:0 24px;background:var(--fill);color:var(--on-fill)}
+.poster header #plan:hover{background:var(--press);color:var(--on-press);transform:none}
+.poster header .menu{display:grid;place-content:center;gap:7px;padding:0}
+.poster header .menu i{width:20px;height:2.5px;border-radius:2px;background:currentColor;transition:translate .3s,rotate .3s}
+.poster header.open .menu i:first-child{translate:0 4.75px;rotate:45deg}.poster header.open .menu i:last-child{translate:0 -4.75px;rotate:-45deg}
+.poster header nav{position:fixed;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:90px var(--edge) 40px;background:var(--menu);color:var(--cream);z-index:1;clip-path:circle(0 at calc(100% - var(--edge) - 26px) 48px);visibility:hidden;pointer-events:auto;transition:clip-path .75s cubic-bezier(.7,0,.15,1),visibility 0s .75s}
+.poster header.open nav{clip-path:circle(150vmax at calc(100% - var(--edge) - 26px) 48px);visibility:visible;transition:clip-path .75s cubic-bezier(.7,0,.15,1),visibility 0s}
+.poster header nav a{padding:0;font:900 min(13.4vw,13svh)/.98 var(--display);letter-spacing:0;transition:translate .3s,color .3s}
+.poster header nav a:after{content:none}
+.poster header nav a:hover,.poster header nav a:focus-visible{color:var(--gold);translate:.18em 0}
+
+/* Links at the bottom are easy to press with a thumb */
+/* Smaller screens */
+@media(max-aspect-ratio:1/1),(max-width:760px) and (max-aspect-ratio:3/2){
+ .poster{--edge:max(20px,3.6vw);--xl:clamp(2.9rem,min(15.5vw,9.4svh),7rem);--lg:clamp(2.3rem,min(11vw,7svh),5.4rem);--md:clamp(1.5rem,6vw,2.4rem)}
+ .poster header{padding-block:14px!important}.poster header .icon,.poster header #plan{height:46px;min-height:46px}.poster header .icon{width:46px}
+ .poster header nav{clip-path:circle(0 at calc(100% - 43px) 37px)}.poster header.open nav{clip-path:circle(150vmax at calc(100% - 43px) 37px)}
+}
+@media(max-width:430px){.poster header .tools>.icon:first-child{display:none}.poster header #plan{padding:0 18px}}
+@media(max-width:350px){.poster header .brand,.poster header #plan{white-space:nowrap}.poster header #plan{padding:0 11px}.poster header .brand{font-size:.96rem}.poster header .tools{gap:6px}}
+/* Phones on their side */
+@media(max-height:540px) and (min-aspect-ratio:3/2){
+ .poster{--xl:clamp(2.6rem,18svh,6rem);--lg:clamp(2rem,11.5svh,3.6rem);--md:1.4rem}
+ .poster main{font-size:.95rem;line-height:1.45}
+ .pin{min-height:0}.btn{min-height:44px}.poster header .brand{font-size:1.04rem}
+ .poster header,.poster header.solid,.poster header.open{padding-block:10px}.poster header .icon,.poster header #plan{height:44px;min-height:44px}.poster header .icon{width:44px}
+ .poster header nav{padding-block:54px 14px;font-size:1rem}.poster header nav a{font-size:min(9vw,12svh)}
+}
+/* On a phone the logo, the trip button and the menu share one pale bar once the page moves, so they never mix with the page below */
+@media(max-aspect-ratio:1/1),(max-width:760px),(max-height:540px){
+ .poster header:before{content:'';position:absolute;inset:0;background:var(--cream);box-shadow:0 2px 16px #35070f26;translate:0 -130%;visibility:hidden;transition:translate .5s cubic-bezier(.6,0,.1,1),visibility 0s .5s}
+ .poster header.solid:not(.open):not(.away):before,.poster header.solid.away:not(.open):focus-within:before{translate:none;visibility:visible;pointer-events:auto;transition-delay:0s}
+ .poster header.solid:not(.open){color:var(--ink);--fill:var(--button);--on-fill:var(--cream);--press:var(--ink);--on-press:var(--cream);--ring:var(--ink)}
+ .poster header:is(.solid,[data-tone=paper]):not(.open) .brand{background:none;box-shadow:none}
+ .poster header.solid:not(.open) #plan{box-shadow:none}
+}
+@media(max-aspect-ratio:1/1),(max-width:760px) and (max-aspect-ratio:3/2){.poster header.solid:not(.open){padding-block:10px!important}}

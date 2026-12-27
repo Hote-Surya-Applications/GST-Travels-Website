@@ -32,4 +32,4 @@ add('North Bay Explorer','7-bay',42,'Ross Island, North Bay, Havelock, Neil, Chi
 tours=[(x['name'],x['pic'],x['route'],[d[2]+(' Overnight in '+d[3]+'.' if d[3] else '') for d in x['days']]) for x in catalog]
 def facts(x):
  return f"""<div class="fare"><strong>{x['rate']}</strong> {'per person · Brochure rate' if x['price'] else ''} · {x['hotel']}<br>{x['meals']}</div>
- <details class="terms"><summary>Inclusions &amp; booking notes</summary><p>{x['includes']} {x['extra']}</p><p>{x['note']}</p><p>GST Travels brochure terms. Confirm the current rate, hotel, flights, taxes and ferry schedule before booking.</p></details>"""
+ <details class="terms"><summary>Inclusions &amp; booking notes</summary><p>{x['includes']} {x['extra']}</p><p>{x['note']}</p><p>GST Tour & Travels brochure terms. Confirm the current rate, hotel, flights, taxes and ferry schedule before booking.</p></details>"""

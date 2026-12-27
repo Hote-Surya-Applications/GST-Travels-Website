@@ -1,3 +1,8 @@
+# The History page: the trunk of a tree. Its rings are the chapters, the oldest in the middle.
+# Edit the words here, then run: python build.py. Colours and motion: dist/rings.css, dist/rings.js.
+# A chapter: year, date, title, place (photo and link), number of its source below, two paragraphs.
+import math
+from html import escape
 sources=[
 ('Andaman & Nicobar Administration · Indigenous communities','https://andamannicobar.gov.in/about'),
 ('Directorate of Art and Culture · Island history','https://artculture.andamannicobar.gov.in/aboutart'),
@@ -37,9 +42,35 @@ chapters=[
 ('2024','September 2024','Two names on the map',25,6,
 'In September 2024, India announced that Port Blair would be renamed Sri Vijaya Puram. Both names still appear in travel plans, older maps and family accounts. They refer to the same capital.',
 'The harbour offers another example. The island that once housed the British administration is now Netaji Subhas Chandra Bose Island. Visitors often know it as Ross Island. On the walk past the ruins, look for where tree roots have grown through the brickwork.')]
+PHOTOS={0:10} # chapter 0 shows the mangroves instead of the photo of its place
+
+def shape(turns=60):
+    """The outline of the trunk: not quite round. dist/rings.js uses the same sum."""
+    out=[]
+    for k in range(turns):
+        a=k/turns*2*math.pi;r=1+.022*math.sin(2*a+.6)+.014*math.sin(3*a+1.7)+.007*math.sin(5*a+.4)
+        out.append(f'{math.cos(a)*r*100:.1f} {math.sin(a)*r*100:.1f}')
+    return 'M'+'L'.join(out)+'Z'
+
+def slice_():
+    """The whole trunk as a still picture, for visitors without motion."""
+    rings=''.join(f'<use href="#trunk-line" transform="scale({1/1.4**(k/3):.3f})" stroke-width="{1.5 if k%3 else 3.2}"/>' for k in range(1,28))
+    return f'<svg class="slice" viewBox="-112 -112 224 224" aria-hidden="true"><defs><path id="trunk-line" d="{shape()}"/></defs><use href="#trunk-line" class="bark" transform="scale(1.07)"/><use href="#trunk-line" class="sapwood"/><g class="ring-lines">{rings}</g></svg>'
+
 def history(urls,places):
- links=''.join(f'<a href="#era{i}">{c[0]}</a>' for i,c in enumerate(chapters))
- body=''
- for i,(tag,date,title,p,src,a,b) in enumerate(chapters):
-  body+=f"""<section class="era" id="era{i}"><figure><img src="{p}.webp" alt="{places[p][0]}" loading="lazy"><figcaption>{places[p][0]}</figcaption></figure><div><span class="label">{i+1:02} / 10 &nbsp; · &nbsp; {date}</span><h2>{title}</h2><p>{a}</p><p>{b}</p><a href="{urls[p]}">{places[p][0]}</a> &nbsp; · &nbsp; <a href="{sources[src][1]}">Source</a></div></section>"""
- return f'<div class="eras" aria-label="Timeline"><div>{links}</div><i></i></div><div class="chronicle">{body}</div><section class="reading"><h2>Further reading</h2>'+''.join(f'<p><a href="{u}">{t}</a></p>' for t,u in sources)+'</section>'
+    esc=lambda t:escape(t,quote=False)
+    years=''.join(f'<a href="#era{i}">{c[0]}</a>' for i,c in enumerate(chapters))
+    body='';seen=[]
+    for i,(tag,date,title,p,src,a,b) in enumerate(chapters):
+        pic=PHOTOS.get(i,p);name=esc(places[p][0])
+        if p not in seen:seen.append(p)
+        body+=f'''<li class="era" id="era{i}" data-pic="{pic}"><figure><img src="{pic}.webp" alt="{escape(places[pic][0])}" loading="lazy"></figure><div class="told"><p class="when">{esc(date)}</p><h2>{esc(title)}</h2><p>{esc(a)}</p><p>{esc(b)}</p><div class="from"><a class="btn line" href="{urls[p]}">{name}</a><a class="more" href="{sources[src][1]}">Source<span class="sr"> for {esc(title)}</span></a></div></div></li>'''
+    stand=''.join(f'<li><a href="{urls[p]}"><img src="stamps/{p}.webp" alt="" loading="lazy"><b>{esc(places[p][0])}</b></a></li>' for p in seen)
+    read=''.join(f'<li><a href="{escape(u)}">{esc(t)}</a></li>' for t,u in sources)
+    return f'''<section class="tree" data-tone="dark"><div class="slab"><canvas aria-hidden="true"></canvas><div class="shots" aria-hidden="true"></div><div class="marks"></div></div>
+<div class="flow"><div class="opening"><div><h1>Island history</h1><p>Read it like a tree. The oldest years are in the middle, and every ring outside them is a later time.</p><a class="btn fill" href="#era0">Start in the middle</a></div>{slice_()}</div>
+<ol class="eras" role="list">{body}</ol>
+<div class="whole-tree"><h2>Ten rings of one trunk</h2><p>Every chapter left its mark on the same islands. Press a year to read it again.</p></div></div></section>
+<div class="years" role="navigation" aria-label="Years"><div>{years}</div></div>
+<section class="stand" data-tone="light"><div><h2>Stand where it happened</h2><p>Some of these places are memorials, and one is a burial site. Give yourself quiet time there.</p></div><ul role="list">{stand}</ul></section>
+<section class="reading-list" data-tone="light"><h2>Further reading</h2><ul role="list">{read}</ul></section>'''
