@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Andaman Tours & Travels — The island guide</title><meta name="description" content="Explore the Andaman Islands, from Diglipur to Little Andaman. Find beaches, forest trails, history, ferry advice and day-by-day tours."><link rel="preload" href="hero.webp" as="image"><link rel="stylesheet" href="style.css"></head>
+<body>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="mark" viewBox="0 0 64 58"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M3 42 Q10 37 22 42 T43 42 T61 42 M9 49 Q15 46 23 49 T43 49 T55 48 M20 55 Q30 58 44 55 M31 39 Q30 22 19 14 Q27 25 27 39"/><path d="M5 31 Q5 20 18 15 Q6 14 2 20 Q5 10 18 12 Q14 6 6 6 Q17 1 21 12 Q25 2 35 3 Q28 6 24 13 Q36 9 40 22 Q32 15 24 16 Q32 23 29 28" fill="currentColor" stroke-width="1.4"/><path d="M36 35a10 10 0 1 1 20 0Z" fill="currentColor" stroke="none"/><path d="M34 35h25M46 20v-4m9 8 3-3m-1 8 4-1" stroke-width="2"/></g></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol></defs></svg>
+<header><a class="brand" href="#top"><svg><use href="#mark"/></svg><span>Andaman<small>Tours & Travels</small></span></a>
+<nav><a href="#places">Destinations</a><a href="#tours">Tours</a><a href="#experiences">Experiences</a><a href="#history">History</a><a href="#tips">Travel tips</a></nav>
+<div class="tools"><button class="icon" aria-label="Search destinations" onclick="directory()"><svg><use href="#search"/></svg></button><button class="pill" onclick="plan()" id="plan">Plan your trip</button><button class="menu icon" aria-label="Toggle navigation" aria-expanded="false" onclick="menu()"><i></i><i></i></button></div></header>
+<main><section id="top"><div class="scene"><img src="hero.webp" alt="Illustration of the rainforest and turquoise coast of the Andamans" fetchpriority="high"></div>
+<h1>Andaman<span>Islands</span></h1>
+<div class="base"><button id="location" onclick="detail(slides[slide].id)"><svg><use href="#pin"/></svg><span id="caption">Havelock Island</span></button>
+<a class="scroll" href="#places"><i></i>Scroll to explore</a>
+<div class="slider"><button class="circle prev" onclick="change(-1)" aria-label="Previous landscape"><svg><use href="#chev"/></svg></button><span id="number">01</span><div class="track"><i></i></div>04<button class="circle" onclick="change(1)" aria-label="Next landscape"><svg><use href="#chev"/></svg></button></div></div></section>
+<section class="block" id="places"><p class="label">Destinations</p><div class="row"><h2>Find your <em>island</em></h2><button class="outline" onclick="directory()">Explore all 73 places</button></div>
+<div class="gallery" id="regions"></div></section>
+<section id="tours" class="block"><p class="label">Suggested tours</p><h2>Days by the <em>sea</em></h2><div class="gallery" id="routes"></div></section>
+<section id="experiences"><div class="expimg"><img src="59.webp" alt="Kayaking in the Andamans" loading="lazy"></div><div class="expcopy"><p class="label">Experiences</p><h2>Into the wild</h2><div id="activities"></div></div></section>
+<section id="history" class="block"><div><p class="label">Island history</p><h2>Beyond the <em>shore</em></h2><img src="24.webp" loading="lazy" alt="Courtyard and wings of Cellular Jail"></div><div id="timeline">
+<article><b>Indigenous homelands</b><p>Long before the first colonial settlement, distinct peoples made their homes in these forests and along these shores. The Great Andamanese, Onge, Jarawa and Sentinelese have their own living histories. Respect their privacy and the boundaries of protected territories.</p></article>
+<article><b>1858 · A penal settlement</b><p>After the uprising of 1857, British authorities transported prisoners to the islands. Across the harbour from today’s capital, Ross Island became the administrative centre. On Viper Island, the remains of an earlier jail tell another part of that story.</p></article>
+<article><b>1896–1906 · Cellular Jail</b><p>Seven wings radiated from a watchtower. Cells faced away from one another to isolate prisoners. For Indian freedom fighters sent across the sea, the journey to Kala Pani meant separation from family as well as forced labour and confinement.</p></article>
+<article><b>1942–1945 · War in the islands</b><p>Japanese forces occupied the archipelago during the Second World War. On 30 December 1943, Subhas Chandra Bose raised the tricolour here. At Homfraygunj, a memorial remembers civilians executed during the occupation.</p></article>
+<article><b>1979 · A national memorial</b><p>Three wings of Cellular Jail survive. Dedicated as a national memorial on 11 February 1979, the prison now holds exhibits on the lives and resistance of those confined here.</p></article>
+<article><b>2004 · A changed coastline</b><p>The Indian Ocean earthquake and tsunami of 26 December devastated coastal communities. Land levels shifted across the islands. Salt water entered freshwater supplies, and families rebuilt homes and livelihoods on a changed shoreline.</p></article>
+<article><b>2024 · Sri Vijaya Puram</b><p>The capital, formerly Port Blair, took its new name in September. You’ll still see both names on maps, older ferry timetables and hotel listings.</p></article>
+<button class="outline" onclick="directory('','Heritage')">Explore heritage sites</button></div></section>
+<section class="block" id="tips"><p class="label">Travel tips</p><h2>Before you <em>go</em></h2><div id="faqs"></div></section></main>
+<footer><a href="#top" class="brand"><svg><use href="#mark"/></svg>Andaman Tours & Travels</a><button onclick="sources()">Sources & photography</button><button onclick="plan()">My trip</button></footer>
+<dialog><div class="bar"><button id="back">Back</button><button id="close" class="circle" aria-label="Close"><svg><use href="#cross"/></svg></button></div><div id="body"></div></dialog>
+<script src="places.js"></script><script src="main.js"></script></body></html>
