@@ -1,9 +1,9 @@
 /* Home page. The palette is at the top of style.css, the header and buttons are in poster.css.
    The first block here says where each colour goes on this page. */
 .home{
- /* Sunrise: far hills, near hills, the nearest water and the words on it, palms, big letters */
+ /* Pale and darker peach, big letters */
  --peach:color-mix(in oklab,var(--coral) 14%,var(--gold));--ember:color-mix(in oklab,var(--coral) 34%,var(--gold));
- --front:var(--gold);--on-front:var(--ink);--palm:color-mix(in oklab,var(--coral) 62%,var(--gold));--leaf:var(--coral);--word:var(--coral);
+ --front:var(--gold);--on-front:var(--ink);--word:var(--coral);
  /* Sunset: the sky's last two colours, then the water's */
  --dusk:color-mix(in oklab,var(--gold) 46%,var(--coral));--late:color-mix(in oklab,var(--coral) 34%,var(--deep));
  --flood:color-mix(in oklab,var(--coral) 52%,var(--deep));--abyss:color-mix(in oklab,var(--deep) 58%,var(--ink));
@@ -15,41 +15,41 @@
 }
 .home .pin>svg,.home .tide>svg{overflow:visible}
 
-/* 1. Sunrise */
-.rise{--hz:58svh;--sx:50%;--sy:46svh;--r1:32svh;--r2:42svh;--r3:53svh;color:var(--on-front)}
+/* 1. The bay from the air. .ho-world is the picture with everything that lies on it: the foam, the word and the boat.
+   --sw: its width, --fx: the part of it in the middle of the screen */
+.rise{--sw:max(104vw,222lvh);--fx:.69;--sx:clamp(100vw - var(--sw),50vw - var(--fx)*var(--sw),0px);color:var(--ink);background:#0a6f94}
 .live .rise{height:230vh;height:230lvh}
-.glow{inset:0;background:radial-gradient(circle at var(--sx) var(--sy),var(--gold) calc(var(--r1) - .6px),color-mix(in oklab,var(--gold) 46%,var(--cream)) var(--r1),color-mix(in oklab,var(--gold) 46%,var(--cream)) calc(var(--r2) - .6px),color-mix(in oklab,var(--gold) 18%,var(--cream)) var(--r2),color-mix(in oklab,var(--gold) 18%,var(--cream)) calc(var(--r3) - .6px),var(--cream) var(--r3))}
-.home main .birds{left:17%;top:19svh;width:clamp(90px,11vw,190px);fill:none;stroke:var(--deep);stroke-width:5;stroke-linecap:round}
-.hills{transform-origin:50% 100%}
-.home main .far{left:0;width:100%;min-width:900px;top:var(--hz);translate:0 -98%;color:var(--peach)}
-.home main .left{left:-3vw;width:max(40vw,330px);top:var(--hz);translate:0 -97%;color:var(--ember)}
-.home main .grove{right:5vw;top:var(--hz);translate:0 -97%;height:42svh;color:var(--palm);transform-origin:50% 100%}
-.home main .right{right:-3vw;width:max(46vw,380px);top:var(--hz);translate:0 -97%;color:var(--ember)}
-.sea{left:0;right:0;bottom:-40svh;background:var(--c);color:var(--c)}
-.sea .crest{position:absolute;left:0;bottom:calc(100% - 1px);width:max(150vw,1500px);height:var(--h)!important}
+.ho-world{position:absolute;width:var(--sw);aspect-ratio:3200/1454;left:var(--sx);top:calc(50lvh - var(--sw)*.2272);transform-origin:0 0;will-change:transform}
+.home main .ho-photo{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none}
+@media(max-aspect-ratio:3/4){.home main .ho-photo{left:26%;width:50%}} /* phones get a cut from the middle: 26% to 76% of the width */
+.home main .ho-wake{position:absolute;left:30%;top:44%;width:70%;height:50%}
+.home main .ho-word{--ww:min(var(--sw)*.5,52vw);position:absolute;left:calc(100vw - var(--edge) - var(--ww)/2 - var(--sx));right:auto;width:var(--ww);top:calc(71% - var(--ww)*.228);height:0;margin:0;padding:0;translate:-50% 0;font-size:1rem;animation:none;text-shadow:none;pointer-events:none;transform:perspective(95vw) rotateX(33deg);transform-origin:50% 0}
+.home main .ho-word .ltr.low{bottom:calc(var(--ww)*-.258)}
+.home main .ho-word .ltr{color:var(--cream);z-index:auto;filter:drop-shadow(0 calc(var(--sw)*.007) 0 #033c5599);transform-origin:50% 50%} /* the letters lie on the water and throw a shadow on the reef */
+.home main .ho-boat{position:absolute;left:60%;top:82.5%;width:calc(var(--sw)*.052);height:auto;max-width:none;margin:calc(var(--sw)*-.016) 0 0 calc(var(--sw)*-.024);pointer-events:none}
+.live main .ho-boat{left:0;top:0;will-change:transform}
+/* it turns around the middle of the hull, not of the picture with the shadow */
+.home main .ho-boat{transform-origin:50% 62%}
+html:not(.live) .ho-wake{display:none}
+/* no box: the price in the letters of the word, on the dark forest, with a soft shade behind it */
+.offer{left:var(--edge);right:var(--edge);bottom:calc(var(--bar) + 5.5svh);z-index:7;display:grid;grid-template-columns:auto 1fr;align-items:end;color:var(--cream);pointer-events:none;--ring:var(--cream);--press:var(--cream);--on-press:var(--ink)}
+.offer>*{pointer-events:auto}
+.ho-shade{position:absolute;left:calc(var(--sx)*-1);width:100vw;top:0;height:100%;background:radial-gradient(66vw 88% at 0 100%,#021d1bf2 0,#021d1be0 30%,#021d1b8c 55%,#021d1b2e 78%,transparent),radial-gradient(34vw 36% at 100% 100%,#022b3acc,#022b3a70 48%,transparent)} /* below the word and the boat, so they stay bright */
+.offer>p:first-child{font-weight:600;font-size:1.15em;line-height:1.3}
+.offer>p:first-child span{display:block}
+.offer>p:first-child b{display:inline-block;font:900 clamp(4.4rem,8.6vw,14rem)/.9 var(--display);margin:.06em .06em 0 -.02em;filter:drop-shadow(0 .055em 0 #021715b3)}
+@media(min-aspect-ratio:1/1) and (max-width:1250px){.rise{--fx:.625}.home main .ho-word{--ww:50vw}.home .offer>p:first-child b{font-size:7.4vw}}
+.acts{display:flex;flex-wrap:wrap;gap:12px}.offer .acts{flex-wrap:nowrap;margin-top:1.35em;grid-row:2}.offer .btn{white-space:nowrap}.close .acts{margin-top:1.1em}
+.home main .now{grid-area:2/2;justify-self:end;text-align:right}.now{font-weight:600;line-height:1.45;font-size:.92em}
+.now b{font-variant-numeric:tabular-nums}
 .live .crest{animation:drift var(--t) linear infinite}
 @keyframes drift{to{transform:translateX(-25%)}}
-.s1{top:var(--hz);--h:1.1svh;--t:26s;--c:var(--ember)}
-.s2{top:calc(var(--hz) + 3.6vw);--h:3svh;--t:19s;--c:var(--sea);z-index:3}
-.s3{top:calc(var(--hz) + 10.6vw);--h:4.6svh;--t:15s;--c:var(--front);z-index:5}
-.home main .path{left:50%;translate:-50% 0;width:max(70vw,520px);fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round}
-.home main .p1{top:calc(var(--hz) + 1.6svh)}.home main .p2{top:calc(var(--hz) + 4.6vw);z-index:3;stroke:var(--ember);stroke-width:9}
-.home .letters{left:3.5vw;width:93vw;top:calc(var(--hz) + 5.6vw);height:0;margin:0;animation:none;text-shadow:none;padding:0;font-size:1rem}
+.home .letters{left:3.5vw;width:93vw;height:0;margin:0;animation:none;text-shadow:none;padding:0;font-size:1rem}
 .home main .ltr{position:absolute;left:var(--l);width:var(--w);bottom:0;overflow:visible;color:var(--word);transform-origin:50% 86%;z-index:2}
-.spray{left:0;top:calc(var(--hz) + 4vw);z-index:3}
-.spray i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:var(--sea)}
-.home main .ferry{right:25vw;top:calc(var(--hz) + 10.6vw - 3.2svh);translate:0 -100%;width:clamp(120px,14vw,250px);z-index:4}
-.home main .near{right:-1vw;bottom:-3svh;width:clamp(170px,26vw,480px);color:var(--leaf);transform-origin:100% 100%;z-index:6}
-.live .near{animation:sway 9s ease-in-out infinite alternate}
-@keyframes sway{to{rotate:-3deg}}
-.offer{left:var(--edge);bottom:calc(var(--bar) + 5svh);z-index:7;max-width:26em;--ring:var(--on-front)}
-.offer p{font-weight:600;font-size:1.12em;line-height:1.4}
-.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.1em}
-.now{left:50%;bottom:calc(var(--bar) + 5svh);z-index:7;font-weight:600;line-height:1.45;font-size:.92em}
-.now b{font-variant-numeric:tabular-nums}
 
 /* 2. The story */
-.tell{background:var(--gold);color:var(--ink);padding:22svh var(--edge) 26svh}
+.ho-by{position:absolute;left:var(--edge);top:22px;font-size:.86em}.ho-by a{text-decoration:underline;text-underline-offset:.25em;display:inline-block;padding:.35em 0}
+.tell{position:relative;background:var(--gold);color:var(--ink);padding:22svh var(--edge) 26svh}
 .say{font:900 clamp(2.5rem,min(7.2vw,14svh),9.4rem)/1.02 var(--display);max-width:15.5em}
 .say+.say{margin-top:.5em!important;color:var(--button)}
 .w{transition:opacity .35s}.w.dim{opacity:.17}
@@ -64,15 +64,20 @@
 .home .note h3{font-size:var(--lg)}
 .when{font-weight:700}
 .ship{display:block;position:relative;transition:none}
-.ship img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border:.55em solid var(--white);border-radius:4px 4.5em 4px 4px}
-.home main .hull{display:block;width:112%;margin:-1px 0 0 -6%}
-.mast{position:absolute;left:0;top:-3.4em;width:.55em;height:calc(100% - 2em);background:var(--ink);border-radius:9px}
-.mast:after{content:'';position:absolute;left:100%;top:.15em;width:3.6em;height:1.7em;background:var(--coral);clip-path:polygon(0 0,100% 50%,0 100%);transition:background .6s}.sail[data-tone=dark] .mast:after{background:var(--gold)}
+.ship img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;position:relative;border:.5em solid var(--white);border-radius:10px 10px 16px 16px}
+.home main .hull{display:block;position:relative;overflow:visible;width:112%;margin:-1px 0 0 -6%}
+.home main .rig{position:absolute;overflow:visible;left:0;top:0;width:100%}
+.log li:nth-child(odd) :is(.rig,.hull){transform:scaleX(-1)} /* every second boat sails the other way */
+.bt-line,.bt-seam,.bt-rail,.bt-rope,.bt-lace,.bt-ring,.bt-band,.bt-foam{fill:none;stroke:var(--ink);stroke-linecap:round}
+.bt-line{stroke-width:2.5}.bt-seam{stroke-width:2.5;opacity:.3}.bt-lace{stroke-width:5}.bt-rope{stroke:var(--cream);stroke-width:6}
+.bt-rail{stroke-width:9}.on-gold{stroke:var(--gold)}.on-cream{stroke:var(--cream)}.on-ink{stroke:var(--ink)}
+.bt-ring{stroke:var(--white);stroke-width:9}.bt-band{stroke:var(--coral);stroke-width:7;stroke-linecap:butt}.bt-foam{stroke:var(--white);stroke-width:4;opacity:.75}.bt-shade{fill:var(--ink);opacity:.13}
+.bt-flag{fill:var(--coral);transition:fill .6s}.sail[data-tone=dark] .bt-flag{fill:var(--gold)}.sail[data-tone=dark] .bt-line{stroke:var(--gold)}
 html:not(.live) .sail .pin{height:auto;padding:12svh var(--edge)}
 html:not(.live) .sail .pin>*{position:relative}
 html:not(.live) .sail :is(.sky,.stars,.sol,.hour,.water,.coast,.bow){display:none}
 html:not(.live) .log{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:calc(56px + 3.4em) 40px;margin-top:calc(40px + 3.4em)}
-html:not(.live) .note{margin-top:22px}html:not(.live) .note h3{font-size:var(--md);margin:.2em 0}
+html:not(.live) .ship{width:86%;margin:0 7%}html:not(.live) .note{margin-top:22px}html:not(.live) .note h3{font-size:var(--md);margin:.2em 0}
 .live .sky,.sail .stars{inset:0}.sail .stars{opacity:0}
 .live .sol{left:0;top:0;width:20svh;height:20svh;border-radius:50%;background:var(--gold);will-change:transform}
 .live .hour{left:0;top:0;font:900 clamp(1.25rem,3.5svh,2.3rem)/1 var(--display);white-space:nowrap;color:var(--ink)}
@@ -200,6 +205,7 @@ html:not(.live) .slab-in{min-height:0;padding-block:90px}
 
 /* 8. Questions */
 .know{background:var(--cream);color:var(--ink);display:grid;grid-template-columns:1fr 1.25fr;gap:5vw;padding:16svh var(--edge) 20svh;align-items:start}
+@media(min-width:1820px){.know{padding-bottom:max(20svh,14vw)}} /* the trees below grow with the screen */
 .know h2{color:var(--title)}
 .live .know h2{position:sticky;top:16svh}
 .know details{border-color:color-mix(in srgb,var(--deep) 26%,transparent);border-width:2px}
@@ -209,7 +215,7 @@ html:not(.live) .slab-in{min-height:0;padding-block:90px}
 
 /* 9. Night */
 .night{position:relative;background:var(--ink);color:var(--cream);min-height:112svh;padding-top:1px;isolation:isolate}
-.home main .skyline{position:absolute;left:0;bottom:calc(100% - 2px);width:100%;height:clamp(70px,11vw,200px);color:var(--ink)}
+.home main .skyline{position:absolute;overflow:visible;left:0;bottom:calc(100% - 2px);width:100%;height:clamp(70px,11vw,200px);color:var(--ink)}
 .stars{position:absolute;inset:0}
 .home .stars svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--gold)}
 
@@ -238,20 +244,21 @@ html:not(.live) .slab-in{min-height:0;padding-block:90px}
 /* Smaller screens */
 @media(max-aspect-ratio:1/1),(max-width:760px) and (max-aspect-ratio:3/2){
 
- .rise{--hz:min(50svh,97svh - 32vw - 188px);--sy:calc(var(--hz) - 13svh);--r1:min(21svh,42vw);--r2:min(28svh,56vw);--r3:min(36svh,72vw)}
- .live .rise{height:200lvh}
- .home .letters{left:3vw;width:94vw;top:calc(var(--hz) + 3vw)}
+ .rise{--fx:.535}
+ .live .rise{height:210lvh}
+ .poster header[data-tone=paper]:not(.open):not(.away):before{translate:none;visibility:visible;box-shadow:none} /* white clouds are behind the logo */
+ .home main .ho-word{--ww:min(85vw,56svh);left:53.5%;top:calc(60% - var(--ww)*.24);transform:perspective(150vw) rotateX(28deg)}
+ .home main .ho-boat{width:calc(var(--sw)*.056)}html:not(.live) main .ho-boat{left:58%!important;top:66%!important}
+ .home main .ho-word .ltr.low{z-index:auto;bottom:calc(var(--ww)*-.258)}
+ .home .letters{left:3vw;width:94vw}
  .home main .ltr{left:var(--ml);width:var(--mw)}
  .home main .ltr.low{bottom:-36vw;z-index:4}
- .s2{top:calc(var(--hz) - 1vw)}.s3{top:calc(var(--hz) + 32vw)}
- .home main .ferry{right:9vw;top:calc((var(--hz) + 32vw + 97svh - 121px)/2 + min(6vw,34px));z-index:6;width:min(34vw,190px)}
- .home main .grove{right:-7vw;height:30svh}
- .home main .near{display:none}
- .offer{right:20px;bottom:calc(var(--bar) + 3svh)}.offer p{font-size:min(1.12em,4.7vw)}.offer .btn{flex:1;padding-inline:1em}
+ .offer{left:20px;right:20px;bottom:calc(var(--bar) + 18px);grid-template-columns:1fr}.ho-shade{background:linear-gradient(0deg,#02262df0 10%,#02262dc4 calc(var(--bar) + 25%),#02262d59 calc(var(--bar) + 36%),transparent calc(var(--bar) + 50%))}
+ .offer>p:first-child{font-size:min(1.08em,4.4vw)}.offer>p:first-child b{font-size:min(17.5vw,9.6svh)}.offer .acts{margin-top:16px}.offer .btn{flex:1;padding-inline:1em}
  .now{display:none}
  .say{font-size:min(12.4vw,7.6svh)}
  .sail{--hz:64svh;--note:11svh}.live .sail{height:560lvh}
- .live .ship{width:min(80vw,50svh,95svh - 326px)}
+ .live .ship{width:min(80vw,50svh,95svh - 326px)}.log li:nth-child(even) .bt-flag{transform:translateX(600px) scaleX(-1)}
  .live .note,.live li:nth-child(odd) .note{left:20px;right:20px;width:auto;top:var(--note)}
  .home main .bow{width:62vw;margin-left:-31vw;bottom:calc(var(--bar) - 7svh)}
  .live .chart{height:520lvh}
@@ -293,7 +300,8 @@ html:not(.live) .slab-in{min-height:0;padding-block:90px}
 @media(max-height:540px) and (min-aspect-ratio:3/2){
 
 
- .offer{max-width:none;bottom:calc(var(--bar) + 4svh)}.acts{margin-top:.7em}.now{bottom:calc(var(--bar) + 4svh);font-size:.88em}
+ .poster header[data-tone=paper]:not(.solid,.open) .brand{background:var(--cream);box-shadow:0 0 0 8px var(--cream),0 4px 18px 8px #35070f1f} /* clouds are behind the logo here */
+ .offer{bottom:calc(var(--bar) + 14px)}.offer>p:first-child{font-size:.95em}.offer>p:first-child b{font-size:19svh}.offer .btn{padding-inline:1em;font-size:.92em}.offer .acts{margin-top:.8em}.now{display:none}
  .sail{--hz:74svh}.live .note{top:15svh;width:35vw;font-size:.92em;line-height:1.38}.live .note h3{font-size:9.6svh}.live .sail-title{top:32svh}
  .home .port h3{font-size:var(--lg)}.port .btn{margin-top:.8em}.snaps{margin-top:14px}.snaps img{width:29svh;border-width:4px}.snaps img:last-child{width:25svh;margin-top:8px}
  .slab-in{padding-top:40px}

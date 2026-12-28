@@ -64,7 +64,7 @@ const blend=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t))
 const along=(stops,p)=>{let i=1;while(i<stops.length-1&&p>stops[i][0])i++;const[a,A]=stops[i-1],[b,B]=stops[i];return blend(A,B,part(p,a,b))}
 
 // --- letters that float on the swell
-function floats(sel,{drop=false,amp=.011}={}){
+function floats(sel,{amp=.011,tilt=2.1}={}){
  const box=q(sel),set=all('.ltr',box).map((el,i)=>({el,i,y:0,v:0,a:0,w:0,out:'',air:false,wait:0}))
  const api={set,extra:()=>'',
   measure(){set.forEach(l=>{const keep=l.el.style.transform;l.el.style.transform='none';const r=l.el.getBoundingClientRect();l.x=r.left+r.width/2;l.h=r.height;l.el.style.transform=keep})},
@@ -78,7 +78,7 @@ function floats(sel,{drop=false,amp=.011}={}){
      if(l.air){l.v+=3300*dt;if(l.y>rest-4){l.air=false;l.v*=.62;api.splash?.(l)}}
      else l.v+=((rest-l.y)*46-l.v*5.4)*dt
      l.y+=l.v*dt
-     l.w+=((Math.sin(t*.95+l.i*1.35)*2.1-l.a)*34-l.w*4.6)*dt
+     l.w+=((Math.sin(t*.95+l.i*1.35)*tilt-l.a)*34-l.w*4.6)*dt
      l.a+=l.w*dt
     }
     const s=`translate3d(0,${l.y.toFixed(1)}px,0) ${api.extra(l)} rotate(${l.a.toFixed(2)}deg)`
@@ -88,49 +88,65 @@ function floats(sel,{drop=false,amp=.011}={}){
  return api
 }
 
-// --- 1. Sunrise: letters drop in, then the camera flies into the sun
+// --- 1. The bay from the air: the word comes up at once while the boat sails in. Scroll, and it takes you to the shore
 {
- const el=q('.rise'),glow=q('.glow'),letters=q('.letters',el),word=floats('.rise .letters'),spray=q('.spray')
- // how far each layer drops (screens), grows and slides sideways as the camera flies in
- const fall=[['.far',.8,.25,0],['.left',1.05,.5,-6],['.grove',1.5,.9,26],['.right',1.05,.5,6],['.s1',1,.2,0],['.p1',1.05,.3,0],['.s2',1.2,.2,0],['.p2',1.25,.4,0],['.s3',1.4,.2,0]].map(([s,...r])=>[q(s,el),...r])
- const ferry=q('.ferry',el),near=q('.near',el),birds=q('.birds',el),offer=[q('.offer'),q('.now')]
- let climb=0,born=0
- word.splash=l=>{
-  for(let n=0;n<9;n++){
-   const d=document.createElement('i'),side=(Math.random()-.5)*2
-   d.style.cssText=`left:${l.x}px;--s:${mix(6,17,Math.random())}px`;spray.append(d)
-   d.animate([{transform:'translate(0,0)',easing:'cubic-bezier(.1,.7,.4,1)'},{transform:`translate(${side*l.h*.4}px,${-l.h*mix(.35,.95,Math.random())}px)`,offset:.45,easing:'cubic-bezier(.6,0,.9,.4)'},{transform:`translate(${side*l.h*.7}px,${l.h*.3}px)`}],{duration:mix(700,1100,Math.random())}).onfinish=()=>d.remove()
-  }
+ const el=q('.rise'),world=q('.ho-world',el),boat=q('.ho-boat',el),card=q('.offer',el),shade=q('.ho-shade',el),canvas=q('.ho-wake',el),pen=canvas.getContext('2d'),letters=all('.ltr',el)
+ const AREA=[.3,.44,.7,.5],TALL=1454/3200,N=260 // AREA: where the canvas lies on the picture
+ // the course, in parts of the picture: from the open sea to the resting place, then on to the beach
+ const wide=[[1.08,.66],[.94,.80],[.78,.86],[.60,.825],[.51,.80],[.43,.79],[.362,.72]],tall=[[.80,.50],[.73,.62],[.66,.68],[.585,.655],[.54,.645],[.49,.65],[.435,.625]]
+ const foam=Array.from({length:1500},(_,i)=>({k:i%5<2?0:i%2?1:-1,s:Math.random(),o:(Math.random()+Math.random()+Math.random())/1.5-1,r:.3+Math.random()**3*1.05}))
+ let way,rest,W,H,size,len,born=0,quiet=0,passed=[],view
+ const build=()=>{
+  const c=small?tall:wide,b=(P,t)=>[0,1].map(k=>(1-t)**3*P[0][k]+3*(1-t)**2*t*P[1][k]+3*(1-t)*t*t*P[2][k]+t**3*P[3][k]),raw=[]
+  for(let i=0;i<=400;i++)raw.push(i<200?b(c.slice(0,4),i/200):b(c.slice(3),(i-200)/200))
+  // even steps, so the boat keeps its speed
+  const far=[0];for(let i=1;i<=400;i++)far.push(far[i-1]+Math.hypot(raw[i][0]-raw[i-1][0],(raw[i][1]-raw[i-1][1])*TALL))
+  len=far[400];rest=far[200]/len;way=[];let j=0
+  for(let i=0;i<=N;i++){const d=i/N*len;while(j<399&&far[j+1]<d)j++;const f=(d-far[j])/(far[j+1]-far[j]||1);way.push([mix(raw[j][0],raw[j+1][0],f),mix(raw[j][1],raw[j+1][1],f)*TALL])}
  }
- word.extra=l=>climb?`translate3d(${((l.x-vw/2)*climb*1.9).toFixed(1)}px,${(climb*climb*(vh*1.15+vw*.3)).toFixed(1)}px,0) scale(${(1+climb*1.9).toFixed(3)})`:''
- let was=null
- el.addEventListener('pointermove',e=>{
-  if(e.pointerType==='mouse'&&was!==null&&climb<.3)word.poke(e.clientX,Math.min(90,Math.abs(e.clientX-was)*1.7))
-  was=e.clientX
- })
- el.addEventListener('pointerdown',e=>{if(!e.target.closest('a'))word.poke(e.clientX,vh*.95)})
- all('a',offer[0]).forEach(a=>reach(a,()=>0))
- let sizes
- scene('.rise',(p,t,dt)=>{
-  if(!born){born=t;if(p<.05)word.drop()}
-  const up=ease(clamp((t-born)/1.9)),fly=part(p,.04,.96);climb=ease(fly)
-  const cover=Math.hypot(vw/2,vh*.62)*1.04
-  const sy=mix(mix(sizes.sy+vh*.34,sizes.sy,1-Math.pow(1-up,2)),vh*.5,climb),grow=Math.pow(fly,2.3)
-  glow.style.setProperty('--sy',sy.toFixed(1)+'px')
-  sizes.r.forEach((r,i)=>glow.style.setProperty('--r'+(i+1),mix(r,cover*(1+i*.45),grow).toFixed(1)+'px'))
-  fall.forEach(([e,d,g,x])=>e.style.transform=climb?`translate3d(${(climb*x).toFixed(2)}vw,${(climb*d*vh).toFixed(1)}px,0) scale(${(1+climb*g).toFixed(3)})`:'')
-  const close=part(p,0,.6),sail=1-Math.pow(1-clamp((t-born)/16),3)
-  near.style.transform=`translate3d(${close*close*62}vw,${close*close*60}vh,0) scale(${1+close*close*.7})`
-  ferry.style.transform=`translate3d(${((sail-1)*34+climb*14).toFixed(2)}vw,${(climb*1.35*vh+Math.sin(t*1.1)*vh*.005).toFixed(1)}px,0) rotate(${(Math.sin(t*.8)*1.5).toFixed(2)}deg) scale(${(1+climb*.9).toFixed(3)})`
-  birds.style.transform=`translate3d(${fly*18+Math.sin(t*.25)*2}vw,${-fly*46+Math.sin(t*.6)*.8}vh,0)`
-  offer.forEach(o=>{o.style.opacity=1-part(p,.04,.2);o.style.transform=`translateY(${-part(p,0,.3)*60}px)`;put(o,'pointerEvents',p>.2?'none':'')})
-  letters.style.visibility=climb>.985?'hidden':''
-  if(climb<=.985)word.step(t,dt)
+ const on=u=>{const x=clamp(u)*N,i=Math.min(N-1,Math.floor(x)),a=way[i],b=way[i+1],f=x-i,dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[mix(a[0],b[0],f),mix(a[1],b[1],f),dx/l,dy/l]}
+ all('a',card).forEach(a=>reach(a,()=>0))
+ scene('.rise',(p,t)=>{
+  if(!born){born=t;if(p>.04)quiet=1}
+  const come=quiet?1:1-Math.pow(1-part(t-born,0,2.4),2.2),fly=ease(part(p,.16,1)),trip=Math.sin(part(p,.02,1)*Math.PI/2),u=mix(rest*come,1,trip)
+  // the boat
+  const[x,y,dx,dy]=on(u),near=mix(.72,1.06,clamp((y/TALL-.45)/.33)),turn=clamp((Math.atan2(-dy,-dx)*57.3+8)*.35,-5,5),grow=1-fly*.3
+  boat.style.transform=`translate3d(${(x*size).toFixed(1)}px,${((y+Math.sin(t*2.3)*.0006)*size).toFixed(1)}px,0) rotate(${(turn+Math.sin(t*1.7)*.8).toFixed(2)}deg) scale(${(near*grow).toFixed(3)})`
+  // its foam: one white track in the middle and a wave to each side, wider and fainter with the distance
+  pen.setTransform(1,0,0,1,0,0);pen.clearRect(0,0,W,H);pen.fillStyle='#fff'
+  const go=W/AREA[2],long=.36,fade=1
+  if(fade>0){
+   // a soft veil under the spray
+   pen.strokeStyle='#dffcff';pen.lineCap='butt'
+   for(let i=0;i<36;i++){const b0=i/36*long,v=u-(b0+.012)/len;if(v<0)break
+    const A=on(v),B=on(Math.max(0,v-long/36/len)),z=mix(.6,1.1,clamp((A[1]/TALL-.45)/.33));pen.globalAlpha=.34*Math.pow(1-i/36,1.5)*fade
+    for(const k of[0,1,-1]){const s0=k*.0225*(1-Math.exp(-b0/.09))*z,s1=k*.0225*(1-Math.exp(-(b0+long/36)/.09))*z
+     pen.lineWidth=go*(k?.0032:.0056)*z*(1+b0*3);pen.beginPath();pen.moveTo((A[0]-A[3]*s0-AREA[0])*go,(A[1]+A[2]*s0*.62-AREA[1]*TALL)*go);pen.lineTo((B[0]-B[3]*s1-AREA[0])*go,(B[1]+B[2]*s1*.62-AREA[1]*TALL)*go);pen.stroke()}
+   }
+  }
+  if(fade>0)for(const f of foam){
+   const back=Math.pow((f.s+t*.045)%1,1.35)*long,v=u-(back+.012)/len;if(v<0)continue
+   const[a,b,c,d]=on(v),z=mix(.6,1.1,clamp((b/TALL-.45)/.33)),w=.0225*(1-Math.exp(-back/.09))*z,side=f.k*w+f.o*(f.k?.0062:.0072)*z*(.55+back*7)
+   const X=(a-d*side-AREA[0])*go,Y=(b+c*side*.62-AREA[1]*TALL)*go,r=go*.00068*f.r*z*(1+back*2)
+   pen.globalAlpha=(f.k?.85:.72)*Math.pow(1-back/long,1.6)*fade
+   pen.beginPath();pen.ellipse(X,Y,r*2.3,r*.8,Math.atan2(d,c),0,7);pen.fill()
+  }
+  // the letters come up at once, from the first to the last, and go down one after the other
+  letters.forEach((l,i)=>{
+   if(passed[i]===undefined&&(quiet||t-born>=i%7*.05+(i>6?.12:0)))passed[i]=quiet?t-9:t
+   const a=passed[i]===undefined?0:clamp((t-passed[i])/.55),up=a?1+2.2*Math.pow(a-1,3)+1.2*Math.pow(a-1,2):0,down=ease(part(p,.1+(6-i%7)*.035,.32+(6-i%7)*.035))
+   const wave=Math.sin(t*1.25+i*.9)*.012+(a<1?0:Math.exp(-(t-passed[i]-.55)*.8)*Math.sin((t-passed[i])*5)*.02)
+   put(l,'opacity',Math.min(1,a*2.2)*(1-down));l.style.transform=`translate3d(0,${((wave+(1-up)*.35+down*.3)*100).toFixed(2)}%,0) scale(${(.72+.28*up-down*.22).toFixed(4)})`
+  })
+  // the flight down to the shore
+  // the camera stays with the boat, but never leaves the picture
+  const k=1+fly*1.25,to=(n,here,aim,whole,view)=>clamp(mix(here,aim,fly)-here*k+(k-1)*n,view-n-whole*k,-n)
+  const tx=to(world.at[0],x*size+world.at[0],vw*.5,size,vw),ty=to(world.at[1],y*size+world.at[1],view*.54,size*TALL,view)
+  world.style.transform=`translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${k.toFixed(4)})`
+  put(card,'opacity',1-part(p,.05,.17));put(shade,'opacity',1-part(p,.05,.26));card.style.transform=`translateY(${(part(p,0,.2)*60).toFixed(1)}px)`;put(card,'pointerEvents',p>.13?'none':'')
  },()=>{
-  const c=getComputedStyle(el),px=v=>{probeSize.style.height=v;return probeSize.getBoundingClientRect().height}
-  el.append(probeSize)
-  sizes={sy:px(c.getPropertyValue('--sy')),r:['--r1','--r2','--r3'].map(k=>px(c.getPropertyValue(k)))}
-  probeSize.remove();word.measure()
+  build();size=world.offsetWidth;world.at=[world.offsetLeft,world.offsetTop];view=q('.pin',el).offsetHeight
+  W=canvas.width=Math.round(Math.min(1700,size*AREA[2]*Math.min(devicePixelRatio||1,1.5)));H=canvas.height=Math.round(W*AREA[3]*TALL/AREA[2])
  })
 }
 
@@ -162,7 +178,8 @@ function floats(sel,{drop=false,amp=.011}={}){
   const turn=Math.cos(Math.PI*g)*.038,size=mix(vh*.3,small?Math.max(84,Math.min(vh*.18,room-20)):vh*.18,Math.pow(alt,.6)),sx=vw*(small?.72:.5+turn),sy=mix(hz+size*.62,small?noon:hz*.14+size*.42,small?1-Math.pow(1-part(alt,0,.62),2):alt)
   sol.style.transform=`translate3d(${sx-unit/2}px,${sy-unit/2}px,0) scale(${size/unit})`
   const time=clock(mix(sun.rise,sun.set,clamp(day)));if(time!==shown)hour.textContent=shown=time
-  hour.style.transform=`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0) translate(-50%,-50%)`;hour.style.opacity=small?part(deck-sy,6,22):part(hz-sy,vh*.035,vh*.085)
+  const roof=Math.min(...ships.map((s,i)=>{const z=(i-cam)*2.9,k=1/(1+z);return z<-.72?H:hz+H*.245*k-(ships[0].high+10)*k})) // the ropes of the nearest boat
+  hour.style.transform=`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0) translate(-50%,-50%)`;hour.style.opacity=small?part(roof-sy,4,18):part(hz-sy,vh*.035,vh*.085)
   coast.style.color=rgb(blend(skyC,seaC,.62));coast.style.transform=`translateX(${((turn-day*.04)*100).toFixed(2)}vw)`
   // boats
   ships.forEach((s,i)=>{
@@ -194,7 +211,7 @@ function floats(sel,{drop=false,amp=.011}={}){
  },()=>{
   H=stage.offsetHeight;hz=coast.getBoundingClientRect().bottom-stage.getBoundingClientRect().top;hz=canvas.offsetTop;W=vw;D=Math.min(2,devicePixelRatio||1)
   canvas.width=W*D;canvas.height=(H-hz)*D
-  deck=hz+H*.245-ships[0].offsetHeight;const words=Math.max(...notes.map(n=>n.offsetTop+n.offsetHeight));noon=(words+deck)/2;room=deck-words;unit=sol.offsetWidth
+  ships[0].high=ships[0].offsetHeight;deck=hz+H*.245-ships[0].high;const words=Math.max(...notes.map(n=>n.offsetTop+n.offsetHeight));noon=(words+deck)/2;room=deck-words;unit=sol.offsetWidth
  })
  all('.more',el).forEach((a,i)=>reach(a,()=>at('.sail',(i-FAR)/(END-FAR))))
 }

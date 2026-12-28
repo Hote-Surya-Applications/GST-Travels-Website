@@ -42,6 +42,7 @@
 .also img{width:46px;height:46px;border-radius:50%;object-fit:cover}
 
 /* --- Drawings between and behind the zones */
+.poster main .leaves.l{overflow:visible}
 .poster main .edge{position:absolute;left:50%;translate:-50% 0;width:max(100%,1000px);height:auto;pointer-events:none;fill:none;overflow:visible}
 .edge.up{bottom:calc(100% - 1px)}.edge.down{top:-1px}
 .edge.bed{bottom:-2px}

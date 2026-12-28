@@ -91,41 +91,50 @@ def floating(word,split,wide,tall):
 
 FERRY='<path class="c-white" d="M42 60V40H168L184 60Z"/><path class="c-white" d="M60 40V25H138L148 40Z"/><path class="c-coral" d="M98 25V10h16v15Z"/><path class="c-gold" d="M98 14h16v5H98Z"/><path class="c-ink" d="M52 46h16v8H52zM76 46h16v8H76zM100 46h16v8h-16zM124 46h16v8h-16zM148 46h12l7 8h-19zM68 29h12v6H68zM88 29h12v6H88zM108 29h12v6h-12z"/><path class="c-cream" d="M8 60H222L204 90Q201 95 194 95H36Q29 95 26 89Z"/><path class="c-coral" d="M13 69H217L212 77H17Z"/><path class="c-ink" d="M150 25V4h2v21z"/><path class="c-coral" d="M152 5l22 6-22 6z"/>'
 # The bow goes on below its box, as the screen of a phone gets taller when the browser hides its bars
-BOW='<path class="c-ink" d="M0 300Q112 108 300 6Q488 108 600 300Q682 441 708 720H-108Q-82 441 0 300Z"/><path class="c-coral" d="M20 300Q130 122 300 26Q470 122 580 300Q662 433 688 720H-88Q-62 433 20 300Z"/><path class="c-cream" d="M46 300Q150 142 300 54Q450 142 554 300Q636 425 662 720H-62Q-36 425 46 300Z"/><path class="c-ink" d="M76 300Q174 166 300 88Q426 166 524 300Q606 412 632 720H-32Q-6 412 76 300Z"/><path class="c-deep" d="M96 300Q188 184 300 112Q412 184 504 300Q586 403 612 720H-12Q14 403 96 300Z"/><path class="c-gold" d="M150 222H450L474 252H126Z"/><path class="c-peach" d="M126 252H474V262H126Z"/>'
+BOW=('<path class="c-ink" d="M0 300Q112 108 300 2Q488 108 600 300Q682 441 708 720H-108Q-82 441 0 300Z"/><path class="c-coral" d="M13 300Q124 116 300 16Q476 116 587 300Q669 436 695 720H-95Q-69 436 13 300Z"/>'
+ '<path class="c-cream" d="M34 300Q142 132 300 40Q458 132 566 300Q648 428 674 720H-74Q-48 428 34 300Z"/><path class="c-ink" d="M58 300Q160 150 300 68Q440 150 542 300Q624 418 650 720H-50Q-24 418 58 300Z"/>'
+ '<path class="c-peach" d="M74 300Q172 164 300 88Q428 164 526 300Q608 412 634 720H-34Q-8 412 74 300Z"/>'
+ '<path class="bt-seam" d="M300 90V720M278 104Q216 330 200 720M322 104Q384 330 400 720M252 122Q136 330 96 720M348 122Q464 330 504 720M222 144Q66 340 6 720M378 144Q534 340 594 720"/>'
+ '<path class="c-deep" d="M300 82Q378 128 438 190Q300 160 162 190Q222 128 300 82Z"/><path class="c-gold" d="M162 190Q300 160 438 190L446 199Q300 169 154 199Z"/>'
+ '<path class="c-ink" d="M66 300H534L548 324H52Z"/><path class="c-gold" d="M74 286H526L540 312H60Z"/>'
+ '<rect class="c-ink" x="286" y="-22" width="28" height="112" rx="9"/><path class="bt-rope" d="M283 26h34M283 37h34M283 48h34M300 48q30 30 26 74"/><circle class="bt-rope" cx="326" cy="140" r="17"/><circle class="bt-rope" cx="326" cy="140" r="7"/>')
+
+# A sailing boat carries each photo as its sail. RIG lies behind the photo (box: the photo, 600 by 400), HULL below it
+RIG=('<path class="bt-line" d="M300-54L-18-10L-44 352M300-54L618-10L642 322M300-54L150-10M300-54L450-10"/><path class="bt-flag" d="M304-66Q330-76 352-66T400-64L386-52L400-38Q374-32 352-40T304-40Z"/>'
+ '<path class="c-ink" d="M294-70Q300-78 306-70L311 470H289Z"/><rect class="c-ink" x="-26" y="-16" width="652" height="11" rx="5"/><path class="bt-lace" d="'+''.join(f'M{x}-12V6' for x in range(12,600,48))+'"/>')
+def hull(side,keel,rail):
+    wave=lambda x,y,n:f'M{x} {y}'+'q-23.5 9-47 0'+'t-47 0'*(n-1)
+    return ('<path class="bt-shade" d="M56 104H662Q640 122 560 126H150Q80 122 56 104Z"/>'
+     f'<path class="{side}" d="M-18-52L-4-56C10-14 56 10 150 17C300 27 480 25 590 8C648-2 680-32 702-88L718-84C714-20 692 42 640 94{wave(640,94,12)[7:]}C32 62 0 12-18-52Z"/>'
+     f'<path class="{keel}" d="M22 40Q160 66 350 66T684 34Q668 66 640 94{wave(640,94,12)[7:]}Q42 70 22 40Z"/>'
+     '<path class="bt-seam" d="M2 6Q60 36 200 43T500 42T700-6"/>'
+     f'<path class="bt-rail {rail}" d="M-14-52C4-6 56 17 150 24C300 34 480 32 592 15C654 4 688-26 710-84"/>'
+     '<circle class="bt-ring" cx="142" cy="50" r="15"/><path class="bt-band" d="M142 32v8M142 60v8M124 50h8M152 50h8"/>'
+     f'<path class="bt-foam" d="{wave(668,99,13)}M40 112h70M520 114h96M250 117h54"/>')
+BOATS=(('c-deep','c-ink','on-gold'),('c-coral','c-deep','on-cream'),('c-cream','c-coral','on-ink'),('c-ink','c-coral','on-gold'),('c-cream','c-deep','on-ink'),('c-coral','c-cream','on-gold'))
 
 # --- Sections ---------------------------------------------------------------
 
 def rise(cheapest):
-    letters=floating('ANDAMAN',4,spread('ANDAMAN'),spread('ANDA')+spread('MAN',at=16,of='ANDA'))
-    left=ridge(760,300,[(-30,250,200),(210,165,130),(430,60,130)],8,(12,25),4)
-    right=ridge(900,300,[(900,235,190),(640,150,150),(380,64,140)],12,(12,25),4)
-    far=ridge(1200,120,[(260,52,150),(470,78,120),(820,40,170),(1010,60,100)],5,(5,11),6)
-    grove=palm(480,1000,760,-110,21,11,16,.6)+palm(700,1000,560,100,8,10,14,.64)
-    near=''.join(frond(480,450,a,470,.24-.05*i,20,.25,40+i) for i,a in enumerate((-178,-153,-126)))
-    return f'''<section class="rise" id="start" data-tone="light"><div class="pin">
-<div class="glow" aria-hidden="true"></div>
-{art('birds','0 0 200 80','<path d="M10 40q14-16 26 0 12-16 26 0M92 18q11-13 21 0 10-13 21 0M130 60q9-10 17 0 8-10 17 0"/>')}
-{art('hills far','0 0 1200 120',f'<path d="{far}"/>')}
-{art('hills left','0 0 760 300',f'<path d="{left}"/>')}{art('grove','0 0 1000 1000',f'<path d="{grove}"/>')}{art('hills right','0 0 900 300',f'<path d="{right}"/>')}
-<div class="sea s1">{crest(300,6)}</div>{art('path p1','0 0 1000 200',f'<path d="{glints(3,9,360,470,200)}"/>')}
-<h1 class="letters"><span class="sr">Andaman Islands tours</span>{letters}</h1>
-<div class="spray" aria-hidden="true"></div>
-<div class="sea s2">{crest(400,13)}</div>{art('path p2','0 0 1000 200',f'<path d="{glints(9,7,420,620,200)}"/>')}
-{art('ferry','0 0 230 104',FERRY)}
-<div class="sea s3">{crest(560,20)}</div>
-{art('near','0 0 480 450',f'<path d="{near}"/>')}
-<div class="offer"><p>Five to seven days in the islands, from {cheapest} per person.</p><div class="acts"><a class="btn fill" href="#trips">See the trips</a><a class="btn line" href="planner.html">Build your own</a></div></div>
-<p class="now" hidden>Port Blair <b data-now></b><br>Sunset today <b data-sunset></b></p>
+    # The bay from the air. The boat is cut out of the picture: home.js lets it sail in and draws the foam behind it (.ho-wake)
+    two=spread('ANDAMAN')+spread('ISLANDS')
+    letters=floating('ANDAMANISLANDS',7,two,two)
+    return f'''<section class="rise" id="start" data-tone="paper"><div class="pin">
+<div class="ho-world"><picture><source media="(max-aspect-ratio:3/4)" srcset="bay-tall.webp"><img class="ho-photo" src="bay.webp" width="3200" height="1454" alt=""></picture>
+<div class="ho-shade"></div><canvas class="ho-wake" aria-hidden="true"></canvas>
+<h1 class="ho-word"><span class="sr">Andaman Islands tours</span>{letters}</h1>
+<img class="ho-boat" src="bay-speedboat.webp" width="900" height="428" alt=""></div>
+<div class="offer"><p><span>Five to seven days in the islands, from</span> <b>{cheapest}</b> per person.</p><div class="acts"><a class="btn fill" href="#trips">See the trips</a><a class="btn line" href="planner.html">Build your own</a></div>
+<p class="now" hidden>Port Blair <b data-now></b><br>Sunset today <b data-sunset></b></p></div>
 </div></section>'''
 
 def tell():
     words=lambda t:''.join(f'<span class="w">{w}</span> ' for w in t.split())
     story=''.join(f'<span class="peek"><img src="{b}.webp" loading="lazy" alt=""></span> ' if isinstance(b,int) else words(b) for b in STORY)
-    return f'<section class="tell" data-tone="light"><p class="say">{story}</p><p class="say">{words(STORY_END)}</p></section>'
+    return f'<section class="tell" data-tone="light"><p class="ho-by">The picture above is an illustration, not a photo of one real beach.</p><p class="say">{story}</p><p class="say">{words(STORY_END)}</p></section>'
 
 def sail():
-    hull=lambda c:art('hull','0 0 700 110',f'<path class="{c}" d="M6 8H694L650 84Q640 102 616 102H92Q66 102 55 84Z"/><path class="c-cream" d="M14 24H686L678 38H22Z"/>')
-    items=''.join(f'''<li><a class="ship" href="{url}.html" tabindex="-1" aria-hidden="true"><i class="mast"></i><img src="{pic}.webp" loading="lazy" alt="">{hull('c-ink' if i%2 else 'c-deep')}</a>
+    items=''.join(f'''<li><a class="ship" href="{url}.html" tabindex="-1" aria-hidden="true">{art('rig','0 0 600 400',RIG)}<img src="{pic}.webp" loading="lazy" alt="">{art('hull','0 0 700 110',hull(*BOATS[i]))}</a>
 <div class="note"><p class="when">{when}</p><h3>{title}</h3><p>{text}</p><a class="more" href="{url}.html">Read about {place or title}</a></div></li>''' for i,(pic,when,title,text,url,place) in enumerate(STOPS))
     coast=ridge(1600,90,[(180,34,150),(420,56,130),(1180,40,170),(1440,54,130)],31,(5,11),7)
     return f'''<section class="sail" id="day" data-tone="light"><div class="pin">
