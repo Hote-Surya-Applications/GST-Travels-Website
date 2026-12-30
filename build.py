@@ -124,3 +124,7 @@ f=d/'main.js';f.write_text(re.sub(r"(')(brochure(?:-data)?\.js)'",lambda m:versi
 for f in d.glob('*.html'):
  was=f.read_text(encoding='utf-8');now=re.sub(r'((?:src|href)=")([\w.-]+\.(?:js|css)|icon\.svg|favicon\.ico|apple-touch-icon\.png)(?:\?v=\w+)?"',version,fresh(was))
  if now!=was:f.write_text(now,encoding='utf-8')
+
+# Titles, addresses, sitemap and facts for Google and WhatsApp
+from templates.seo import improve
+improve(d,catalog,trips,places,urls)
