@@ -94,3 +94,5 @@
 @media(min-width:1900px){.poster .gauge{font-size:.72vw}.gauge a{min-height:2.7em}}
 @media(max-height:540px) and (min-aspect-ratio:3/2){.poster .summit h1{font-size:min(calc(91vw/var(--w)),26svh)}.summit{min-height:0}.start{bottom:8px;flex-direction:row;justify-content:center;gap:20px}.start p{max-width:27em}.poster .summit h1{top:60px}.ashore{padding-block:60px}}
 html:not(.live) .edge+.act{margin:0}
+/* the kayak is on the right side of this photo */
+.poster main .shape img[src^="59.webp"]{object-position:78% 50%}

@@ -33,7 +33,7 @@ def trip(i,links,places,urls):
     days=''
     for k,(pic,title,text,base) in enumerate(x['days'],1):
         pic=VIEWS.get(pic,pic)
-        regional='<span class="regional">Regional view</span>' if places[pic][8] else ''
+        regional='<span class="regional">'+(places[pic][8] if isinstance(places[pic][8],str) else 'Regional view')+'</span>' if places[pic][8] else ''
         night=f'<p class="sleep">Overnight in {base}</p>' if base else ''
         days+=f'<li><figure><img src="{pic}.webp" alt="" loading="lazy">{regional}</figure><div class="entry"><p class="nth">Day {k}</p><h3>{esc(title)}</h3><p>{esc(text)}</p>{night}<a class="more" href="{urls[pic]}">{esc(places[pic][0])}</a></div></li>'
     other=''.join(f'<a href="#route-{catalog[j]["key"]}">{esc(catalog[j]["name"])}</a>' for j in ORDER if j!=i and len(catalog[j]['days'])==n)

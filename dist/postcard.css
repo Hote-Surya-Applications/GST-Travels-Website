@@ -124,3 +124,6 @@ html:not(.live) .message{position:relative;left:auto;top:auto;transform:none;mar
 }
 /* Very large screens: the words grow with the screen */
 @media(min-width:1900px){.postcard main{font-size:1.1vw}.postcard main .btn{min-height:2.7em}}
+/* the kayak is on the right side of this photo */
+.poster main .picture img[src^="59.webp"]{object-position:86% 50%}
+.poster main .picture img[src^="27.webp"]{object-position:84% 50%}

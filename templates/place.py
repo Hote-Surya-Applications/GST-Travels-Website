@@ -51,6 +51,15 @@ def lettering(i,name,second,cls,w,h,most):
     out=''.join(f'<span>{escape(l)}</span>' for l in lines)+(f'<small>{escape(second)}</small>' if second else '')
     return f'<div class="name {cls}" style="--w:{max(map(wide,lines)):.3f};--n:{len(lines)+(.34 if second else 0)}" aria-hidden="true">{out}</div>'
 
+# Photos with a free licence: the photographer and the licence have to stay on the page
+CREDITS={27:'Photo enlarged and sharpened with AI.',57:'Photo by Mukherjeesaikat (straightened and cropped). <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> ',59:'Example photo: taken in Florida, USA, not at Govind Nagar. By mypubliclands (Bureau of Land Management), cropped. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> '}
+
+def credit(i,generic,photo,original):
+    """The line about the photo. A photo that the owner of the site sent has no source page and may have no line."""
+    links=f'<a href="{escape(photo)}">Photo source</a> <a href="{escape(original)}">Original image</a>' if photo else ''
+    line=('Regional image. Exact location unverified. ' if generic is True else '')+CREDITS.get(i,'')+links
+    return f'<p class="credit">{line}</p>' if line else ''
+
 def face(i,places,area,next_url=''):
     """The picture side. The same drawing opens a page and closes the page before it, so "next" feels like scrolling on."""
     name,region,base,kind,*_=places[i];main,second=title(name);second='' if second==base else second;w,h=size(i);ratio=max(1.2,min(2,round(w/h,2)))
@@ -83,7 +92,7 @@ def postcard(i,places,urls,area,area_url):
 <address><span>{escape(main)}</span><span>{escape(base)}</span><a href="{area_url}">{escape(area)}</a></address>
 <div class="acts"><button type="button" class="btn fill keep">Add to my trip</button><a class="btn line" href="planner.html">View my trip</a></div>
 <p class="links"><a class="more" href="https://www.google.com/maps/search/?api=1&amp;query={where}">Find on map</a><a class="more" href="{escape(info)}">Visitor information</a></p></div>
-<p class="credit">{'Regional image. Exact location unverified. ' if generic else ''}<a href="{escape(photo)}">Photo source</a> <a href="{escape(original)}">Original image</a></p></div>
+{credit(i,generic,photo,original)}</div>
 </div></section>
 <section class="near r{n}" data-tone="{land_tone}"><div class="pin">{chart}<div class="say"><h2>More&nbsp;{WHERE.get(region,'on')} {escape(area)}</h2><a class="btn line" href="{area_url}">See all {total} places</a></div>
 <ul class="hand" role="list">{''.join(map(mini,near))}</ul></div></section>

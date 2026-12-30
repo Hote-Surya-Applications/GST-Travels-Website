@@ -1,6 +1,6 @@
 # The home page. Edit the words here, then run: python build.py
 # Artwork: scenery.py and lettering.py. Map: chart.py. Colours and motion: dist/home.css, dist/home.js.
-import math,random
+import json,math,random
 from templates.scenery import ridge,frond,palm,swell
 from templates.lettering import advance,letter,spread
 from templates.chart import land,xy
@@ -115,17 +115,24 @@ BOATS=(('c-deep','c-ink','on-gold'),('c-coral','c-deep','on-cream'),('c-cream','
 
 # --- Sections ---------------------------------------------------------------
 
-def rise(cheapest):
-    # The bay from the air. The boat is cut out of the picture: home.js lets it sail in and draws the foam behind it (.ho-wake)
-    two=spread('ANDAMAN')+spread('ISLANDS')
-    letters=floating('ANDAMANISLANDS',7,two,two)
+def rise(catalog,links):
+    """The first screen: the bay from the air and the trip picker. The boat is cut out of the picture: home.js lets it sail in
+    and draws the foam behind it (.ho-wake). home.js also fills the picker from the list of trips in the <script> below."""
+    low=min((x for x in catalog if x['price']),key=lambda x:x['price']);order=sorted(range(len(catalog)),key=lambda i:(len(catalog[i]['days']),catalog[i]['price'] or 10**9))
+    trips=[dict(d=len(catalog[i]['days']),n=catalog[i]['name'],r=catalog[i]['route'],p=catalog[i]['rate'],u=links[i]) for i in order]
+    k=next(k for k,i in enumerate(order) if catalog[i] is low);it=trips[k];esc=lambda t:t.replace('&','&amp;')
+    count=sorted({t['d'] for t in trips});two=spread('ANDAMAN')+spread('ISLANDS')
+    pick=''.join(f'<button type="button" data-days="{n}" aria-pressed="{str(n==it["d"]).lower()}"><b>{n}</b> days</button>' for n in count)
+    data=json.dumps(dict(at=k,trips=trips),ensure_ascii=False).replace('<','\\u003c')
+    arrow=lambda d,t:f'<button type="button" class="ho-step" data-step="{d}" aria-label="{t}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="{"M12.5 4 6.5 10l6 6" if d<0 else "M7.5 4l6 6-6 6"}"/></svg></button>'
     return f'''<section class="rise" id="start" data-tone="paper"><div class="pin">
 <div class="ho-world"><picture><source media="(max-aspect-ratio:3/4)" srcset="bay-tall.webp"><img class="ho-photo" src="bay.webp" width="3200" height="1454" alt=""></picture>
-<div class="ho-shade"></div><canvas class="ho-wake" aria-hidden="true"></canvas>
-<h1 class="ho-word"><span class="sr">Andaman Islands tours</span>{letters}</h1>
-<img class="ho-boat" src="bay-speedboat.webp" width="900" height="428" alt=""></div>
-<div class="offer"><p><span>Five to seven days in the islands, from</span> <b>{cheapest}</b> per person.</p><div class="acts"><a class="btn fill" href="#trips">See the trips</a><a class="btn line" href="planner.html">Build your own</a></div>
-<p class="now" hidden>Port Blair <b data-now></b><br>Sunset today <b data-sunset></b></p></div>
+<canvas class="ho-wake" aria-hidden="true"></canvas><h1 class="ho-word"><span class="sr">Andaman Islands tours</span>{floating('ANDAMANISLANDS',7,two,two)}</h1><img class="ho-boat" src="bay-speedboat.webp" width="900" height="428" alt=""></div>
+<div class="offer"><div class="ho-pick" role="group" aria-label="Find a trip"><div class="ho-days" role="group" aria-label="How many days?">{pick}</div>
+<div class="ho-trip"><div class="ho-name" aria-live="polite"><h2>{esc(it['n'])}</h2><p>{esc(it['r'])}</p></div><div class="ho-steps">{arrow(-1,'Trip before')}<small></small>{arrow(1,'Next trip')}</div></div>
+<p class="ho-price"><b>{it['p']}</b><span>per person</span></p>
+<div class="acts"><a class="btn fill" href="{it['u']}">See this trip</a><a class="btn line" href="planner.html">Build your own</a></div></div></div>
+<script type="application/json" class="ho-data">{data}</script>
 </div></section>'''
 
 def tell():
@@ -135,7 +142,7 @@ def tell():
 
 def sail():
     items=''.join(f'''<li><a class="ship" href="{url}.html" tabindex="-1" aria-hidden="true">{art('rig','0 0 600 400',RIG)}<img src="{pic}.webp" loading="lazy" alt="">{art('hull','0 0 700 110',hull(*BOATS[i]))}</a>
-<div class="note"><p class="when">{when}</p><h3>{title}</h3><p>{text}</p><a class="more" href="{url}.html">Read about {place or title}</a></div></li>''' for i,(pic,when,title,text,url,place) in enumerate(STOPS))
+<div class="note"><p class="when">{when}</p><h3>{title}</h3><p>{text}</p><a class="more" href="{url}.html">Read about {place or title}</a>{'<small class="bt-eg">Example photo, not taken in the Andamans</small>' if pic==59 else ''}</div></li>''' for i,(pic,when,title,text,url,place) in enumerate(STOPS))
     coast=ridge(1600,90,[(180,34,150),(420,56,130),(1180,40,170),(1440,54,130)],31,(5,11),7)
     return f'''<section class="sail" id="day" data-tone="light"><div class="pin">
 <div class="sky" aria-hidden="true"></div>{stars(9,40,58)}<div class="sol" aria-hidden="true"></div><p class="hour" aria-hidden="true"></p>
@@ -265,5 +272,4 @@ def night(places):
 
 def home(places,catalog,links,areas,slug):
     counts={k:sum(p[1]==k for p in places) for k,*_ in areas};pages={k:slug(n)+'.html' for k,n,*_ in areas}
-    cheapest='₹{:,}'.format(min(x['price'] for x in catalog if x['price']))
-    return rise(cheapest)+tell()+sail()+chart(counts,pages)+days(catalog,links)+reef()+year()+know()+night(places)
+    return rise(catalog,links)+tell()+sail()+chart(counts,pages)+days(catalog,links)+reef()+year()+know()+night(places)

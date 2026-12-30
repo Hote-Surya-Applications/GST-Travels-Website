@@ -88,7 +88,7 @@ def zone(n,z,places,urls,trips,total):
     also=f'<div class="also"><h3>{ALSO[key]}</h3><ul role="list">'+''.join(f'<li><a href="{urls[k]}"><img src="stamps/{k}.webp" alt="" loading="lazy">{escape(places[k][0])}</a></li>' for k in more)+'</ul></div>' if more else ''
     return f'''<section class="zone {key}" id="{key}" data-tone="{tone}">{scenery(key)}<div class="act">
 <a class="shape" href="{urls[i]}" tabindex="-1" aria-hidden="true"><span><img src="{i}.webp" width="{w}" height="{h}" alt="" loading="lazy"></span></a>
-<div class="words"><h2>{title}</h2><p>{text}</p>{f'<p class="stops">{stops} of our {total} trips go here.</p>' if stops else ''}<div class="acts"><a class="btn fill" href="{urls[i]}">Read the guide</a><button type="button" class="btn line keep" data-place="{i}" hidden>Add to my trip</button></div>{'<p class="view-note">Photo: regional view</p>' if places[i][8] else ''}{also}</div></div></section>'''
+<div class="words"><h2>{title}</h2><p>{text}</p>{f'<p class="stops">{stops} of our {total} trips go here.</p>' if stops else ''}<div class="acts"><a class="btn fill" href="{urls[i]}">Read the guide</a><button type="button" class="btn line keep" data-place="{i}" hidden>Add to my trip</button></div>{'<p class="view-note">'+(places[i][8]+', not taken in the Andamans' if isinstance(places[i][8],str) else 'Photo: regional view')+'</p>' if places[i][8] else ''}{also}</div></div></section>'''
 
 def descent(places,urls,catalog):
     w=wide('EXPERIENCES')

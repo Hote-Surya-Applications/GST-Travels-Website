@@ -112,7 +112,7 @@ def itinerary(j,links,places,urls):
     use=f'<button type="button" class="btn fill use-route" data-trip="{j}" hidden>Use this route</button>'
     def photo(i):
         name,_,base,_,_,_,_,_,regional,*_=places[i]
-        return f'<a class="sign shot" href="{urls[i]}"><span class="pic"><img src="{i}.webp" alt="" loading="lazy">{"<span class=regional>Regional view</span>" if regional else ""}</span><b>{esc(name)}</b></a>'
+        return f'<a class="sign shot" href="{urls[i]}"><span class="pic"><img src="{i}.webp" alt="" loading="lazy">{"<span class=regional>"+(regional if isinstance(regional,str) else "Regional view")+"</span>" if regional else ""}</span><b>{esc(name)}</b></a>'
     out=[];afloat=False
     for k,(_,title,text,base) in enumerate(days,1):
         parts=[[]]

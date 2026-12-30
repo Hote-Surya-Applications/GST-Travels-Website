@@ -61,6 +61,8 @@
 .poster header nav a:after{content:none}
 .poster header nav a:hover,.poster header nav a:focus-visible{color:var(--gold);translate:.18em 0}
 
+/* On computers the logo sits a little lower. Phones have the bar further down */
+@media(min-aspect-ratio:1001/1000) and (min-width:761px) and (min-height:541px){.poster header .brand{top:5px}}
 /* Links at the bottom are easy to press with a thumb */
 /* Smaller screens */
 @media(max-aspect-ratio:1/1),(max-width:760px) and (max-aspect-ratio:3/2){

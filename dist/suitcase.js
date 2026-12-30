@@ -57,7 +57,7 @@ function cubes(){
  }
  tally()
 }
-const regional=i=>places[i][8]?[node('span',{className:'regional',textContent:'Regional view'})]:[] // the photo shows the area, not the place itself
+const regional=i=>places[i][8]?[node('span',{className:'regional',textContent:places[i][8]===true?'Regional view':places[i][8]})]:[] // the photo shows the area, not the place itself
 const count=key=>trip.saved.filter(i=>places[i][AREA]===key).length
 function dress(li){
  const i=+li.dataset.place,kept=saved(i);li.classList.toggle('out',!kept);li.classList.remove('back')

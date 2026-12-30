@@ -2,6 +2,10 @@
    the header and buttons are in poster.css, the stamps and the island colours in stamps.css. */
 .atlas{--table:var(--button);--band:clamp(10px,1.2vw,24px)}
 .poster .mail{--fill:var(--button);--on-fill:var(--cream);--press:var(--ink);--on-press:var(--cream);--ring:var(--ink)}
+/* At the top of the page the logo and the buttons stand clear of the striped edge of the envelope, on one line */
+.poster.atlas header :is(.brand,.tools){top:var(--drop);transition:translate .5s cubic-bezier(.6,0,.1,1),top .35s,background .3s,box-shadow .3s}
+.atlas{--drop:5px}.atlas:has(header:not(.solid,.open)){--drop:calc(var(--band) + 6px)}
+@media(max-aspect-ratio:1/1),(max-width:760px),(max-height:540px){.atlas{--drop:0px}.atlas:has(header:not(.solid,.open)){--drop:6px}}
 /* --- The envelope */
 .mail{background:var(--paper);color:var(--ink)}
 .mail:before{content:'';position:absolute;inset:0;pointer-events:none;border:var(--band) solid;border-image:repeating-linear-gradient(-45deg,var(--coral) 0 calc(var(--band)*1.5),var(--paper) 0 calc(var(--band)*3),var(--deep) 0 calc(var(--band)*4.5),var(--paper) 0 calc(var(--band)*6)) 1}
@@ -25,7 +29,7 @@
 .chip:hover,.chip[aria-pressed=true]{background:var(--ink);color:var(--cream)}
 .atlas main .chip svg{width:1.3em;height:1.3em}
 .front{position:relative}
-.corner{position:absolute;right:0;top:calc(var(--s)*-4.9);--s:clamp(9px,min(1.18vw,2svh),26px);width:calc(var(--s)*16);height:calc(var(--s)*19);pointer-events:none}
+.corner{position:absolute;right:0;top:calc(var(--s)*-4.9 + var(--band) + 20px);--s:clamp(9px,min(1.18vw,2svh),26px);width:calc(var(--s)*16);height:calc(var(--s)*19);pointer-events:none}
 .stuck{position:absolute;inset:0;list-style:none;margin:0;padding:0}
 /* the holes of a pale stamp only show on pale paper with a shadow behind them */
 .stuck,.picks{filter:drop-shadow(0 0 .8px color-mix(in srgb,var(--ink) 75%,#0000))}
@@ -151,7 +155,7 @@ html:not(.live) .post .pin{height:auto;min-height:100svh;overflow:clip}
 /* Very large screens: the words grow with the screen */
 @media(min-width:1900px){.atlas main{font-size:1.1vw}.atlas main .btn{min-height:2.7em}.plate{font-size:1.1vw}}
 /* Wide, short windows, such as a laptop with a zoomed screen: the stamp stays clear of the header */
-@media(max-height:790px) and (min-aspect-ratio:3/2){.atlas h1{font-size:min(20.6vw,34svh)}.corner{top:calc(var(--s)*-3.4)}}
+@media(max-height:790px) and (min-aspect-ratio:3/2){.atlas h1{font-size:min(20.6vw,34svh)}.corner{top:calc(var(--s)*-3.4 + var(--band) + 20px)}}
 /* Phones on their side */
 @media(max-height:540px) and (min-aspect-ratio:3/2){
  .ask .mail{padding:64px var(--edge) calc(var(--bar) + 18px)}

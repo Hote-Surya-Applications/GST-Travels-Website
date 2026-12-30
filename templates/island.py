@@ -29,7 +29,7 @@ def leaves(ids,places,urls,many):
     def spot(i,cls):
         name,_,base,kind,text,*rest=places[i];first=re.match(r'.+?[.!?](?= [A-Z]|$)',text)[0];big=cls!='half'
         photo=f'<img src="stamps/{i}.webp" srcset="stamps/{i}.webp 480w, {i}.webp {size(i)[0]}w" sizes="(max-aspect-ratio:1/1) 78vw, 36vw" alt="" loading="lazy">' if big else f'<img src="stamps/{i}.webp" alt="" loading="lazy">'
-        return f'''<div class="{cls} {kind.lower()}" data-place="{i}"><a href="{urls[i]}"><span class="photo">{photo}{'<span class="regional">Regional view</span>' if rest[3] else ''}</span><span class="kind">{icon(kind)}{kind}</span><b>{escape(name)}</b><span class="town">{escape(base)}</span>{f'<span class="about">{escape(first)}</span>' if big else ''}</a><button type="button" class="tear" aria-label="Add {escape(name)} to my trip"><i aria-hidden="true"></i><span>In your trip</span></button></div>'''
+        return f'''<div class="{cls} {kind.lower()}" data-place="{i}"><a href="{urls[i]}"><span class="photo">{photo}{'<span class="regional">'+(rest[3] if isinstance(rest[3],str) else 'Regional view')+'</span>' if rest[3] else ''}</span><span class="kind">{icon(kind)}{kind}</span><b>{escape(name)}</b><span class="town">{escape(base)}</span>{f'<span class="about">{escape(first)}</span>' if big else ''}</a><button type="button" class="tear" aria-label="Add {escape(name)} to my trip"><i aria-hidden="true"></i><span>In your trip</span></button></div>'''
     out=[]
     if not many:return [spot(i,'whole') for i in ids]
     big=[i for i in ids if i in BIG];rest=[i for i in ids if i not in BIG];pairs=[rest[k:k+2] for k in range(0,len(rest),2)]
