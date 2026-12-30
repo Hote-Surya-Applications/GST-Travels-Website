@@ -127,11 +127,12 @@ def rise(catalog,links):
     arrow=lambda d,t:f'<button type="button" class="ho-step" data-step="{d}" aria-label="{t}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="{"M12.5 4 6.5 10l6 6" if d<0 else "M7.5 4l6 6-6 6"}"/></svg></button>'
     return f'''<section class="rise" id="start" data-tone="paper"><div class="pin">
 <div class="ho-world"><picture><source media="(max-aspect-ratio:3/4)" srcset="bay-tall.webp"><img class="ho-photo" src="bay.webp" width="3200" height="1454" alt=""></picture>
-<canvas class="ho-wake" aria-hidden="true"></canvas><h1 class="ho-word"><span class="sr">Andaman Islands tours</span>{floating('ANDAMANISLANDS',7,two,two)}</h1><img class="ho-boat" src="bay-speedboat.webp" width="900" height="428" alt=""></div>
+<div class="ho-shade"></div><canvas class="ho-wake" aria-hidden="true"></canvas><h1 class="ho-word"><span class="sr">Andaman Islands tours</span>{floating('ANDAMANISLANDS',7,two,two)}</h1><img class="ho-boat" src="bay-speedboat.webp" width="900" height="428" alt=""></div>
 <div class="offer"><div class="ho-pick" role="group" aria-label="Find a trip"><div class="ho-days" role="group" aria-label="How many days?">{pick}</div>
 <div class="ho-trip"><div class="ho-name" aria-live="polite"><h2>{esc(it['n'])}</h2><p>{esc(it['r'])}</p></div><div class="ho-steps">{arrow(-1,'Trip before')}<small></small>{arrow(1,'Next trip')}</div></div>
 <p class="ho-price"><b>{it['p']}</b><span>per person</span></p>
-<div class="acts"><a class="btn fill" href="{it['u']}">See this trip</a><a class="btn line" href="planner.html">Build your own</a></div></div></div>
+<div class="acts"><a class="btn fill" href="{it['u']}">See this trip</a><a class="btn line" href="planner.html">Build your own</a></div></div>
+<div class="ho-ask"><p><span>Five to seven days in the islands, from</span> <b>{low['rate']}</b> per person.</p><div class="acts"><a class="btn fill" href="#trips">See the trips</a><a class="btn line" href="planner.html">Build your own</a></div></div></div>
 <script type="application/json" class="ho-data">{data}</script>
 </div></section>'''
 

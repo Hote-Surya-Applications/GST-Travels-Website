@@ -51,6 +51,7 @@ html:not(.live) .ho-wake{display:none}
 .home main .ho-price{padding-left:1.7em;border-left:2px dashed #fffaf347;line-height:1.2;font-size:.92em;white-space:nowrap}
 .ho-price b{display:block;font:900 3em/1 var(--display)}.ho-price.long b{font-size:1.9em;line-height:1.15}
 .offer .btn{white-space:nowrap}
+.ho-ask,.ho-shade{display:none}
 .ho-pick .swap{animation:ho-swap .4s ease-out}
 @keyframes ho-swap{from{opacity:0;transform:translateY(.5em)}}
 @media(prefers-reduced-motion:reduce){.ho-pick .swap{transition:none;animation:none}}
@@ -309,6 +310,17 @@ html:not(.live) .slab-in{min-height:0;padding-block:90px}
 }
 @media(max-width:560px) and (max-aspect-ratio:3/2){.spot text{font-size:50px}}
 @media(max-width:350px){.offer .btn.fill{padding-inline:1em}.home main .ho-price.long b{font-size:1.3em}.ho-steps small{display:none}}
+/* Phones: the price in large letters and two buttons in place of the picker, on a soft shade */
+@media(max-width:699px) and (max-aspect-ratio:1/1){
+ .rise{--dh:calc(103px + min(15.8vw,8.7svh));--wb:calc(100svh - var(--dh) - var(--sw)*.056)}
+ .home main .ho-boat{width:calc(var(--sw)*.056)}html:not(.live) main .ho-boat{top:calc(var(--wb) + var(--sw)*(.0325 + .2272) - 50lvh)}
+ .offer{left:20px;right:20px;bottom:calc(var(--bar) + 18px)}.ho-pick{display:none}
+ .ho-ask{display:block;grid-area:3/1/4/3}
+ .home main .ho-ask p{max-width:none;font-weight:600;font-size:min(1.08em,4.4vw);line-height:1.3}.ho-ask p span{display:block}
+ .ho-ask b{display:inline-block;font:900 min(17.5vw,9.6svh)/.9 var(--display);margin:.06em .06em 0 -.02em;filter:drop-shadow(0 .055em 0 #021715b3)}
+ .ho-ask .acts{margin-top:16px}.ho-ask .btn,.ho-ask .btn.line{display:inline-flex;flex:1;justify-content:center;min-height:50px;padding-inline:1em}
+ .ho-shade{display:block;position:absolute;left:calc(var(--sx)*-1);width:100vw;top:0;height:100%;background:linear-gradient(0deg,#02262df0 10%,#02262dc4 calc(var(--bar) + 25%),#02262d59 calc(var(--bar) + 36%),transparent calc(var(--bar) + 50%))}
+}
 /* Short phones */
 @media(max-aspect-ratio:1/1) and (max-height:640px){
  .sail{--hz:66svh;--note:9svh}.live .ship{width:min(80vw,50svh,100svh - 300px)}.live .note h3{margin:.06em 0 .18em}

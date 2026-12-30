@@ -107,15 +107,15 @@ function floats(sel,{amp=.011,tilt=2.1}={}){
 
 // --- 1. The bay from the air: the word comes up at once while the boat sails in. Scroll, and it takes you to the shore
 {
- const el=q('.rise'),world=q('.ho-world',el),boat=q('.ho-boat',el),card=q('.offer',el),canvas=q('.ho-wake',el),pen=canvas.getContext('2d'),letters=all('.ltr',el)
+ const el=q('.rise'),world=q('.ho-world',el),boat=q('.ho-boat',el),card=q('.offer',el),shade=q('.ho-shade',el),canvas=q('.ho-wake',el),pen=canvas.getContext('2d'),letters=all('.ltr',el)
  const AREA=[.3,.42,.7,.5],TALL=1454/3200,N=260 // AREA: where the canvas lies on the picture
  // the course, in parts of the picture: from the open sea to the resting place, then on to the beach
  // the resting place is the fourth point; build() moves the course up or down so that it lies between the word and the picker
- const wide=[[1.08,.62],[.96,.79],[.80,.86],[.64,.825],[.54,.803],[.44,.79],[.362,.72]],tall=[[.80,.50],[.73,.62],[.66,.68],[.585,.655],[.54,.645],[.49,.65],[.435,.625]],deck=q('.ho-pick',el)
+ const wide=[[1.08,.62],[.96,.79],[.80,.86],[.64,.825],[.54,.803],[.44,.79],[.362,.72]],tall=[[.80,.50],[.73,.62],[.66,.68],[.585,.655],[.54,.645],[.49,.65],[.435,.625]],deck=all('.ho-pick,.ho-ask',el)
  const foam=Array.from({length:1500},(_,i)=>({k:i%5<2?0:i%2?1:-1,s:Math.random(),o:(Math.random()+Math.random()+Math.random())/1.5-1,r:.3+Math.random()**3*1.05}))
  let way,rest,W,H,size,len,born=0,quiet=0,passed=[],view
  const build=()=>{
-  const base=small?tall:wide,mid=(card.offsetTop+deck.offsetTop-size*.0235-world.at[1])/size/TALL-base[3][1],c=base.map(([x,y],i)=>[x,y+mid*[1,1,1,1,.7,.35,0][i]]),b=(P,t)=>[0,1].map(k=>(1-t)**3*P[0][k]+3*(1-t)**2*t*P[1][k]+3*(1-t)*t*t*P[2][k]+t**3*P[3][k]),raw=[]
+  const base=small?tall:wide,mid=(card.offsetTop+deck.find(d=>d.offsetHeight).offsetTop-size*.0235-world.at[1])/size/TALL-base[3][1],c=base.map(([x,y],i)=>[x,y+mid*[1,1,1,1,.7,.35,0][i]]),b=(P,t)=>[0,1].map(k=>(1-t)**3*P[0][k]+3*(1-t)**2*t*P[1][k]+3*(1-t)*t*t*P[2][k]+t**3*P[3][k]),raw=[]
   for(let i=0;i<=400;i++)raw.push(i<200?b(c.slice(0,4),i/200):b(c.slice(3),(i-200)/200))
   // even steps, so the boat keeps its speed
   const far=[0];for(let i=1;i<=400;i++)far.push(far[i-1]+Math.hypot(raw[i][0]-raw[i-1][0],(raw[i][1]-raw[i-1][1])*TALL))
@@ -161,7 +161,7 @@ function floats(sel,{amp=.011,tilt=2.1}={}){
   const k=1+fly*1.25,to=(n,here,aim,whole,view)=>clamp(mix(here,aim,fly)-here*k+(k-1)*n,view-n-whole*k,-n)
   const tx=to(world.at[0],x*size+world.at[0],vw*.5,size,vw),ty=to(world.at[1],y*size+world.at[1],view*.54,size*TALL,view)
   world.style.transform=`translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${k.toFixed(4)})`
-  put(card,'opacity',1-part(p,.05,.17));card.style.transform=`translateY(${(part(p,0,.2)*60).toFixed(1)}px)`;put(card,'pointerEvents',p>.13?'none':'')
+  put(card,'opacity',1-part(p,.05,.17));put(shade,'opacity',1-part(p,.05,.26));card.style.transform=`translateY(${(part(p,0,.2)*60).toFixed(1)}px)`;put(card,'pointerEvents',p>.13?'none':'')
  },()=>{
   size=world.offsetWidth;world.at=[world.offsetLeft,world.offsetTop];view=q('.pin',el).offsetHeight;build()
   W=canvas.width=Math.round(Math.min(1700,size*AREA[2]*Math.min(devicePixelRatio||1,1.5)));H=canvas.height=Math.round(W*AREA[3]*TALL/AREA[2])
