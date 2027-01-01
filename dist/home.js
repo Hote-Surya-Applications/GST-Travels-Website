@@ -70,6 +70,9 @@ month(new Date(Date.now()+198e5).getUTCMonth())
 
 if(!live){q('.reef').dataset.tone='dark';poster.start();return}
 
+// The photos inside the big day numbers load two screens before the trips arrive
+{const nums=all('.num'),near=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){near.disconnect();nums.forEach(n=>n.classList.add('near'))}},{rootMargin:'200% 0px'});all('.slab').forEach(s=>near.observe(s))}
+
 // ============================ Motion from here on ============================
 // palette as numbers, so scenes can blend between inks
 const probe=document.createElement('i');main.append(probe)

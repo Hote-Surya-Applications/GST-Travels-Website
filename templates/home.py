@@ -136,9 +136,16 @@ def rise(catalog,links):
 <script type="application/json" class="ho-data">{data}</script>
 </div></section>'''
 
+# Small pictures on the page get a copy in dist/small that is still larger than they are ever shown; very sharp screens take the full photo.
+# When a photo in dist is replaced, make its copies again from the new one: width 560 for the sentence, 900 for the islands (webp, quality 92)
+SMALL={(70,560):1024,(55,560):1152,(52,560):1500,(56,560):1155,(55,900):1152,(57,900):2000,(24,900):2560,(67,900):1154,(72,900):1152} # photo, width of the copy: width of the full photo
+PEEK,SNAP='min(22vw,24.1svh,259px)','min(49vw,48svh)' # never less than the width the pictures are shown at in home.css
+def small(i,w,sizes):
+    full=SMALL.get((i,w));return f'src="{i}.webp"'+(f' srcset="small/{i}-{w}.webp {w}w, {i}.webp {full}w" sizes="{sizes}"' if full else '')
+
 def tell():
     words=lambda t:''.join(f'<span class="w">{w}</span> ' for w in t.split())
-    story=''.join(f'<span class="peek"><img src="{b}.webp" loading="lazy" alt=""></span> ' if isinstance(b,int) else words(b) for b in STORY)
+    story=''.join(f'<span class="peek"><img {small(b,560,PEEK)} loading="lazy" alt=""></span> ' if isinstance(b,int) else words(b) for b in STORY)
     return f'<section class="tell" data-tone="light"><p class="ho-by">The picture above is an illustration, not a photo of one real beach.</p><p class="say">{story}</p><p class="say">{words(STORY_END)}</p></section>'
 
 def sail():
@@ -165,7 +172,7 @@ def chart(counts,pages):
     ports=''
     for key,piece,name,alias,text,pics,at,span in PORTS:
         x,y=xy(*at);n=counts[key]
-        ports+=f'''<li class="port" data-land="{piece}" data-view="{x},{y},{span}"><p class="alias">{alias}</p><h3>{name}</h3><p>{text}</p><a class="btn fill" href="{pages[key]}">See {'all' if n>9 else 'the'} {n} places</a><div class="snaps">{''.join(f'<img src="{i}.webp" loading="lazy" alt="">' for i in pics)}</div></li>'''
+        ports+=f'''<li class="port" data-land="{piece}" data-view="{x},{y},{span}"><p class="alias">{alias}</p><h3>{name}</h3><p>{text}</p><a class="btn fill" href="{pages[key]}">See {'all' if n>9 else 'the'} {n} places</a><div class="snaps">{''.join(f'<img {small(i,900,SNAP)} loading="lazy" alt="">' for i in pics)}</div></li>'''
     return f'''<section class="chart" id="islands" data-tone="{MAP_TONE}"><div class="edge" aria-hidden="true">{crest(400,20)}</div><div class="pin">
 <svg class="sheet" viewBox="-900 0 2700 3500" aria-hidden="true"><g class="grid">{lines}</g><g class="shoal a">{shoal}</g><g class="shoal b">{shoal}</g><g class="land">{pieces}</g><path class="wake" d="{curve(VOYAGE)}"/><g class="names">{marks}{towns}</g><g class="dot"><circle r="9"/><circle r="4"/></g></svg>
 <div class="chart-title"><h2>836 islands. Start with these six.</h2><p>Andaman and Nicobar together count 836 islands, islets and rocky outcrops.</p><a class="btn fill" href="destinations.html">Browse all {sum(counts.values())} places</a></div>
