@@ -65,6 +65,11 @@ html:not(.live) .miles{padding:0 var(--edge) 9svh}html:not(.live) .miles div{bor
 .cost dl{margin:0}.cost dl div{display:grid;grid-template-columns:8.5em 1fr;gap:1em;padding:.85em 0;border-top:2px solid color-mix(in oklab,var(--cream) 18%,transparent)}.cost dt{font-weight:700;color:var(--gold)}.cost dd{margin:0}
 .poster main .terms{font-size:.92em;margin:1.1em 0 1.8em}
 .poster main .mapbox{width:100%;height:auto;max-height:76svh;overflow:hidden;border-radius:24px;fill:none}.isles{fill:var(--deep)}.sea-way{stroke:var(--gold);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.spot{stroke:var(--cream);stroke-width:20;stroke-linecap:round}.mapbox text{fill:var(--cream);font:700 29px DM,sans-serif;paint-order:stroke;stroke:var(--ink);stroke-width:8;stroke-linejoin:round}
+/* --- Questions. The van drives on along the road below them */
+.pq{--ask:var(--deep);position:relative;z-index:1;overflow:clip;background:var(--cream);color:var(--ink);display:grid;grid-template-columns:1fr 1.25fr;gap:4vw 6vw;align-items:start;padding:15svh var(--edge) calc(12svh + clamp(110px,19svh,230px))}
+.live .pq-say{position:sticky;top:15svh}.poster main .pq h2{color:var(--button);font-size:min(var(--lg),7vw)}.poster main .pq-say p{margin-top:1.3em;max-width:25em;font-size:1.1em}.pq-say a{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+.pq-road{position:absolute;left:0;right:0;bottom:0;height:clamp(26px,4.4svh,54px);background:var(--deep)}.pq-road:before{content:'';position:absolute;inset:auto 0 46% 0;height:5px;background:repeating-linear-gradient(90deg,var(--gold) 0 46px,#0000 46px 82px);opacity:.75}
+.poster main .pq-road .van{left:var(--edge);bottom:58%;height:clamp(76px,12.5svh,160px)}
 .onward{position:relative;z-index:1;display:grid;justify-items:center;gap:.6em;padding:13svh var(--edge) 14svh;text-align:center;background:var(--sea);color:var(--ink);font-weight:700;font-size:1.15em;transition:background .35s,color .35s;--ring:var(--ink)}
 .onward b{font:900 var(--xl)/.86 var(--display);text-transform:uppercase;color:var(--deep);text-wrap:balance;transition:color .35s}.onward:hover{background:var(--button);color:var(--cream)}.onward:hover b{color:var(--cream)}.onward:focus-visible{outline-offset:-8px!important}
 
@@ -79,6 +84,7 @@ html:not(.live) .miles{padding:0 var(--edge) 9svh}html:not(.live) .miles div{bor
  .poster main .prop{--s:.92svh;height:calc(var(--h)*var(--s));width:calc(var(--h)*var(--s)*var(--r))}.live .stay p{bottom:calc(var(--low) + 26svh);font-size:1.25em}
  .live .finish .ground{padding-right:8vw;width:calc(100vw + 60svh)}.last{padding:1.4em}
  .poster main .hills{height:20svh}.live .miles{left:10px;right:10px;translate:none}.live .miles div{justify-content:space-between;gap:0;max-width:34rem;margin:auto}.live .miles a{flex:1 1 0;min-width:0;padding:0;font-size:.95rem}.live .miles a:is(:first-child,:last-child){flex-grow:1.5}
+ .pq{grid-template-columns:minmax(0,1fr);padding-top:11svh;gap:5svh}.live .pq-say{position:static}.poster main .pq h2{font-size:var(--lg)}
  .cost{grid-template-columns:1fr;padding-block:11svh}.cost dl div{grid-template-columns:6.2em 1fr}.mapbox text{font-size:36px}
 }
 @media(max-height:760px) and (min-aspect-ratio:3/2){.hello{--maxh:32svh}.live .hello{margin-bottom:calc(var(--low) + 3svh)}}

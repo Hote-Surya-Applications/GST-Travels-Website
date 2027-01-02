@@ -4,6 +4,8 @@ import json,math,random
 from templates.scenery import ridge,frond,palm,swell
 from templates.lettering import advance,letter,spread
 from templates.chart import land,xy
+from templates.questions import SIX_DAYS,TRIP_COST,words
+from templates.trips import HIGH,LOW,money
 
 EMAIL='gsttravels25@gmail.com'
 MAP_TONE='light' # 'dark' when --map in dist/home.css is a dark colour, so the header turns pale over it
@@ -54,6 +56,7 @@ MONTHS=[
 
 QUESTIONS=[
     ('How do I get there?','Fly into Veer Savarkar International Airport in Sri Vijaya Puram (Port Blair), connected with mainland cities such as Chennai, Kolkata and Delhi. Ferries to Havelock usually take about 1.5 to 2.5 hours. Timings change with the operator and the weather.'),
+    ('What does a trip cost?',f'Our trips cost {money(LOW)} to {money(HIGH)} per person for 5 to 7 days, with hotels, meals, ferries and permits. Flights come on top. [Work out the cost for your group]({TRIP_COST})'),
     ('Do Indian travellers need a permit?','Indian citizens do not need an entry permit for the main tourist islands. Tribal reserves stay closed to visitors, and some forest sites need their own permit.'),
     ('What about foreign visitors?','You need a valid Indian visa and must follow the current registration rules. Most popular islands are open without a Restricted Area Permit, with exceptions for some nationalities and areas. Check the latest official rules before booking.'),
     ('Will my phone and cards work?','Mobile data can be slow or patchy away from the capital. Carry some cash and save your tickets offline.'),
@@ -224,7 +227,7 @@ def days(catalog,links):
 <div class="count"><p class="num" style="--pic:url({first['pic']}.webp)" aria-hidden="true">{n}</p><h3><span class="sr">{n} days, </span><span aria-hidden="true">days, </span>{n-1} nights</h3></div>
 <svg class="way" viewBox="{x0} {y0} {x1-x0} {y1-y0}" role="img" aria-label="Route between Port Blair, Havelock and Neil Island"><g class="isles">{isles}</g><mask id="m{n}" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="3600"><path class="reveal-line" pathLength="1" d="{line}"/></mask><path class="line" mask="url(#m{n})" d="{line}"/>{spots(first)}</svg>
 <div class="trips"><ul class="fares">{rows}</ul><h4>{first['name'].replace('&','&amp;')}, day by day</h4><ol class="plan">{plan}</ol></div></div></section>'''
-    return f'''<section class="days" id="trips" data-tone="{MAP_TONE}"><div class="days-head"><h2>How many days have you got?</h2><p>Every trip starts and ends in Port Blair and sails to Havelock and Neil. Rates are per person, from our brochure. Confirm them for your dates.</p></div>
+    return f'''<section class="days" id="trips" data-tone="{MAP_TONE}"><div class="days-head"><h2>How many days have you got?</h2><div><p>Every trip starts and ends in Port Blair and sails to Havelock and Neil. Rates are per person, from our brochure. Confirm them for your dates.</p><p class="days-links"><a class="more" href="tours.html">All Andaman tour packages</a><a class="more" href="{SIX_DAYS}">6-day itinerary</a><a class="more" href="{TRIP_COST}">What a trip costs</a></p></div></div>
 <div class="stack">{out}</div></section>'''
 
 def reef():
@@ -245,7 +248,7 @@ def year():
 </section>'''
 
 def know():
-    return '<section class="know" data-tone="light"><h2>Before you pack</h2><div>'+''.join(f'<details name="know"{" open" if i==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i,(q,a) in enumerate(QUESTIONS))+'<a class="more" href="travel-tips.html">Read all travel tips</a></div></section>'
+    return '<section class="know" data-tone="light"><h2>Before you pack</h2><div>'+''.join(f'<details name="know"{" open" if i==0 else ""}><summary>{q}</summary><p>{words(a)}</p></details>' for i,(q,a) in enumerate(QUESTIONS))+'<a class="more" href="travel-tips.html">Read all travel tips</a></div></section>'
 
 def names_sea(places):
     """A sea made of place names. Each line holds its names twice, so it can slide for ever."""

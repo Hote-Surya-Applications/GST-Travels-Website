@@ -5,6 +5,10 @@
 .w6{--wall:var(--gold);--on:var(--ink);--head:var(--button);--rim:var(--button);--low:var(--sea);--flap:var(--button)}
 .w7{--wall:var(--sea);--on:var(--ink);--head:var(--deep);--rim:var(--deep);--low:color-mix(in oklab,var(--coral) 40%,var(--sea));--flap:var(--deep)}
 .departures [hidden]{display:none!important}
+/* the clock and the buttons wait for the script, but keep their place: the table must not jump when they come */
+@media(scripting:enabled){.departures .board-top [hidden]{display:flex!important;visibility:hidden}
+ /* until the script has chosen a trip, only the first choice stands under the board (and the one a link asks for) */
+ .departures:not(.chosen) .trip:not([data-key="6"],:target){display:none}}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 
 /* --- Split flaps: one tile for each letter */
@@ -14,11 +18,12 @@
 .flaps .gap{background:none;width:calc(var(--fw)*.55)}.flaps .gap:after{content:none}
 
 /* --- The terminal */
-.hall{position:relative;background:var(--sea);color:var(--ink);min-height:100svh;padding:max(84px,11svh) var(--edge) 0;overflow:hidden}
-.poster .hall h1{margin:0;padding:0;display:flex;justify-content:space-between;font-size:1rem;letter-spacing:0;line-height:1;text-shadow:none;animation:none;--fw:min(7.15vw,14.5svh);--fh:calc(var(--fw)*1.24);--sp:.55vw;--tile:var(--button)}
+.hall{position:relative;background:var(--sea);color:var(--ink);min-height:100svh;padding:max(112px,12.5svh) var(--edge) 0;overflow:hidden}
+.poster .hall h1{margin:0;padding:0;display:flex;justify-content:space-between;font-size:1rem;letter-spacing:0;line-height:1;text-shadow:none;animation:none;--fw:min(4.16vw,14.5svh);--fh:calc(var(--fw)*1.24);--sp:.34vw;--tile:var(--button)}
 .poster .hall h1 .flaps{position:static;transform:none;animation:none;color:inherit;font:inherit;letter-spacing:0;padding:0;right:auto;top:auto}.hall h1 .sr{animation:none;transform:none}
-.board{position:relative;margin-top:3.4svh;background:var(--ink);color:var(--cream);border-radius:clamp(14px,1.4vw,30px);padding:clamp(16px,1.7vw,40px) clamp(16px,2vw,48px) clamp(10px,1.2vw,28px);--ring:var(--gold);scroll-margin-top:90px}
-.board:before,.board:after{content:'';position:absolute;bottom:100%;left:12%;width:8px;height:3.4svh;background:var(--ink)}.board:after{left:auto;right:12%}
+/* the line under the title stands between the two rods that hold the board */
+.poster main .dq-lead{margin:0 clamp(8px,2.2vw,56px);border:solid var(--ink);border-width:0 8px;padding:.95em clamp(14px,1.7vw,44px);font-size:1.1em;font-weight:600;text-wrap:balance}
+.board{position:relative;background:var(--ink);color:var(--cream);border-radius:clamp(14px,1.4vw,30px);padding:clamp(16px,1.7vw,40px) clamp(16px,2vw,48px) clamp(10px,1.2vw,28px);--ring:var(--gold);scroll-margin-top:90px}
 .board-top{display:flex;align-items:center;gap:1.2em 2.4em;flex-wrap:wrap;margin-bottom:.6em}
 .poster main .board h2{font-size:clamp(1.7rem,2.5vw,3.4rem);color:var(--gold);margin-right:auto}
 .clock{display:flex;align-items:center;gap:.7em;--fw:1.25em;--fh:1.75em;--sp:2px;--tile:var(--deep);font-weight:600}
@@ -32,7 +37,7 @@
 .board tr:hover,.board tr:has(a:focus-visible){background:color-mix(in oklab,var(--deep) 40%,var(--ink))}
 .board tr:hover .flaps,.board tr.on .flaps{--tile:var(--gold);--letter:var(--ink)}
 .c-rate{font:900 clamp(1.15rem,1.5vw,2.2rem)/1.1 var(--display)!important;color:var(--gold);white-space:nowrap}.c-days,.c-hotel{white-space:nowrap}
-.under{padding:1.5em 0 1em;font-weight:600;max-width:46em}
+.under{padding:1.5em 0 1em;font-weight:600;max-width:46em}.under a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
 .harbour{position:relative;height:clamp(110px,17svh,230px);margin:0 calc(var(--edge)*-1)}
 .poster main .harbour .crest{position:absolute;left:-5%;width:160%;height:90%;bottom:-6%;fill:color-mix(in oklab,var(--coral) 55%,var(--sea))}.poster main .harbour .crest:last-child{fill:var(--coral);height:62%;bottom:-4%}
 .boat{position:absolute;left:0;bottom:44%;width:clamp(110px,12vw,260px)}.poster main .boat svg{display:block;width:100%}
@@ -91,12 +96,30 @@ html:not(.live) .daylog{display:grid;gap:8svh}html:not(.live) .daylog li{display
 .poster main .arrive h2{margin:0;font-size:var(--lg)}.w7 .arrive h2{color:var(--deep)}.arrive p{margin-top:1.1em!important}
 .w6 .arrive{--head:var(--deep)}
 .others-line a{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em;margin-right:.8em;display:inline-block;padding:.3em 0}
-.notes{background:var(--ink);color:var(--cream);padding:15svh var(--edge);display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;align-items:center}
-.poster main .notes h2{color:var(--gold);font-size:var(--lg)}.notes .acts{margin:1.4em 0 1em}.notes p{font-size:1.1em}
+/* How many days do you need? Three signs, as over the gates of a terminal */
+.dq{background:var(--cream);color:var(--ink);padding:16svh var(--edge) 17svh}
+.dq-head{display:grid;grid-template-columns:1.5fr 1fr;gap:4vw;align-items:end;margin-bottom:7svh}.poster main .dq-head h2{color:var(--button);font-size:var(--lg)}.dq-head p{font-size:1.1em}.dq-head a,.dq-body a b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}.dq-head a{font-weight:700}
+.dq-gates{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,44px);border-top:8px solid var(--ink)}
+.dq-gate{position:relative;display:flex;flex-direction:column;margin-top:clamp(26px,4svh,56px);background:var(--wall);color:var(--on);border-radius:clamp(14px,1.4vw,30px)}
+.dq-gate:before,.dq-gate:after{content:'';position:absolute;bottom:100%;left:16%;width:8px;height:clamp(26px,4svh,56px);background:var(--ink)}.dq-gate:after{left:auto;right:16%}
+.poster main .dq-gate h3{--fw:min(4.1vw,92px);--fh:calc(var(--fw)*1.3);--sp:.3vw;--tile:color-mix(in oklab,var(--deep) 45%,var(--ink));--letter:var(--gold);background:var(--ink);padding:clamp(14px,1.5vw,34px) clamp(16px,1.8vw,42px);border-radius:clamp(14px,1.4vw,30px) clamp(14px,1.4vw,30px) 0 0;line-height:1;letter-spacing:0}
+.dq-body{flex:1;display:flex;flex-direction:column;padding:clamp(18px,1.9vw,44px) clamp(16px,1.8vw,42px) clamp(10px,1vw,24px)}
+.dq-from{font-weight:600}.dq-from b{font:900 var(--md)/1.1 var(--display);color:var(--head)}.w6 .dq-from b{color:var(--ink)}.poster main .dq-from+p{margin:.7em 0 1.3em}
+.dq-body ul{list-style:none;margin:auto 0 0;padding:0}.dq-body li{border-top:2px solid color-mix(in srgb,currentColor 30%,transparent)}
+.dq-body a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 1em;padding:.72em 0;min-height:48px}.dq-body a b{font-weight:700}.dq-body a:hover b{text-underline-offset:.4em}.dq-body a span{white-space:nowrap}
+.poster .dq-gate a:focus-visible{outline-color:currentColor}
+.notes{--ask:var(--gold);background:var(--ink);color:var(--cream);padding:15svh var(--edge);display:grid;grid-template-columns:1fr 1.15fr;gap:5vw;align-items:start}
+.live .dq-talk{position:sticky;top:15svh}
+.poster main .notes h2{color:var(--gold);font-size:var(--lg)}.notes .acts{margin:1.4em 0 1em}.dq-talk p{font-size:1.1em}.poster main .dq-talk h2+p{margin-top:1.2em}.dq-talk .more{margin-right:1.3em}
 
+/* one row above the table, also in the wider stand-in font before ours has loaded */
+@media(min-width:1180px) and (min-aspect-ratio:1/1){.poster main .board h2{flex:1 1 0;min-width:0;white-space:nowrap;overflow-x:clip}}
+@media(min-width:1101px) and (max-width:1420px) and (min-aspect-ratio:1/1){.c-meals{width:10.8em}}
 @media(max-width:1100px) and (min-aspect-ratio:1/1){.c-meals,.board thead th:last-child{display:none}}
 @media(max-aspect-ratio:1/1),(max-width:760px) and (max-aspect-ratio:3/2){
- .hall{padding-top:calc(70px + 3svh)}.poster .hall h1{flex-direction:column;gap:1.4vw;--fw:calc((100vw - 2*var(--edge) - 5*1.4vw)/6);--sp:1.4vw;--fh:calc(var(--fw)*1.16)}
+ .hall{padding-top:calc(70px + 3svh)}.poster .hall h1{flex-direction:column;gap:1.4vw;--fw:calc((100vw - 2*var(--edge) - 7*1.3vw)/8);--sp:1.3vw;--fh:calc(var(--fw)*1.2)}.poster main .dq-lead{font-size:1.04em;padding-inline:12px}
+ /* four lines, also before the font has loaded: the board below must not jump */
+ @media(max-width:429px){.poster main .dq-lead{min-height:calc(4lh + 1.9em)}}
  .board{margin-inline:calc(var(--edge)*-.5)}.poster main .board h2{width:100%}.clock{margin-right:auto}.sift button{padding:0 clamp(.7em,3.4vw,1.1em)}
  .board thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.board table,.board tbody{display:block}
  .board tbody{--fw:min(calc((100vw - var(--edge) - 32px - 40px)/20.2),30px)}
@@ -108,10 +131,11 @@ html:not(.live) .daylog{display:grid;gap:8svh}html:not(.live) .daylog li{display
  .poster main .entry h3{font-size:clamp(1.65rem,min(7.4vw,4.3svh),3.6rem);margin:.1em 0 .3em}.live .entry p{font-size:min(1em,2.2svh);line-height:1.4}.live .sleep{margin-top:.4em!important}.live .entry .more{margin-top:.2em}
  .sill{height:calc(var(--bar) + 10svh)}.pier{bottom:calc(var(--bar) + 2svh)}
  html:not(.live) .daylog li{grid-template-columns:1fr}
- .arrive,.notes{grid-template-columns:1fr;padding-block:12svh}
+ .arrive,.notes{grid-template-columns:1fr;padding-block:12svh}.live .dq-talk{position:static}
+ .dq{padding-block:12svh 13svh}.dq-head{grid-template-columns:1fr;gap:1.2em;margin-bottom:5svh}.dq-gates{grid-template-columns:1fr;border:0;gap:0}.dq-gate:first-child:before,.dq-gate:first-child:after{content:none}.dq-gate:first-child{margin-top:0}.poster main .dq-gate h3{--fw:min(11vw,76px);--sp:1vw}.dq-body ul{margin-top:.4em}
 }
 @media(max-height:540px) and (min-aspect-ratio:3/2){
- .hall{padding-top:64px}.poster .hall h1{--fw:min(6.6vw,20svh)}.trip-head{padding-block:70px 40px}
+ .hall{padding-top:72px}.trip-head{padding-block:70px 40px}
  .live .ride .pin{--gy:58px;--gw:44vw;--gh:calc(100svh - 58px - 74px)}.live .ride .dial{top:52px;--fw:36px}.live .ride .daylog{top:52px}.live .entry{top:52px}
  .poster main .entry h3{font-size:1.5rem;margin:.1em 0 .2em}.live .entry p{font-size:.9rem;line-height:1.35}.live .sleep{margin-top:.3em!important}.live .entry .more{margin-top:0}
  .sill{height:calc(var(--bar) + 54px)}.pier{bottom:calc(var(--bar) + 5px)}.arrive,.notes{padding-block:60px}

@@ -77,7 +77,28 @@ A departure board with all the trips, then a ride: every day passes outside
 the ferry window. The words are in templates/departures.py, the trips and
 prices in templates/packages.py. Run python build.py after a change. The
 layout is in dist/departures.css, the movement in dist/departures.js. A link
-such as tours.html#route-7-bay opens one trip.
+such as tours.html#route-7-bay opens one trip. LENGTH in the same file holds
+the words about 5, 6 and 7 days.
+
+Six days and trip cost (two guides)
+andaman-itinerary-6-days.html is a wall calendar that loses a sheet for every
+day. Its words are in templates/sixdays.py, the looks in dist/sixdays.css, the
+movement in dist/sixdays.js. A link such as
+andaman-itinerary-6-days.html#day-3 opens one day.
+andaman-trip-cost.html prints a bill, lists all prices and has a calculator.
+Its words are in templates/bill.py, the looks in dist/bill.css, the movement
+and the sums in dist/bill.js. The package prices come from
+templates/packages.py. Nothing that a visitor types is sent anywhere.
+Both guides name ferry times, opening hours and official ticket prices with the
+day they were checked. Look at them again every season: TIMES in sixdays.py,
+FARES, MUSEUMS and CHECKED in bill.py. New ferry fares start on 1 April.
+Run python build.py after a change.
+
+Questions and answers
+The questions on the Tours page, the 8 trip pages and the two guides are in
+templates/questions.py. Write only what the brochure or an official page says.
+When a trip or a price changes, read its answers again, and LENGTH, sixdays.py
+and bill.py too.
 
 History page
 A cut tree trunk. Every ring is a time in the islands' story: the oldest is in
@@ -114,6 +135,17 @@ Credits for all the pages with drawings
 Londrina Solid font, SIL Open Font License (dist/londrina-license.txt).
 Lenis smooth scrolling, MIT licence (dist/lenis-license.txt).
 Island outlines from Natural Earth, public domain. Not for navigation.
+
+Which trip goes where
+templates/trips.py reads the trips and finds the places each one visits. The
+place pages use it for "Trips to ...". A new day title in packages.py needs a
+line in STOPS there.
+
+Google
+templates/seo.py writes the page titles, the facts for Google, sitemap.xml and
+robots.txt. A new page needs a title there. templates/dates.json remembers the
+day on which the words of a page last changed: the sitemap tells it to Google.
+Do not edit dates.json by hand.
 
 Footer
 The end of every page is templates/footer.py (words and links), dist/footer.css

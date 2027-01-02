@@ -1,0 +1,117 @@
+/* The guide "Andaman itinerary for 6 days": a wall calendar whose sheets are torn off, one for each day.
+   The palette is at the top of style.css, header, buttons and questions in poster.css. sixdays.js moves the sheets. */
+.sixdays [hidden]{display:none!important}
+.sd-acts{display:flex;flex-wrap:wrap;gap:12px}
+.sd{position:relative;background:var(--gold);color:var(--ink);--n:6}
+.poster .sd-hello h1{margin:0;padding:0;font:900 min(9.2vw,15svh)/.86 var(--display);letter-spacing:-.005em;text-shadow:none;animation:none;color:var(--button)}
+.poster main .sd-hello p{font-size:1.18em;font-weight:600;max-width:29em;margin:1.2em 0 1.4em}
+.sd-days{list-style:none;margin:0;padding:0}
+.poster main .sd-text h2{color:var(--button);font-size:min(5.8vw,11.5svh)}.poster main .sd-text h2+p{font-size:1.18em;margin:.9em 0 1.1em;max-width:28em}
+.sd-text a{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+.sd-facts{display:flex;flex-wrap:wrap;gap:.6em 2.2em;margin:0}.sd-facts dt{font-size:.9em;font-weight:600}.sd-facts dd{margin:0;font:900 var(--md)/1.05 var(--display)}
+
+/* --- A sheet of the calendar: the day in big letters and a photo */
+.sd-sheet{position:relative;margin:0;background:var(--cream);color:var(--ink);display:flex;flex-direction:column}
+.sd-pic{display:block;flex:1;min-height:0;overflow:hidden}.sd-pic img{display:block;width:100%;height:100%;object-fit:cover}
+/* this photo has its name written in the corner */
+.sd-pic img[src^="24."]{scale:1.17;transform-origin:62% 0}
+.sd-day{display:flex;align-items:flex-end;gap:.1em;line-height:1}.sd-day span,.sd-day b{font-family:var(--display);font-weight:900}.sd-day b{line-height:.78;color:var(--button)}.sd-day i{font-style:normal;font-weight:700;margin-left:auto;text-align:right}
+html:not(.live) .sd .pin{height:auto;min-height:0;padding:15svh var(--edge) 10svh;overflow:visible}html:not(.live) .sd .pin>*{position:static}html:not(.live) .sd-hello h1{text-wrap:balance}
+html:not(.live) .sd-days{display:grid;gap:8svh;margin-top:10svh}html:not(.live) .sd-days li{display:grid;grid-template-columns:min(36vw,460px) 1fr;gap:5vw;align-items:center;scroll-margin-top:20px}
+html:not(.live) .sd-sheet{aspect-ratio:.9;padding:18px;gap:16px;border-top:20px solid var(--deep)}html:not(.live) .sd-day span{font-size:1.9rem}html:not(.live) .sd-day b{font-size:5.6rem;margin-left:.08em}
+
+/* --- The calendar on the wall. --cw and --ch are its size */
+.live .sd{height:calc(100lvh + var(--n)*82vh)}
+.live .sd .pin{--cw:min(39vw,68svh);--ch:min(77svh,calc(var(--cw)*1.22));--cx:calc(100vw - var(--edge) - var(--cw) - 3.2vw);--cy:15.5svh;background:var(--gold)}
+.sd-cal{left:var(--cx);top:var(--cy);width:var(--cw);height:var(--ch);z-index:2}
+.sd-pile{position:absolute;inset:0;background:var(--cream)}
+/* the edge of the pad: a few sheets lie below */
+.sd-pile:after{content:'';position:absolute;inset:0;box-shadow:0 3px 0 var(--mint),0 5px 0 var(--ink),0 8px 0 var(--cream),0 10px 0 var(--ink),0 13px 0 var(--mint),0 15px 0 var(--ink);opacity:.9;z-index:-1}
+.live .sd-sheet{position:absolute;inset:0;padding:calc(var(--ch)*.115) calc(var(--ch)*.034) calc(var(--ch)*.034);gap:calc(var(--ch)*.028);will-change:transform;transform-origin:100% 0;
+ --teeth:conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) 0 0/14px 8px repeat-x;-webkit-mask:linear-gradient(#000 0 0) 0 7px/100% 100% no-repeat,var(--teeth);mask:linear-gradient(#000 0 0) 0 7px/100% 100% no-repeat,conic-gradient(from -45deg at 50% 100%,#0000 0,#000 1deg 89deg,#0000 90deg) 0 0/14px 8px repeat-x}
+.live .sd-day span{font-size:calc(var(--ch)*.085);padding-bottom:.02em}.live .sd-day b{font-size:calc(var(--ch)*.36);margin:0 .06em}.live .sd-day i{font-size:max(14px,calc(var(--ch)*.03));padding-bottom:.25em}
+.sd-sheet.sd-cover{background:var(--button);color:var(--cream);justify-content:space-between;--ring:var(--cream)}
+.sd-cover p{font-family:var(--display);font-weight:900;line-height:.8}.sd-cover .sd-six{font-size:calc(var(--ch)*.78);line-height:.74;text-align:center;color:var(--gold);flex:1;display:grid;place-items:center}
+.sd-cover .sd-words{display:flex;justify-content:space-between;align-items:baseline;font-size:calc(var(--ch)*.105);padding:0 .2em .18em}
+.sd-top{position:absolute;z-index:20;left:-2%;right:-2%;top:-1.5%;height:10.5%;background:var(--deep);display:flex;align-items:center;justify-content:center;color:var(--gold);font:900 calc(var(--ch)*.05)/1 var(--display);letter-spacing:.06em;border-radius:6px}
+.sd-top i{position:absolute;top:-28%;width:3.2%;height:78%;border-radius:99px;background:var(--ink);box-shadow:inset 0 0 0 2px var(--gold)}.sd-top i:nth-of-type(1){left:14%}.sd-top i:nth-of-type(2){right:14%}
+.poster main .sd-string{position:absolute;left:12%;width:76%;bottom:calc(100% + 1%);height:5.2svh;fill:none;stroke:var(--ink);stroke-width:3;overflow:visible}
+.sd-nail{position:absolute;left:50%;bottom:calc(101% + 5.2svh - 7px);width:16px;height:16px;border-radius:50%;background:var(--ink);translate:-50% 0}
+
+/* --- The words beside it */
+.live .sd-hello,.live .sd-days li{position:absolute;left:var(--edge);width:calc(var(--cx) - var(--edge) - 4.6vw);top:13svh;bottom:calc(var(--bar) + 14svh);display:flex;flex-direction:column;justify-content:center}
+.live .sd-days{position:static}
+.live .sd-hello,.live .sd-text{opacity:0;transform:translateX(46px);pointer-events:none;transition:opacity .22s,transform .3s}
+.live .sd .on.sd-hello,.live .sd .on .sd-text{opacity:1;transform:none;pointer-events:auto;transition:opacity .4s .1s,transform .55s .08s cubic-bezier(.2,.8,.2,1)}
+.live .sd .gone.sd-hello,.live .sd .gone .sd-text{transform:translateX(-46px)}
+/* before the script has hung up the calendar only the first words show */
+.live .sd:not(.up) .sd-hello{opacity:1;transform:none;pointer-events:auto}.live .sd:not(.up) .sd-days{display:none}
+/* the days: a red pencil ring marks where you are */
+.sd-nav{left:calc(var(--edge) - 10px);bottom:calc(var(--bar) + 4.6svh);display:flex;gap:clamp(2px,.5vw,10px);z-index:3}
+.sd-nav button{position:relative;width:56px;height:52px;font:900 1.75rem/1 var(--display)}@media(hover:hover){.sd-nav button:hover{color:var(--button)}}
+.poster main .sd-nav svg{position:absolute;inset:-4px -5px;width:calc(100% + 10px);height:calc(100% + 8px);fill:none;stroke:var(--coral);stroke-width:5;stroke-linecap:round;overflow:visible;pointer-events:none}
+.sd-nav path{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .2s,opacity .2s}.sd-nav [aria-current] path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .6s .1s cubic-bezier(.4,0,.3,1)}
+
+/* --- The plan as a table */
+.sd-plan{background:var(--cream);color:var(--ink);padding:16svh var(--edge) 14svh}.poster main .sd-plan h2{color:var(--button);font-size:var(--lg);margin-bottom:.55em}
+.sd-plan table{width:100%;border-collapse:collapse;text-align:left}.sd-plan thead th{font-size:.92em;font-weight:700;padding:0 1.4em .7em 0}
+.sd-plan tbody tr{border-top:3px solid var(--ink)}.sd-plan tbody tr:last-child{border-bottom:3px solid var(--ink)}
+.sd-plan td,.sd-plan tbody th{padding:.95em 1.4em .95em 0;vertical-align:middle;line-height:1.35}
+.sd-plan tbody th{width:1.5em;font:900 clamp(2.6rem,4vw,5.4rem)/.8 var(--display);color:var(--button);padding-right:.45em}.sd-way{font:900 var(--md)/1.05 var(--display)}.sd-bed{font-weight:700;white-space:nowrap}.sd-bed span:not(.sr){display:none}
+.sd-under{display:grid;grid-template-columns:1fr auto;gap:2em 5vw;align-items:center;margin-top:2em}.sd-under p{max-width:44em;font-size:.94em}.sd-under a:not(.btn){font-weight:700;text-decoration:underline;text-underline-offset:.25em}
+
+/* --- Four trips as weeks of the calendar. The colour tells the place */
+.sd-pick{background:var(--sea);color:var(--ink);padding:16svh var(--edge)}.sd-head{display:grid;grid-template-columns:1.5fr 1fr;gap:4vw;align-items:end;margin-bottom:5svh}.poster main .sd-pick h2{color:var(--deep);font-size:var(--lg)}.sd-head p{font-size:1.1em}
+.sd-pick table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 clamp(8px,1vw,18px);text-align:left}.sd-pick thead th{font:900 var(--md)/1 var(--display);padding-left:.55em}.sd-pick thead th:first-child{width:31%}
+.sd-pick tbody th{font-weight:500;padding:.2em 2em .2em 0;vertical-align:middle;line-height:1.4}.sd-pick tbody th a{font:900 var(--md)/1 var(--display);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em}.sd-pick tbody th a:hover{text-underline-offset:.24em}.sd-pick tbody th p{font-size:.94em}.sd-pick tbody th p:first-of-type{margin-top:.5em}
+.sd-pick td{height:clamp(104px,9.4vw,210px);padding:.85em .8em;vertical-align:top;font-weight:700;line-height:1.2;border-left:4px solid var(--sea)}
+.sd-pb{background:var(--ink);color:var(--cream)}.sd-sea{background:var(--deep);color:var(--cream)}.sd-hv{background:var(--button);color:var(--cream)}.sd-nl{background:var(--gold)}
+.sd-bt{background:repeating-linear-gradient(135deg,var(--deep) 0 4px,#0000 4px 13px) 0 100%/100% 34% no-repeat var(--cream)}.sd-pick .sd-go{outline:2px dashed var(--ink);outline-offset:-2px}
+
+/* --- Notes on paper */
+.sd-know{background:var(--gold);color:var(--ink);padding:16svh var(--edge) 17svh}.poster main .sd-know h2{color:var(--button);font-size:var(--lg);margin-bottom:.8em}
+.sd-know ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,2.6vw,56px) clamp(14px,2vw,44px)}
+.sd-know li{position:relative;background:var(--cream);padding:clamp(28px,2.6vw,60px) clamp(18px,1.9vw,44px) clamp(22px,2vw,46px)}.sd-know li:nth-child(3n+1){rotate:-1deg}.sd-know li:nth-child(3n){rotate:1.1deg}.sd-know li:nth-child(4){rotate:.8deg}
+.sd-know li:before{content:'';position:absolute;left:50%;top:-13px;width:96px;height:27px;translate:-50% 0;rotate:-2deg;background:color-mix(in srgb,var(--coral) 62%,transparent)}
+.poster main .sd-know h3{font-size:var(--md);line-height:1;color:var(--deep);margin-bottom:.5em}
+
+/* --- Questions and the way on */
+.sd-ask{--ask:var(--gold);background:var(--ink);color:var(--cream);padding:15svh var(--edge);display:grid;grid-template-columns:1fr 1.15fr;gap:5vw;align-items:start}
+.live .sd-say{position:sticky;top:15svh}.poster main .sd-ask h2{color:var(--gold);font-size:var(--lg)}.poster main .sd-say h2+p{margin:1.2em 0 1.4em;font-size:1.1em;max-width:26em}.sd-say .more{margin-top:1em;font-size:1.1em}.poster main .sd-by{margin-top:2em;font-size:.94em}
+.sd-next{display:grid;justify-items:center;gap:1.1em;padding:13svh var(--edge) 14svh;text-align:center;background:var(--sea);color:var(--ink);font-weight:700;font-size:1.15em;transition:background .35s,color .35s;--ring:var(--ink)}
+.sd-next b{font:900 var(--xl)/.86 var(--display);color:var(--deep);text-wrap:balance;transition:color .35s}.sd-next:hover{background:var(--button);color:var(--cream)}.sd-next:hover b{color:var(--cream)}.sd-next:focus-visible{outline-offset:-8px!important}
+
+@media(max-aspect-ratio:1/1),(max-width:760px) and (max-aspect-ratio:3/2){
+ .poster .sd-hello h1{font-size:min(12.4vw,7.9svh);line-height:.92}.poster main .sd-hello p{font-size:min(1.06em,2.5svh);line-height:1.42;margin:.8em 0 .9em}
+ .live .sd .pin{--cw:calc(100vw - 2*var(--edge));--ch:min(36svh,calc(var(--cw)*.92));--cx:var(--edge);--cy:calc(82px + 1.4svh)}
+ .poster main .sd-string,.sd-nail{display:none}
+ .live .sd-hello,.live .sd-days li{left:var(--edge);width:auto;right:var(--edge);top:calc(var(--cy) + var(--ch) + 30px);bottom:calc(var(--bar) + 66px);justify-content:flex-start}
+ .live .sd-sheet{flex-direction:row;transform-origin:0 0;padding:calc(var(--ch)*.145) calc(var(--ch)*.045) calc(var(--ch)*.045)}.live .sd-pic{flex:1.75}
+ .live .sd-day{flex:1;flex-wrap:wrap;align-content:flex-end;gap:0}.live .sd-day span{width:100%;font-size:calc(var(--ch)*.13)}.live .sd-day b{font-size:calc(var(--ch)*.56);margin:.08em 0 .1em}.live .sd-day i{width:100%;text-align:left;margin:0;font-size:max(13px,calc(var(--ch)*.05));line-height:1.2}
+ .live .sd-sheet.sd-cover{flex-direction:column}.sd-cover .sd-six{font-size:calc(var(--ch)*.72)}.sd-cover .sd-words{font-size:calc(var(--ch)*.13)}.sd-top{height:13%;font-size:calc(var(--ch)*.07)}
+ .poster main .sd-text h2{font-size:min(9.4vw,5.3svh)}.poster main .sd-text h2+p{font-size:min(1.04em,2.45svh);line-height:1.42;margin:.6em 0 .7em}
+ .sd-facts{gap:.3em 1.5em}.sd-facts dt{font-size:min(.86em,2svh)}.sd-facts dd{font-size:min(1.35rem,3svh)}
+ .sd-nav{left:var(--edge);right:var(--edge);bottom:calc(var(--bar) + 9px);justify-content:space-between}.sd-nav button{width:46px;height:46px;font-size:1.5rem}
+ .sd-plan,.sd-pick,.sd-know{padding-block:12svh}
+ .sd-plan thead,.sd-pick thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sd-plan table,.sd-plan tbody,.sd-pick table,.sd-pick tbody{display:block}
+ .sd-plan tbody tr{display:grid;grid-template-columns:auto 1fr;gap:.2em 18px;padding:16px 0 18px}.sd-plan td,.sd-plan tbody th{padding:0}.sd-plan tbody th{grid-row:1/5;width:1em;font-size:4rem}.sd-plan td{grid-column:2}.sd-bed span:not(.sr){display:inline}
+ .sd-under{grid-template-columns:1fr}.sd-head{grid-template-columns:1fr;gap:1.1em}
+ .sd-pick tbody tr{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:5svh}.sd-pick tbody th{grid-column:1/-1;padding:0 0 .7em}.sd-pick td{height:auto;min-height:100px;padding:.6em .6em .7em;border:0;font-size:.95em}.sd-bt{background-size:100% 20%}
+ .sd-pick td .sr{position:static;display:block;width:auto;height:auto;clip-path:none;font-weight:500;font-size:.86em}
+ .sd-know ul{grid-template-columns:1fr;gap:30px}.sd-ask{grid-template-columns:minmax(0,1fr);padding-block:12svh}.live .sd-say{position:static}
+ html:not(.live) .sd-days li{grid-template-columns:1fr;gap:24px}html:not(.live) .sd-sheet{aspect-ratio:1.1}
+}
+/* phones: the sheet already names the night, and the first screen needs all its room */
+@media(max-aspect-ratio:1/1),(max-width:760px),(max-height:540px){.live .sd-facts .sd-n{display:none}.sd .pin:has(.sd-hello.on) .sd-nav{visibility:hidden}}
+@media(max-width:760px) and (max-height:600px) and (max-aspect-ratio:1/1){.live .sd .pin{--ch:33svh}}
+@media(max-width:350px){.sd-hello .btn.line{display:none}}
+@media(max-height:540px) and (min-aspect-ratio:3/2){
+ .live .sd .pin{--ch:calc(100svh - 92px);--cw:min(40vw,calc(var(--ch)*.95));--cy:66px}.poster main .sd-string,.sd-nail{display:none}
+ .live .sd-hello,.live .sd-days li{top:56px;bottom:calc(var(--bar) + 46px)}.live .sd .sd-hello{bottom:calc(var(--bar) + 6px)}.poster .sd-hello h1{font-size:min(8vw,13.5svh)}.poster main .sd-hello p{font-size:.95rem;margin:.6em 0 .7em}
+ .poster main .sd-text h2{font-size:1.9rem}.poster main .sd-text h2+p{font-size:.95rem;margin:.5em 0}.sd-facts dd{font-size:1.2rem}.sd-nav{bottom:calc(var(--bar) + 4px)}.sd-nav button{width:44px;height:40px;font-size:1.3rem}
+ .sd-plan,.sd-pick,.sd-know,.sd-ask{padding-block:64px}
+}
+/* low windows on a laptop: room between the logo and the title */
+@media(min-width:761px) and (min-height:541px) and (max-height:720px) and (min-aspect-ratio:1/1){.poster .sd-hello h1{font-size:min(7vw,13svh)}}
+@media(min-width:761px) and (max-width:1100px) and (min-height:541px) and (max-height:720px) and (min-aspect-ratio:1/1){.poster main .sd-hello p{font-size:1.02em;line-height:1.45;margin:.9em 0 1em}}
+@media(min-width:1900px){.sixdays main{font-size:1.1vw}.sixdays main .btn{min-height:2.7em}.sd-nav button{width:3.2vw;height:3vw;font-size:1.9vw}}

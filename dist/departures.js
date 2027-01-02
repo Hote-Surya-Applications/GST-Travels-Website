@@ -26,6 +26,7 @@ function turn(tile,sign){
  if(live)tile.animate([{transform:'perspective(4em) rotateX(-88deg)'},{transform:'none'}],{duration:260,easing:'cubic-bezier(.3,1.5,.5,1)'})
 }
 all('.hall h1 .flaps').forEach((w,n)=>flutter(w,n*160))
+if(live){const o=new IntersectionObserver(list=>list.forEach(e=>{if(e.isIntersecting){flutter(e.target);o.unobserve(e.target)}}),{threshold:1});all('.dq-gate .flaps').forEach(w=>o.observe(w))}
 rows.forEach((r,n)=>{const w=q('.flaps',r);flutter(w,220+n*90);r.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')flutter(w)})})
 {
  const clock=q('.clock'),tiles=all('i:not(.gap)',clock)
@@ -45,7 +46,7 @@ let now=''
 function choose(key){
  if(key===now)return
  now=key
- trips.forEach(t=>t.hidden=t.dataset.key!==key);rows.forEach(r=>r.classList.toggle('on',r.dataset.key===key))
+ document.body.classList.add('chosen');trips.forEach(t=>t.hidden=t.dataset.key!==key);rows.forEach(r=>r.classList.toggle('on',r.dataset.key===key))
  if(live&&ready)refit()
 }
 let ready=false

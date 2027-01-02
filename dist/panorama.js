@@ -65,6 +65,8 @@ scene(drive,(p,t,dt,into)=>{
  const base=van.parentNode.getBoundingClientRect().top,free=base-q('.hello').getBoundingClientRect().bottom,tall=plane.getBoundingClientRect().height,room=free>tall*1.5
  size.far=small?(room?vw*.42:vw):vw*.6;size.high=small?(room?(free-tall)*.55:vh*.3):Math.min(vh*.56,base-tall-(vh<540?56:96)-pin.getBoundingClientRect().top)
 })
+// the van below the questions drives on as you read
+{const box=q('.pq'),car=q('.pq .van'),turn=all('.wheel',car);let w=0,x0=0;scene(box,(p,t,dt,into)=>{const x=mix(-w-x0,vw-x0+10,clamp((into+vh*.55)/(box.offsetHeight+vh*.35)));put(car,'transform',`translate3d(${x.toFixed(1)}px,${(-Math.abs(Math.sin(x/46))*2).toFixed(1)}px,0)`);turn.forEach(e=>put(e,'rotate',(x/(w*.085)*57.3%360).toFixed(0)+'deg'))},()=>{w=car.getBoundingClientRect().width;x0=car.offsetLeft||parseFloat(getComputedStyle(car).left)||0})}
 const top=()=>drive.getBoundingClientRect().top+scrollY,find=h=>segs.findIndex(e=>'#'+e.id===h)
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]'),n=a?find(a.getAttribute('href')):-1;if(n<0)return

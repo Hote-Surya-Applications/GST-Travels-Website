@@ -63,6 +63,18 @@ address a:hover{color:var(--button)}
 .credit{grid-column:1/-1;font-size:.86em;margin-top:calc(var(--u)*1.6)!important}
 .credit a{display:inline-block;text-decoration:underline;text-underline-offset:.25em;margin-right:.7em}
 
+/* --- The trips that come here, as ferry tickets. The colour tells the number of days, as on the island pages */
+.pt{position:relative;background:var(--paper);color:var(--ink);display:grid;grid-template-columns:minmax(0,40fr) minmax(0,54fr);gap:4vw;align-items:start;padding:15svh var(--edge) 16svh;--ring:var(--ink)}
+.live .pt-say{position:sticky;top:15svh}.poster main .pt h2{color:var(--button);font-size:var(--lg)}.poster main .pt-say p{margin:1.1em 0 1.4em;max-width:27em;font-size:1.1em}.pt-acts{display:flex;flex-wrap:wrap;gap:12px}
+.pt-list{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,.8vw,16px)}
+.pt-ticket{--cut:clamp(7px,.6vw,12px);--side:clamp(8.5em,25%,15em);display:grid;grid-template-columns:clamp(74px,6.6vw,150px) 1fr var(--side);align-items:center;min-height:clamp(78px,6vw,140px);background:var(--gold);color:var(--ink);transition:translate .3s cubic-bezier(.2,1.4,.4,1);
+ -webkit-mask:radial-gradient(circle var(--cut) at calc(100% - var(--side)) 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle var(--cut) at calc(100% - var(--side)) 100%,#0000 98%,#000) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle var(--cut) at calc(100% - var(--side)) 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle var(--cut) at calc(100% - var(--side)) 100%,#0000 98%,#000) 0 100%/100% 51% no-repeat}
+.pt-ticket.d5{background:var(--button);color:var(--cream)}.pt-ticket.d7{background:var(--sea)}.pt-ticket:hover{translate:-1.2vw 0}.poster .pt-ticket:focus-visible{outline-offset:-5px;outline-color:currentColor}
+.pt-day{display:flex;align-items:baseline;justify-content:center;gap:.3em;line-height:1}.pt-day b{font:900 clamp(2.3rem,3.5vw,5rem)/.8 var(--display)}.pt-day small{font-size:.9em;font-weight:700}
+.pt-what{display:grid;gap:.18em;padding:.7em 1em .7em 0;line-height:1.3}.pt-what b{font:900 clamp(1.35rem,1.85vw,2.6rem)/1 var(--display)}.pt-what span{font-size:.94em}
+.pt-cost{display:grid;gap:.1em;align-content:center;height:100%;padding:0 1.1em;border-left:3px dashed currentColor;line-height:1.2}.pt-cost b{font:900 clamp(1.2rem,1.55vw,2.1rem)/1 var(--display)}.pt-cost small{font-size:.86em}.pt-cost .pt-ask{font-size:1.1em}
+.pt-own{grid-template-columns:1fr}.pt-own .pt-say{position:static!important;display:grid;grid-template-columns:1.05fr 1fr;gap:0 5vw;align-items:end}.pt-own .pt-acts{grid-column:2}.poster main .pt-own p{margin:0 0 1.4em}
+
 /* --- The neighbours: three postcards next to the map of the island */
 .near{position:relative;background:var(--bg);color:var(--on)}
 .near .pin{overflow:clip}
@@ -106,6 +118,8 @@ html:not(.live) .message{position:relative;left:auto;top:auto;transform:none;mar
  .opening{font-size:max(25px,calc(var(--u)*var(--big)*1.7));margin-top:calc(var(--u)*4.5)!important}.body{margin-top:.7em!important}
  .ps{padding-top:calc(var(--u)*3.4)}.ps p{font-size:max(20px,calc(var(--u)*5))}.quiet .ps p{font-size:1em}
  .message .acts{margin-top:calc(var(--u)*4)}.links{margin-top:.5em!important}.credit{margin-top:.6em!important}
+ .pt,.pt-own .pt-say{grid-template-columns:minmax(0,1fr)}.pt{padding-block:12svh;gap:5svh}.live .pt-say{position:static}.pt-own .pt-acts{grid-column:auto}.poster main .pt-own p{margin:1.1em 0 1.4em}
+ .pt-ticket{--side:clamp(6.6em,30%,11em);grid-template-columns:clamp(68px,18vw,120px) 1fr var(--side)}.pt-what{padding-right:.6em}.pt-what b{font-size:clamp(1.22rem,5.2vw,2rem)}.pt-cost{padding:0 .8em}.pt-cost b{font-size:clamp(1.1rem,4.6vw,1.7rem)}
  .say{left:var(--edge);right:var(--edge);top:calc(62px + 3svh)}.poster main .near h2{font-size:min(15.5vw,7.6svh);width:min-content}.say .btn{margin-top:.8em;min-height:46px}
  .map{left:93%;top:25%;height:calc(38%*var(--high))}.r3 .map,.r4 .map{left:98%}.r6 .map{left:86%}
  .hole{place-items:start center;padding-top:1.7em}.credit a{padding:.7em 0}.spot{padding:0;width:26px;height:26px;overflow:hidden;color:#0000;translate:-50% -50%}.spot:before{left:0;width:100%;height:100%;box-shadow:inset 0 0 0 6px var(--ink)}

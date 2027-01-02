@@ -8,6 +8,7 @@ from templates.departures import EMAIL,PHONE,CALL,ORDER,mapbox,nights
 from templates.chart import land
 from templates.packages import catalog
 from templates.place import rows,wide
+from templates.questions import SIX_DAYS,TRIPS,TRIP_COST,ask
 
 # By the title of the day: words = the sign with the text, ~ = by boat, a number = the photo and name of a place, the rest are drawings (PROPS)
 SCENES={
@@ -139,4 +140,5 @@ def itinerary(j,links,places,urls):
 <div class="seg finish" id="finish"><div class="ground">{prop("tower")}<div class="sign last"><h2>Is this your trip?</h2><p>{nights(x)}<br>{price}</p><div class="acts">{use}<a class="btn line" href="tours.html#compare">Compare all trips</a></div></div></div></div></div>
 <div class="rides" aria-hidden="true">{PLANE}{VAN}{FERRY}</div><div class="miles" role="navigation" aria-label="Days of this trip"><div>{bar}</div></div></div></section>
 <section class="cost" id="cost" data-tone="dark"><div><h2>What it costs</h2><p class="fee">{price}</p><dl>{row("Hotels",esc(x["hotel"]))}{row("Meals",x["meals"])}{row("Included",esc(x["includes"]))}{row("Extra",esc(x["extra"]))}{row("Please note",esc(x["note"])) if x["note"] else ""}</dl><p class="terms">GST Tour &amp; Travels brochure terms. Confirm the current rate, hotel, flights, taxes and ferry schedule before booking.</p><div class="acts">{use}<a class="btn line" href="tel:{CALL}">{PHONE}</a><button type="button" class="btn line" id="keep" data-trip="{j}" hidden>Download PDF</button><a class="btn line" href="mailto:{EMAIL}?subject={esc(amp).replace(" ","%20").replace("&amp;","and")}">Email us</a></div></div>{mapbox(x)}</section>
+<section class="pq" id="questions" data-tone="light"><div class="pq-say"><h2>Questions about {esc(amp)}</h2><p>More to plan with: <a href="{TRIP_COST}">what an Andaman trip costs</a>, a <a href="{SIX_DAYS}">6-day itinerary</a> with ferry times, and <a href="tours.html">all eight tour packages</a>.</p></div>{ask(TRIPS[x['key']],'trip')}<div class="pq-road" aria-hidden="true">{VAN}</div></section>
 <a class="onward" href="{links[after]}" data-tone="light"><span>Next trip</span><b>{esc(y["name"])}</b><span>{nights(y)}</span></a>'''

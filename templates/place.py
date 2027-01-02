@@ -9,6 +9,7 @@ from urllib.parse import quote
 from templates.atlas import COAST,POSTMARK,REGIONS,box,icon,isle,wide
 from templates.chart import xy
 from templates.home import TOWNS
+from templates.trips import COUNT,catalog,nights,one_each,trip_url,visitors
 
 # Prisons, graves and war memorials: the card lies straight, nothing swings and the tip is not handwritten
 QUIET=(24,34,35,37,38,39)
@@ -65,10 +66,40 @@ def face(i,places,area,next_url=''):
     name,region,base,kind,*_=places[i];main,second=title(name);second='' if second==base else second;w,h=size(i);ratio=max(1.2,min(2,round(w/h,2)))
     where=base if base==area or base in('Swaraj Dweep','Shaheed Dweep') and not area else f'{base}, {area}'
     first=not next_url
+    at=[t for t in where.split(', ') if t not in name];seen='' if places[i][8] else ', '.join([name,*at]+([] if 'Andaman' in name+where else ['Andaman Islands']))
     return f'''<div class="face"><div class="pattern" aria-hidden="true"></div>
-<div class="picture" style="--ratio:{ratio};--own:{w}px"><img src="{i}.webp" alt=""{' fetchpriority="high"' if first else ' loading="lazy"'}></div>
+<div class="picture" style="--ratio:{ratio};--own:{w}px"><img src="{i}.webp" alt="{escape(seen) if first else ""}"{' fetchpriority="high"' if first else ' loading="lazy"'}></div>
 {lettering(i,main,second,'wide',9.1,5.3,3)}{lettering(i,main,second,'tall',3.5,3.6,4)}
 <div class="sign"><p class="place"><span class="kind">{icon(kind)}{kind}</span><span>{escape(where)}</span></p>'''
+
+# Short names for the heading "Trips to ..."
+SHORT={20:'the Baratang caves',24:'the Cellular Jail',25:'Ross Island',27:'Corbyn’s Cove',30:'the Samudrika museum',31:'the Anthropological Museum'}
+def tickets(i,places,area):
+    """The trips that stop at this place, with the day. Otherwise trips that come close, or the way to an own trip."""
+    name,region,base,*_=places[i];here=visitors(i);calls=SHORT.get(i,title(name)[0]);total=len(catalog)
+    near=[] # trips that do not stop here, but come close
+    if here:
+        head=f'Trips to {calls}';n=len(here)
+        text=(f'All {COUNT[n].lower()} of our Andaman tour packages come here.' if n==total else f'{COUNT[n]} of our {COUNT[total].lower()} Andaman tour packages come{"s" if n==1 else ""} here.')+' Prices are per person, from our brochure.'
+    else:
+        if region=='Havelock':
+            near=[j for j in one_each(lambda j:nights(j)['Havelock']>1)];text=f'No set trip stops at {calls}, but these stay two nights on Havelock Island. Ask us to fit it in.'
+        elif region=='Neil':
+            near=one_each(lambda j:nights(j)['Neil Island']);text=f'No set trip stops at {calls}, but these sleep on Neil Island. Ask us to fit it in.'
+        elif base in('Baratang','Chidiya Tapu'):
+            going={j for j,_ in visitors(20 if base=='Baratang' else 42)};near=one_each(lambda j:j in going)
+            text=f'No set trip stops at {calls}, but these '+('go to the limestone caves of Baratang' if base=='Baratang' else 'go to Chidiya Tapu')+'. Ask us if there is time for both.'
+        elif region=='South':
+            near=one_each();text=f'No set trip stops at {calls}, but all of them start and end in Port Blair. Ask us to add it to your first or last days.'
+        else:text=f'None of our set trips goes to {area}. Keep the places you like, send us your dates, and we plan the rooms, ferries and permits around them.'
+        head='Trips close by' if near else 'Make it your own trip'
+    def one(j,day):
+        x=catalog[j];n=len(x['days']);first=f'<span class="pt-day"><small>Day</small><b>{day}</b></span>' if day else f'<span class="pt-day"><b>{n}</b><small>days</small></span>'
+        cost=f'<b>{x["rate"]}</b><small>per person</small>' if x['price'] else '<b class="pt-ask">Price on request</b>'
+        return f'<li><a class="pt-ticket d{n}" href="{trip_url(j)}">{first}<span class="pt-what"><b>{escape(x["name"])}</b><span>{f"{n} days, {n-1} nights" if day else escape(x["route"])}</span></span><span class="pt-cost">{cost}</span></a></li>'
+    rows=''.join(one(j,day) for j,day in here or [(j,0) for j in near])
+    acts='<a class="btn line" href="tours.html">Compare all packages</a>' if rows else '<a class="btn fill" href="planner.html">Plan my own trip</a><a class="btn line" href="tours.html">See our tour packages</a>'
+    return f'''<section class="pt{'' if rows else ' pt-own'}" data-tone="light"><div class="pt-say"><h2>{escape(head)}</h2><p>{escape(text)}</p><div class="pt-acts">{acts}</div></div>{f'<ul class="pt-list" role="list">{rows}</ul>' if rows else ''}</section>'''
 
 def postcard(i,places,urls,area,area_url):
     name,region,base,kind,text,tip,info,photo,generic,original=places[i];main,_=title(name);tone='dark' if kind in('Heritage','Adventure') else 'light'
@@ -88,12 +119,13 @@ def postcard(i,places,urls,area,area_url):
 {face(i,places,area)}<a class="btn fill" href="#message">Turn it over</a></div></div>
 <div class="message" id="message" style="--big:{max(3.4,min(4.7,5.3-.0125*len(first))):.2f}"><div class="write"><p class="kind">{icon(kind)}{kind}</p><p class="opening">{escape(first)}</p>{f'<p class="body">{escape(rest)}</p>' if rest else ''}
 <div class="ps"><h2>Visitor tip</h2><p>{escape(tip)}</p></div></div>
-<div class="send"><div class="post"><div class="hole"><span>In your trip</span></div><div class="stamp {kind.lower()}" data-place="{i}"><a><span class="photo"><img src="stamps/{i}.webp" alt=""></span><b{' class="longer"' if len(name)>40 else ' class="long"' if len(name)>27 else ''}>{escape(name)}</b><span class="town">{escape(base)}</span></a></div>{POSTMARK}</div>
+<div class="send"><div class="post"><div class="hole"><span>In your trip</span></div><div class="stamp {kind.lower()}" data-place="{i}"><a role="none"><span class="photo"><img src="stamps/{i}.webp" alt=""></span><b{' class="longer"' if len(name)>40 else ' class="long"' if len(name)>27 else ''}>{escape(name)}</b><span class="town">{escape(base)}</span></a></div>{POSTMARK}</div>
 <address><span>{escape(main)}</span><span>{escape(base)}</span><a href="{area_url}">{escape(area)}</a></address>
 <div class="acts"><button type="button" class="btn fill keep">Add to my trip</button><a class="btn line" href="planner.html">View my trip</a></div>
 <p class="links"><a class="more" href="https://www.google.com/maps/search/?api=1&amp;query={where}">Find on map</a><a class="more" href="{escape(info)}">Visitor information</a></p></div>
 {credit(i,generic,photo,original)}</div>
 </div></section>
+{tickets(i,places,area)}
 <section class="near r{n}" data-tone="{land_tone}"><div class="pin">{chart}<div class="say"><h2>More&nbsp;{WHERE.get(region,'on')} {escape(area)}</h2><a class="btn line" href="{area_url}">See all {total} places</a></div>
 <ul class="hand" role="list">{''.join(map(mini,near))}</ul></div></section>
 <section class="next {places[after][3].lower()}{' quiet' if after in QUIET else ''}" data-tone="{'dark' if places[after][3] in('Heritage','Adventure') else 'light'}"><a class="pin" href="{urls[after]}"><h2 class="sr">Next: {escape(places[after][0])}</h2>

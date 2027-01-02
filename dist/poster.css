@@ -36,6 +36,16 @@
 .off,.off *{animation-play-state:paused!important}
 .live .pin{position:sticky;top:0;height:100vh;height:100lvh}
 
+/* Questions and answers (templates/questions.py): on the Tours page, the trips and the two guides. --ask is the colour of a question */
+/* the first answer is open from the start: no fade, or it stays pale until you scroll to it */
+.qa details:first-child p{animation:none}
+.qa{--thin:2px solid color-mix(in srgb,currentColor 26%,transparent)}
+.qa details{border:0;border-top:var(--thin)}.qa details:last-child{border-bottom:var(--thin)}
+.poster .qa summary{display:flex;align-items:baseline;justify-content:space-between;gap:1.2em;padding:clamp(14px,2.1svh,26px) 0;font:inherit;color:var(--ask,inherit)}
+.poster main .qa h3{font-size:var(--md);line-height:1.06}.qa summary:after{flex:none;font:900 var(--md)/1 var(--display)}
+.poster main .qa p{max-width:40em;padding:0 2.4em 1.6em 0}.qa p a{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+@media(hover:hover){.qa summary:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}}
+
 /* Header: a logo, a trip button and a full-screen menu */
 .poster header{color:var(--ink);padding:22px var(--edge);pointer-events:none;transition:color .35s}
 .poster header.solid,.poster header.open{background:none;box-shadow:none;padding-block:22px}

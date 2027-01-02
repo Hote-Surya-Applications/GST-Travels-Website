@@ -8,7 +8,7 @@
 .poster footer .brand svg{display:block;width:clamp(230px,21vw,520px);height:auto}
 .foot-hello p{max-width:25em;margin:1.5em 0 1.4em!important}.foot-reach{display:flex;flex-wrap:wrap;gap:12px}
 .poster footer :is(a,button):focus-visible{outline:3px solid var(--cream);outline-offset:4px;border-radius:6px}.poster footer .btn:focus-visible{border-radius:99px}
-.foot-pages ul{display:grid;grid-template-columns:auto auto;grid-template-rows:repeat(3,auto);grid-auto-flow:column;justify-content:start;gap:.1em clamp(26px,3.4vw,90px)}
+.foot-pages ul{display:grid;grid-template-columns:auto auto;grid-template-rows:repeat(4,auto);grid-auto-flow:column;justify-content:start;gap:.1em clamp(26px,3.4vw,90px)}
 .poster footer .foot-pages{display:block;position:static;padding:0;background:none}
 .poster footer .foot-pages a{display:inline-flex;align-items:center;min-height:44px;padding:.1em 0;font:900 clamp(1.7rem,2.75vw,4.3rem)/1.05 var(--display);color:var(--gold);text-decoration:none;transition:color .2s,translate .25s}
 .poster footer .foot-pages a:hover,.poster footer .foot-pages [aria-current]{color:var(--cream)}.poster footer .foot-pages a:hover{translate:.18em 0;text-decoration:none}

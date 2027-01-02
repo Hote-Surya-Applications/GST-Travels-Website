@@ -15,7 +15,7 @@ prefix=prefix.replace('href="#top"','href="index.html"').replace('<nav>','<nav><
 end=end.replace('#top','index.html').replace('src="main.js"','src="main.js"').replace('<footer></footer>',footer('+91 96795 53545','+919679553545','gsttravels25@gmail.com'))
 for old,new in zip(['places','tours','experiences','history','tips'],['destinations','tours','experiences','history','travel-tips']):
  prefix=prefix.replace('href="#'+old+'"','href="'+new+'.html"')
-def slug(t):return re.sub('[^a-z0-9]+','-',t.lower().replace('’','')).strip('-')
+from templates.trips import slug
 urls=[slug(p[0])+'.html' for p in places]
 from templates.packages import tours,catalog,facts
 trips=[slug(t[0])+'.html' for t in tours]
@@ -54,11 +54,12 @@ for i,p in enumerate(places):
  page(urls[i],p[0],None,postcard(i,places,urls,area,slug(area)+'.html'),'destinations','',p[4])
  poster(urls[i],'stamps','postcard')
 from templates.departures import departures
-page('tours.html','Island tours',None,departures(places,urls,trips),'tours','','Compare eight Andaman tours of 5 to 7 days from the GST Tour & Travels brochure, with rates, hotels, meals and every day of the route.')
+from templates.trips import span,money
+page('tours.html','Andaman tour packages',None,departures(places,urls,trips),'tours','','Compare eight Andaman tour packages: '+', '.join(f'{n} days from {money(span(n)[0])}' for n in(5,6,7))+' per person, with hotels, meals, ferries, permits and every day of the route.')
 poster('tours.html','stamps','departures')
 from templates.panorama import itinerary
 for j,(n,p,p2,days) in enumerate(tours):
- page(trips[j],n,None,itinerary(j,trips,places,urls),'tours','',f"{n}: {len(days)} days in the Andaman Islands, day by day. {p2}. Rates, hotels, meals and what is included.")
+ page(trips[j],n,None,itinerary(j,trips,places,urls),'tours','',f"{n}: {len(days)-1} nights and {len(days)} days in the Andaman Islands, day by day. {p2}. Rates, hotels, meals and what is included.")
  poster(trips[j],'panorama')
 for old in ['the-island-classic','the-northern-road','harbour-rainforest']:
  (d/(old+'.html')).write_text('<!doctype html><meta http-equiv="refresh" content="0;url=tours.html"><title>GST Tour & Travels</title><a href="tours.html">Explore packages</a>',encoding='utf-8')
@@ -71,6 +72,13 @@ poster('history.html','stamps','rings')
 from templates.lighthouse import lighthouse
 page('travel-tips.html','Travel tips',None,lighthouse(),'travel-tips','','Travel tips for the Andaman Islands: the season, flights and ships, ferries, permits, protected areas, swimming and budget, with a checklist.')
 poster('travel-tips.html','lighthouse')
+from templates.sixdays import sixdays
+page('andaman-itinerary-6-days.html','Andaman itinerary for 6 days',None,sixdays(),'tours','','A 6-day, 5-night Andaman itinerary, day by day: Port Blair, Havelock, Neil Island and Baratang, with ferry times, opening hours and four trips to choose from.')
+poster('andaman-itinerary-6-days.html','sixdays')
+from templates.bill import bill
+from templates.trips import LOW,HIGH
+page('andaman-trip-cost.html','Andaman trip cost',None,bill(),'tours','',f'What an Andaman trip costs: {money(LOW)} to {money(HIGH)} per person for 5 to 7 days. All package prices, what is included, what comes on top, and a calculator.')
+poster('andaman-trip-cost.html','bill')
 from templates.suitcase import suitcase
 page('planner.html','My island trip',None,suitcase(catalog),'planner','','Pack your Andaman trip: the places you saved, eight trips from the GST Tour & Travels brochure day by day, and an enquiry to send.')
 poster('planner.html','stamps','letter','suitcase')

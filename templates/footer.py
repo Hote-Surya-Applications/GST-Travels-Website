@@ -1,6 +1,6 @@
 """The end of every page: the logo, how to reach us, all pages, and a ferry that sails to the six islands.
 Looks: dist/footer.css. The ferry's trips: dist/footer.js."""
-PAGES=[('index','Home'),('destinations','Destinations'),('tours','Tours'),('experiences','Experiences'),('history','History'),('travel-tips','Travel tips')]
+PAGES=[('index','Home'),('destinations','Destinations'),('tours','Tours'),('andaman-itinerary-6-days','Itinerary'),('andaman-trip-cost','Trip cost'),('experiences','Experiences'),('history','History'),('travel-tips','Travel tips')]
 # from north to south, as on the map
 ISLANDS=[('north-andaman','North','Andaman'),('middle-andaman','Middle','Andaman'),('havelock-island','Havelock','Island'),('neil-island','Neil','Island'),('south-andaman','South','Andaman'),('little-andaman','Little','Andaman')]
 FERRY='<svg viewBox="0 0 230 95"><path class="f-white" d="M42 60V40H168L184 60ZM60 40V25H138L148 40Z"/><path class="f-coral" d="M98 25V10h16v15Z"/><path class="f-gold" d="M98 14h16v5H98Z"/><path class="f-ink" d="M52 46h16v8H52zM76 46h16v8H76zM100 46h16v8h-16zM124 46h16v8h-16zM148 46h12l7 8h-19zM68 29h12v6H68zM88 29h12v6H88zM108 29h12v6h-12z"/><path class="f-cream" d="M8 60H222L204 90Q201 95 194 95H36Q29 95 26 89Z"/><path class="f-coral" d="M13 69H217L212 77H17Z"/></svg>'

@@ -66,7 +66,7 @@ def island(key,places,urls,trips,slug):
     stops=[j for j,c in enumerate(catalog) if any(places[d[0]][1]==key for d in c['days'])];stops.sort(key=lambda j:(len(catalog[j]['days']),catalog[j]['price'] or 10**9))
     if stops:
         head='Every trip stops here' if len(stops)==len(catalog) else f'{len(stops)} trips stop here'
-        sail=f'''<div class="talk"><h2>{head}</h2><p>Every trip starts and ends in Port Blair and sails to Havelock and Neil. Rates are per person, from our brochure. Confirm them for your dates.</p><a class="btn line" href="tours.html">Compare the trips</a></div>
+        sail=f'''<div class="talk"><h2>{head}</h2><p>Every trip starts and ends in Port Blair and sails to Havelock and Neil. Rates are per person, from our brochure. Confirm them for your dates.</p><div class="acts"><a class="btn line" href="tours.html">Compare the trips</a><a class="btn line" href="andaman-itinerary-6-days.html">A 6-day plan</a></div></div>
 <ul class="tickets" role="list">{''.join(ticket(j,trips) for j in stops)}</ul>'''
     else:
         sail=f'''<div class="talk"><h2>Make it your own trip</h2><p>None of our set trips goes to {name}. Keep the places you like, send us your dates, and we plan the rooms, ferries and permits around them.</p><div class="acts"><a class="btn fill" href="planner.html">View my trip</a><a class="btn line" href="mailto:{EMAIL}?subject={name.replace(' ','%20')}%20enquiry">Email us</a></div></div>

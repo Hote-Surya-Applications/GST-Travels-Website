@@ -69,7 +69,7 @@ html:not(.live) .ho-wake{display:none}
 .say{font:900 clamp(2.5rem,min(7.2vw,14svh),9.4rem)/1.02 var(--display);max-width:15.5em}
 .say+.say{margin-top:.5em!important;color:var(--button)}
 /* words that wait are pale but still readable (3.3:1) */
-.w{transition:opacity .35s,color .35s}.w.dim{opacity:.5;color:var(--ink)}
+.w{transition:opacity .35s}.w.dim{opacity:.5;color:var(--ink)}
 .peek{margin-right:-.06em;display:inline-block;width:1.72em;height:.74em;border-radius:.4em;overflow:hidden;vertical-align:-.06em;clip-path:inset(0 round .4em);transition:clip-path .8s cubic-bezier(.2,.8,.2,1)}
 .peek.shut{clip-path:inset(0 100% 0 0 round .4em)}
 .peek img{width:100%;height:100%;object-fit:cover;display:block}
@@ -156,6 +156,7 @@ html:not(.live) .snaps img{width:46%}
 /* 5. How many days */
 .days{background:var(--map);color:var(--on-map)}.days-head h2{color:var(--map-title)}
 .days-head{display:grid;grid-template-columns:1.7fr 1fr;gap:4vw;align-items:end;padding:20svh var(--edge) 12svh}
+.days-links{display:flex;flex-wrap:wrap;gap:.1em 1.6em;margin-top:.9em!important}.days-links .more{margin:0}
 .stack{position:relative}
 .slab{color:var(--ink)}
 /* the photo in a big number loads when the trips come near (home.js); until then the number has one plain colour */
