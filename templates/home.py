@@ -15,15 +15,17 @@ MAP_TONE='light' # 'dark' when --map in dist/home.css is a dark colour, so the h
 STORY=['Far out in the Bay of Bengal, rainforest',70,'runs down to white sand,',55,'mangroves open into quiet creeks,',52,'and coral gardens',56,'wait just beneath a turquoise sea.']
 STORY_END='Come for the beaches. Stay for everything behind them.'
 
-# photo, time of day, title, text, page, name for the link if it differs from the title
+# photo in dist/day, time of day, title, text, page, name for the button if it differs from the title, what the traveller wears, place in the day (0 sunrise, 1 sunset), what the photo shows
 STOPS=[
-    (27,'Early','Corbyn’s Cove','Coconut palms curve around a sheltered bay, six kilometres from the city centre.','corbyns-cove-beach',''),
-    (59,'Morning','Under the mangroves','Paddle the tidal creeks of Govind Nagar with a local kayak guide.','govind-nagar-mangroves','Govind Nagar'),
-    (56,'Late morning','Elephant Beach','Come by speedboat or walk in through the forest. The best part is just under the surface.','elephant-beach',''),
-    (20,'Midday','Baratang’s caves','Ride a boat through mangrove channels to chambers of limestone.','baratang-limestone-caves',''),
-    (63,'Low tide','Natural Bridge','Walk out to the sea-carved arch and the rock pools around it.','natural-bridge',''),
-    (42,'Sunset','Chidiya Tapu','The forest meets the shore at the southern tip of the island. Stay until the sun goes in.','chidiya-tapu',''),
+    (27,'Early','Corbyn’s Cove','Coconut palms curve around a sheltered bay, six kilometres from the city centre.','corbyns-cove-beach','','hat',.05,'View over Corbyn’s Cove from a hill'),
+    (59,'Morning','Under the mangroves','Paddle the tidal creeks of Govind Nagar with a local kayak guide.','govind-nagar-mangroves','Govind Nagar','vest',.2,'A red kayak beside mangrove roots'),
+    (56,'Late morning','Elephant Beach','Come by speedboat or walk in through the forest. The best part is just under the surface.','elephant-beach','','mask',.4,'Swimmers and boats at Elephant Beach'),
+    (20,'Midday','Baratang’s caves','Ride a boat through mangrove channels to chambers of limestone.','baratang-limestone-caves','','helmet',.52,'Stone hanging from the roof of a limestone cave'),
+    (63,'Low tide','Natural Bridge','Walk out to the sea-carved arch and the rock pools around it.','natural-bridge','','hat',.74,'The Natural Bridge, an arch of rock on Neil Island'),
+    (42,'Sunset','Chidiya Tapu','The forest meets the shore at the southern tip of the island. Stay until the sun goes in.','chidiya-tapu','','flower',.985,'Sunset over the sea at Chidiya Tapu'),
 ]
+# which part of the photo must stay in view on a wide screen (the middle if it is not named here)
+STOP_VIEW={59:'82% 0',63:'8% 50%'}
 
 # region key, chart piece, name, local name, text, photos, centre of the view, height of the view in chart units
 PORTS=[
@@ -93,28 +95,6 @@ def floating(word,split,wide,tall):
     return ''.join(letter(c,'--l:%.2f%%;--w:%.2f%%;--ml:%.2f%%;--mw:%.2f%%'%(*wide[i],*tall[i]),' low' if i>=split else '') for i,c in enumerate(word))
 
 FERRY='<path class="c-white" d="M42 60V40H168L184 60Z"/><path class="c-white" d="M60 40V25H138L148 40Z"/><path class="c-coral" d="M98 25V10h16v15Z"/><path class="c-gold" d="M98 14h16v5H98Z"/><path class="c-ink" d="M52 46h16v8H52zM76 46h16v8H76zM100 46h16v8h-16zM124 46h16v8h-16zM148 46h12l7 8h-19zM68 29h12v6H68zM88 29h12v6H88zM108 29h12v6h-12z"/><path class="c-cream" d="M8 60H222L204 90Q201 95 194 95H36Q29 95 26 89Z"/><path class="c-coral" d="M13 69H217L212 77H17Z"/><path class="c-ink" d="M150 25V4h2v21z"/><path class="c-coral" d="M152 5l22 6-22 6z"/>'
-# The bow goes on below its box, as the screen of a phone gets taller when the browser hides its bars
-BOW=('<path class="c-ink" d="M0 300Q112 108 300 2Q488 108 600 300Q682 441 708 720H-108Q-82 441 0 300Z"/><path class="c-coral" d="M13 300Q124 116 300 16Q476 116 587 300Q669 436 695 720H-95Q-69 436 13 300Z"/>'
- '<path class="c-cream" d="M34 300Q142 132 300 40Q458 132 566 300Q648 428 674 720H-74Q-48 428 34 300Z"/><path class="c-ink" d="M58 300Q160 150 300 68Q440 150 542 300Q624 418 650 720H-50Q-24 418 58 300Z"/>'
- '<path class="c-peach" d="M74 300Q172 164 300 88Q428 164 526 300Q608 412 634 720H-34Q-8 412 74 300Z"/>'
- '<path class="bt-seam" d="M300 90V720M278 104Q216 330 200 720M322 104Q384 330 400 720M252 122Q136 330 96 720M348 122Q464 330 504 720M222 144Q66 340 6 720M378 144Q534 340 594 720"/>'
- '<path class="c-deep" d="M300 82Q378 128 438 190Q300 160 162 190Q222 128 300 82Z"/><path class="c-gold" d="M162 190Q300 160 438 190L446 199Q300 169 154 199Z"/>'
- '<path class="c-ink" d="M66 300H534L548 324H52Z"/><path class="c-gold" d="M74 286H526L540 312H60Z"/>'
- '<rect class="c-ink" x="286" y="-22" width="28" height="112" rx="9"/><path class="bt-rope" d="M283 26h34M283 37h34M283 48h34M300 48q30 30 26 74"/><circle class="bt-rope" cx="326" cy="140" r="17"/><circle class="bt-rope" cx="326" cy="140" r="7"/>')
-
-# A sailing boat carries each photo as its sail. RIG lies behind the photo (box: the photo, 600 by 400), HULL below it
-RIG=('<path class="bt-line" d="M300-54L-18-10L-44 352M300-54L618-10L642 322M300-54L150-10M300-54L450-10"/><path class="bt-flag" d="M304-66Q330-76 352-66T400-64L386-52L400-38Q374-32 352-40T304-40Z"/>'
- '<path class="c-ink" d="M294-70Q300-78 306-70L311 470H289Z"/><rect class="c-ink" x="-26" y="-16" width="652" height="11" rx="5"/><path class="bt-lace" d="'+''.join(f'M{x}-12V6' for x in range(12,600,48))+'"/>')
-def hull(side,keel,rail):
-    wave=lambda x,y,n:f'M{x} {y}'+'q-23.5 9-47 0'+'t-47 0'*(n-1)
-    return ('<path class="bt-shade" d="M56 104H662Q640 122 560 126H150Q80 122 56 104Z"/>'
-     f'<path class="{side}" d="M-18-52L-4-56C10-14 56 10 150 17C300 27 480 25 590 8C648-2 680-32 702-88L718-84C714-20 692 42 640 94{wave(640,94,12)[7:]}C32 62 0 12-18-52Z"/>'
-     f'<path class="{keel}" d="M22 40Q160 66 350 66T684 34Q668 66 640 94{wave(640,94,12)[7:]}Q42 70 22 40Z"/>'
-     '<path class="bt-seam" d="M2 6Q60 36 200 43T500 42T700-6"/>'
-     f'<path class="bt-rail {rail}" d="M-14-52C4-6 56 17 150 24C300 34 480 32 592 15C654 4 688-26 710-84"/>'
-     '<circle class="bt-ring" cx="142" cy="50" r="15"/><path class="bt-band" d="M142 32v8M142 60v8M124 50h8M152 50h8"/>'
-     f'<path class="bt-foam" d="{wave(668,99,13)}M40 112h70M520 114h96M250 117h54"/>')
-BOATS=(('c-deep','c-ink','on-gold'),('c-coral','c-deep','on-cream'),('c-cream','c-coral','on-ink'),('c-ink','c-coral','on-gold'),('c-cream','c-deep','on-ink'),('c-coral','c-cream','on-gold'))
 
 # --- Sections ---------------------------------------------------------------
 
@@ -151,17 +131,15 @@ def tell():
     story=''.join(f'<span class="peek"><img {small(b,560,PEEK)} loading="lazy" alt=""></span> ' if isinstance(b,int) else words(b) for b in STORY)
     return f'<section class="tell" data-tone="light"><p class="ho-by">The picture above is an illustration, not a photo of one real beach.</p><p class="say">{story}</p><p class="say">{words(STORY_END)}</p></section>'
 
-def sail():
-    items=''.join(f'''<li><a class="ship" href="{url}.html" tabindex="-1" aria-hidden="true">{art('rig','0 0 600 400',RIG)}<img src="{pic}.webp" loading="lazy" alt="">{art('hull','0 0 700 110',hull(*BOATS[i]))}</a>
-<div class="note"><p class="when">{when}</p><h3>{title}</h3><p>{text}</p><a class="more" href="{url}.html">Read about {place or title}</a>{'<small class="bt-eg">Example photo, not taken in the Andamans</small>' if pic==59 else ''}</div></li>''' for i,(pic,when,title,text,url,place) in enumerate(STOPS))
-    coast=ridge(1600,90,[(180,34,150),(420,56,130),(1180,40,170),(1440,54,130)],31,(5,11),7)
-    return f'''<section class="sail" id="day" data-tone="light"><div class="pin">
-<div class="sky" aria-hidden="true"></div>{stars(9,40,58)}<div class="sol" aria-hidden="true"></div><p class="hour" aria-hidden="true"></p>
-{art('coast','0 0 1600 90',f'<path d="{coast}"/>')}
-<canvas class="water" aria-hidden="true"></canvas>
-<h2 class="sail-title">Sail through a day</h2>
-<ol class="log">{items}</ol>
-{art('bow','0 0 600 300',BOW)}
+def swing():
+    """A traveller on a swing that hangs from the sun. With every swing the rope wipes the next photo in: home.js draws and moves it all.
+    Each photo has a wide copy and one for phones in dist/day."""
+    items=''.join(f'''<li data-gear="{gear}" data-sun="{sun}"{f' style="--at:{STOP_VIEW[pic]}"' if pic in STOP_VIEW else ''}><picture><source media="(max-aspect-ratio:1/1)" srcset="day/{pic}-tall.webp"><img src="day/{pic}.webp" loading="lazy" alt="{seen}"></picture>
+<div class="sw-card"><p class="sw-when"><b>{when}</b> <span>{i+1} of {len(STOPS)}</span></p><h3>{title}</h3><div class="sw-say"><p>{text}</p>{'<small>Example photo, not taken in the Andamans</small>' if pic==59 else ''}</div><a class="btn fill" href="{url}.html">Read about {place or title}</a></div></li>''' for i,(pic,when,title,text,url,place,gear,sun,seen) in enumerate(STOPS))
+    return f'''<section class="swing" id="day" data-tone="light"><div class="pin">
+<div class="sw-hello"><h2>Swing through a day</h2><p>Six places in the islands, from sunrise to sunset.</p></div>
+<ol class="sw-days">{items}</ol>
+<i class="sw-cut" aria-hidden="true"></i><i class="sw-sheet" aria-hidden="true"></i><div class="sw-ride" aria-hidden="true"><svg></svg></div><div class="sw-sun" aria-hidden="true"><i></i><b></b></div>
 </div></section>'''
 
 def chart(counts,pages):
@@ -283,4 +261,4 @@ def night(places):
 
 def home(places,catalog,links,areas,slug):
     counts={k:sum(p[1]==k for p in places) for k,*_ in areas};pages={k:slug(n)+'.html' for k,n,*_ in areas}
-    return rise(catalog,links)+tell()+sail()+chart(counts,pages)+days(catalog,links)+reef()+year()+know()+night(places)
+    return rise(catalog,links)+tell()+swing()+chart(counts,pages)+days(catalog,links)+reef()+year()+know()+night(places)

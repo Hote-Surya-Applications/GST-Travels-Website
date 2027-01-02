@@ -4,9 +4,6 @@
  /* Pale and darker peach, big letters */
  --peach:color-mix(in oklab,var(--coral) 14%,var(--gold));--ember:color-mix(in oklab,var(--coral) 34%,var(--gold));
  --front:var(--gold);--on-front:var(--ink);--word:var(--coral);
- /* Sunset: the sky's last two colours, then the water's */
- --dusk:color-mix(in oklab,var(--gold) 46%,var(--coral));--late:color-mix(in oklab,var(--coral) 34%,var(--deep));
- --flood:color-mix(in oklab,var(--coral) 52%,var(--deep));--abyss:color-mix(in oklab,var(--deep) 58%,var(--ink));
  /* Map and trips. If --map is dark, set MAP_TONE in templates/home.py to 'dark' and rebuild */
  --map:var(--mint);--on-map:var(--ink);--shoal:var(--gold);--land:color-mix(in oklab,var(--coral) 21%,var(--gold));--land-on:var(--coral);--land-off:var(--land);
  --map-title:var(--title);--note:var(--coral-ink);
@@ -74,41 +71,54 @@ html:not(.live) .ho-wake{display:none}
 .peek.shut{clip-path:inset(0 100% 0 0 round .4em)}
 .peek img{width:100%;height:100%;object-fit:cover;display:block}
 
-/* 3. Sail through a day */
-.sail{--hz:62svh;background:var(--gold);color:var(--ink)}
-.live .sail{height:660vh;height:660lvh}
-.log{list-style:none;margin:0;padding:0}
-.home .note h3{font-size:var(--lg)}
-.when{font-weight:700}
-.ship{display:block;position:relative;transition:none}
-.ship img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;position:relative;border:.5em solid var(--white);border-radius:10px 10px 16px 16px}
-.home main .hull{display:block;position:relative;overflow:visible;width:112%;margin:-1px 0 0 -6%}
-.home main .rig{position:absolute;overflow:visible;left:0;top:0;width:100%}
-.log li:nth-child(odd) :is(.rig,.hull){transform:scaleX(-1)} /* every second boat sails the other way */
-.bt-line,.bt-seam,.bt-rail,.bt-rope,.bt-lace,.bt-ring,.bt-band,.bt-foam{fill:none;stroke:var(--ink);stroke-linecap:round}
-.bt-line{stroke-width:2.5}.bt-seam{stroke-width:2.5;opacity:.3}.bt-lace{stroke-width:5}.bt-rope{stroke:var(--cream);stroke-width:6}
-.bt-rail{stroke-width:9}.on-gold{stroke:var(--gold)}.on-cream{stroke:var(--cream)}.on-ink{stroke:var(--ink)}
-.bt-ring{stroke:var(--white);stroke-width:9}.bt-band{stroke:var(--coral);stroke-width:7;stroke-linecap:butt}.bt-foam{stroke:var(--white);stroke-width:4;opacity:.75}.bt-shade{fill:var(--ink);opacity:.13}
-.bt-flag{fill:var(--coral);transition:fill .6s}.sail[data-tone=dark] .bt-flag{fill:var(--gold)}.sail[data-tone=dark] .bt-line{stroke:var(--gold)}
-html:not(.live) .sail .pin{height:auto;padding:12svh var(--edge)}
-html:not(.live) .sail .pin>*{position:relative}
-html:not(.live) .sail :is(.sky,.stars,.sol,.hour,.water,.coast,.bow){display:none}
-html:not(.live) .log{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:calc(56px + 3.4em) 40px;margin-top:calc(40px + 3.4em)}
-html:not(.live) .ship{width:86%;margin:0 7%}html:not(.live) .note{margin-top:22px}html:not(.live) .note h3{font-size:var(--md);margin:.2em 0}
-.live .sky,.sail .stars{inset:0}.sail .stars{opacity:0}
-.live .sol{left:0;top:0;width:20svh;height:20svh;border-radius:50%;background:var(--gold);will-change:transform}
-.live .hour{left:0;top:0;font:900 clamp(1.25rem,3.5svh,2.3rem)/1 var(--display);white-space:nowrap;color:var(--ink)}
-.home main .coast{left:-7%;width:116%;min-width:1100px;top:var(--hz);translate:0 -96%}
-.live .water{left:0;right:0;top:var(--hz);bottom:0;width:100%;height:calc(100% - var(--hz))}
-.live .sail-title{left:0;right:0;top:24svh;text-align:center;z-index:2;padding:0 var(--edge)}
-.live .log{inset:0}
-.live .ship{position:absolute;left:0;top:0;width:min(43vw,74svh);transform-origin:50% 100%;will-change:transform}
-.live .note{position:absolute;top:12.5svh;left:var(--edge);width:32vw}
-.note>p{max-width:23em}
-.live li:nth-child(odd) .note{left:auto;right:var(--edge)}
-.live .note h3{margin:.12em 0 .28em}
-.live .note .more{margin-top:.5em}.bt-eg{display:block;font-size:.8em;margin-top:.3em}
-.home main .bow{left:50%;bottom:calc(var(--bar)*.5 - 3svh);width:min(38vw,64svh);margin-left:max(-19vw,-32svh);transform-origin:50% 100%;z-index:30}
+/* 3. Swing through a day. A traveller swings from the sun, and the rope wipes the next photo in (home.js draws and moves it).
+   --r: half the width of the sun */
+.swing{--r:min(14.5svh,11vw);--skin:#9c5a3c;--straw:color-mix(in oklab,var(--gold) 60%,var(--skin));background:var(--lagoon);color:var(--ink)}
+.live .swing{height:590vh;height:590lvh}
+.sw-days{list-style:none;margin:0;padding:0}
+.home main .sw-hello h2{color:var(--title);font-size:min(14.4vw,26svh);line-height:.84;padding-bottom:.11em}
+.sw-hello p{font-weight:600;font-size:1.16em}
+.sw-card{background:var(--cream);border-radius:22px;padding:1.3em 1.7em 1.6em}
+.sw-when{display:flex;justify-content:space-between;gap:1em;font-weight:700;color:var(--coral-ink)}
+.home main .sw-card h3{font-size:min(3.75vw,8.4svh);color:var(--title);margin:.1em 0 .2em}
+.sw-card small{display:block;font-size:.8em;margin-top:.5em}
+.sw-card .btn{margin-top:1em}
+html:not(.live) .swing .pin{height:auto;padding:12svh var(--edge)}html:not(.live) .swing .pin>*{position:relative}
+html:not(.live) :is(.sw-cut,.sw-sheet,.sw-ride,.sw-sun){display:none}
+html:not(.live) .sw-hello p{margin-top:1em}
+html:not(.live) .sw-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:26px;margin-top:44px}
+html:not(.live) .sw-days li{background:var(--cream);border-radius:22px;overflow:hidden}html:not(.live) .sw-days img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}html:not(.live) .sw-card h3{font-size:var(--md)!important}
+.live .sw-hello{left:45vw;right:var(--edge);top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:1.5em;padding-top:9svh}
+.live .sw-days{inset:0}
+.live .sw-days li{position:absolute;inset:0}
+.live .sw-days picture{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;will-change:clip-path}
+.live .sw-days img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%);will-change:transform}
+/* days out of sight; their links stay there for the keyboard (home.js brings the day to the link) */
+.live .sw-days .out{visibility:hidden}.live .sw-days .out .btn{visibility:visible;opacity:0}
+/* computers: the cards hang beside the sun, where the photos have only sky or leaves */
+.live .sw-card{position:absolute;left:var(--edge);top:max(104px,13svh);width:38vw;display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 2em;box-shadow:0 1em 3em #35070f47;pointer-events:none;z-index:4}.live .sw-card.on{pointer-events:auto}
+.live .sw-card>:is(.sw-when,h3){flex:0 0 100%}.live .sw-say{flex:1 1 13em}
+.sw-sheet{display:none}.sw-ride,.sw-sun{z-index:3} /* the cards stand in front of the traveller, the sheet on phones behind */
+.live .sw-days li:nth-child(even) .sw-card{left:auto;right:var(--edge)}
+.sw-cut{left:50%;top:0;width:8px;height:220vmax;margin-left:-4px;background:var(--cream);transform-origin:50% 0;will-change:transform}
+.sw-ride{left:50%;top:0;width:0;height:100svh;transform-origin:0 0;pointer-events:none;will-change:transform}
+.home main .sw-ride svg{position:absolute;overflow:visible;max-width:none}
+.sw-sun{left:50%;top:0;width:calc(var(--r)*2);height:var(--r);margin-left:calc(var(--r)*-1);border-radius:0 0 999px 999px;background:var(--gold);box-shadow:0 0 0 calc(var(--r)*.1) #ffe5bf66,0 0 0 calc(var(--r)*.23) #ffe5bf33;pointer-events:none}
+.sw-sun:before{content:'';position:absolute;left:6%;right:6%;bottom:12%;height:176%;border-radius:50%;border:2px solid #35070f26;clip-path:inset(50% 0 -2px)}
+.sw-sun b{position:absolute;left:0;right:0;top:20%;text-align:center;font:900 calc(var(--r)*.33)/1 var(--display);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sw-sun i{position:absolute;left:50%;top:0;width:0;height:88%;transform-origin:0 0}
+.sw-sun i:after{content:'';position:absolute;left:-.5em;top:calc(100% - .5em);width:1em;height:1em;border-radius:50%;background:var(--coral);font-size:clamp(11px,calc(var(--r)*.1),20px)}
+/* the traveller: flat colours and a pale edge like cut paper */
+.home main .sw-ride :is(.sw-fold,.sw-face,.sw-strap,.sw-lace,.sw-sash,.sw-grip,.sw-tube,.sw-tip,.sw-strip,.sw-shine,.sw-rope,.sw-twist,.sw-trim,.sw-rib,.sw-chin){fill:none;stroke-linecap:round}
+.home main .sw-ride .sw-skin{fill:var(--skin)}.home main .sw-ride .far{fill:color-mix(in oklab,var(--skin) 78%,var(--ink))}
+.home main .sw-ride .sw-red{fill:var(--coral)}.home main .sw-ride .sw-shade{fill:color-mix(in oklab,var(--coral) 62%,var(--deep))}
+.home main .sw-ride .sw-dark{fill:var(--ink)}.home main .sw-ride .sw-gold{fill:var(--gold)}.home main .sw-ride .sw-pale{fill:var(--cream)}.home main .sw-ride .sw-straw{fill:var(--straw)}.home main .sw-ride .sw-seat{fill:#6d3a22}.home main .sw-ride .sw-glass{fill:var(--deep)}
+.sw-fold{stroke:var(--deep);stroke-width:2;opacity:.5}.sw-face{stroke:var(--ink);stroke-width:1.5}.sw-grip{stroke:var(--ink);stroke-width:1.3;opacity:.45}.sw-strap{stroke:var(--coral);stroke-width:4}
+.home main .sw-ride .sw-sash{stroke:var(--gold);stroke-width:6.5;stroke-linecap:butt}.home main .sw-ride .sw-lace{stroke:var(--deep);stroke-width:4;stroke-linecap:butt}
+.sw-tube{stroke:var(--gold);stroke-width:5}.sw-tip{stroke:var(--coral);stroke-width:5.5}.sw-strip{stroke:var(--deep);stroke-width:5}.sw-shine{stroke:var(--cream);stroke-width:2;opacity:.7}.sw-trim{stroke:var(--gold);stroke-width:3}.sw-rib{stroke:var(--straw);stroke-width:2.5}.sw-chin{stroke:var(--deep);stroke-width:3}
+.sw-rope{stroke:var(--straw);stroke-width:5.5}.sw-rope.far{stroke:color-mix(in oklab,var(--gold) 22%,var(--skin))}.home main .sw-ride .sw-twist{stroke:var(--gold);stroke-width:2.4;stroke-dasharray:4 6;stroke-linecap:butt}
+.home main .sw-ride .sw-rim *{fill:var(--cream);stroke:var(--cream);stroke-width:9;stroke-linejoin:round;stroke-linecap:round;opacity:1}
+.home main .sw-ride .sw-rim :is(.sw-rope,.sw-tube,.sw-tip,.sw-chin){fill:none;stroke-width:14}.home main .sw-ride .sw-rim .sw-edge{fill:none}
 
 /* 4. The chart */
 .chart{position:relative;z-index:1;background:var(--map);color:var(--on-map)}.chart .edge{color:var(--map)}
@@ -279,10 +289,19 @@ html:not(.live) .slab-in{min-height:0;padding-block:90px}
  .home main .ho-price{padding:0 0 0 .35em;border:0;font-size:.86em}.ho-price b{font-size:2.5em}.ho-price.long b{font-size:1.65em}
  .offer .btn.line{display:none}.ho-pick .btn{padding-inline:1.7em;min-height:50px}
  .say{font-size:min(12.4vw,7.6svh)}
- .sail{--hz:64svh;--note:11svh}.live .sail{height:560lvh}
- .live .ship{width:min(80vw,50svh,95svh - 326px)}.log li:nth-child(even) .bt-flag{transform:translateX(600px) scaleX(-1)}
- .live .note,.live li:nth-child(odd) .note{left:20px;right:20px;width:auto;top:var(--note)}
- .home main .bow{width:62vw;margin-left:-31vw;bottom:calc(var(--bar) - 7svh)}
+ .swing{--r:min(25vw,13.5svh)}.live .swing{height:540lvh}
+ .live .sw-hello{left:20px;right:20px;justify-content:flex-end;padding:0 0 4svh;gap:.7em}.home main .sw-hello h2{font-size:min(15.2vw,12svh)}
+ /* the sheet with the words stands still: the rope wipes the photo above it, and the words change when it has passed the middle */
+ .live .sw-days picture{height:calc(100% - var(--sheet,40%) + 34px)}.live .sw-days img{object-position:50% 50%}
+ .live .sw-sheet{display:block;left:0;right:0;bottom:0;height:var(--sheet,40%);z-index:1;border-radius:26px 26px 0 0;background:var(--cream);box-shadow:0 -6px 30px #35070f33;will-change:transform}
+ .live .sw-card,.live .sw-days li:nth-child(even) .sw-card{left:0;right:0;width:auto;top:auto;bottom:0;z-index:2;min-height:var(--sheet,0);padding:1.15em 20px calc(var(--bar) + 18px);background:none;box-shadow:none;flex-flow:column;align-items:stretch}
+ .live .sw-card>*,.live .sw-card>:is(.sw-when,h3){flex:none;opacity:0;translate:-22px;transition:opacity .15s,translate .15s}.live .sw-days li:nth-child(even) .sw-card:not(.on)>*{translate:22px}
+ .live .sw-card.on>*{opacity:1;translate:none;transition:opacity .28s .12s,translate .5s .12s cubic-bezier(.2,.8,.2,1)}
+ @media(min-width:600px){.home main .sw-hello h2{font-size:min(11.3vw,11svh)}.live .sw-card .btn{align-self:flex-start}}
+ .home main .sw-card h3{font-size:min(10.8vw,6.6svh)}.sw-card .btn{margin-top:.9em}.live .sw-card .btn{margin-top:auto}.live .sw-say{padding-bottom:.9em}
+ .sw-cut{width:5px;margin-left:-2.5px}
+ /* when the header slides in, the sun moves down below it, so the time can still be read */
+ .sw-sun{transition:translate .5s cubic-bezier(.6,0,.1,1)}.poster:has(header.solid:not(.away,.open)) .sw-sun{translate:0 68px}
  .live .chart{height:520lvh}
  .live .port,.live .chart-title{left:20px;right:20px;top:auto;bottom:calc(var(--bar) + 4svh);translate:none}
  .home .port h3{font-size:var(--lg)}.live .chart-title h2{font-size:var(--xl)}
@@ -325,10 +344,6 @@ html:not(.live) .slab-in{min-height:0;padding-block:90px}
  .ho-ask .acts{margin-top:16px}.ho-ask .btn,.ho-ask .btn.line{display:inline-flex;flex:1;justify-content:center;min-height:50px;padding-inline:1em}
  .ho-shade{display:block;position:absolute;left:calc(var(--sx)*-1);width:100vw;top:0;height:100%;background:linear-gradient(0deg,#02262df0 10%,#02262dc4 calc(var(--bar) + 25%),#02262d59 calc(var(--bar) + 36%),transparent calc(var(--bar) + 50%))}
 }
-/* Short phones */
-@media(max-aspect-ratio:1/1) and (max-height:640px){
- .sail{--hz:66svh;--note:9svh}.live .ship{width:min(80vw,50svh,100svh - 300px)}.live .note h3{margin:.06em 0 .18em}
-}
 /* Phones on their side */
 @media(max-height:540px) and (min-aspect-ratio:3/2){
 
@@ -336,7 +351,7 @@ html:not(.live) .slab-in{min-height:0;padding-block:90px}
  .poster header[data-tone=paper]:not(.solid,.open) .brand{background:var(--cream);box-shadow:0 0 0 8px var(--cream),0 4px 18px 8px #35070f1f} /* clouds are behind the logo here */
  .rise{--wt:84px;--dh:76px;--ww:min(50vw,(var(--wb) - 25svh)*2.45)}.offer{bottom:calc(var(--bar) + 10px)}.ho-trip p,.offer .btn.line{display:none}
  .ho-pick{grid-template-columns:auto minmax(0,1fr) auto auto;gap:.8em;padding:.5em}.ho-pick .acts{grid-column:auto}.ho-days button{min-width:3.6em;min-height:48px}.ho-days b{font-size:1.5em}.home main .ho-trip h2{font-size:1.25em;text-wrap:balance}.ho-steps small{display:none}.home main .ho-price{padding-left:.9em}.ho-price b{font-size:1.9em}.ho-price.long b{font-size:1.2em}
- .sail{--hz:74svh}.live .note{top:15svh;width:35vw;font-size:.92em;line-height:1.38}.live .note h3{font-size:9.6svh}.live .sail-title{top:32svh}
+ .swing{--r:19svh}.home main .sw-hello h2{font-size:22svh}.live .sw-hello{padding-top:17svh;gap:.8em}.sw-card{padding:.7em 1.1em .9em;border-radius:16px;font-size:.92em;line-height:1.38}.live .sw-card{top:20svh}.sw-card .btn{margin-top:.7em}
  .home .port h3{font-size:var(--lg)}.port .btn{margin-top:.8em}.snaps{margin-top:14px}.snaps img{width:29svh;border-width:4px}.snaps img:last-child{width:25svh;margin-top:8px}
  .slab-in{padding-top:40px}
  .reef-note{bottom:calc(var(--bar) + 5svh)}

@@ -32,6 +32,10 @@ page, the islands and the places: dist/poster.css and dist/poster.js. The
 colours come from the values at the top of dist/style.css.
 Visitors who turn on "reduce motion", or have no JavaScript, get the same
 content as a normal page without the moving scenes.
+"Swing through a day": the six places are the list STOPS in templates/home.py.
+Their photos are in dist/day, each one twice: wide for computers (59.webp) and
+nearly square for phones (59-tall.webp, 1300 by 1444 pixels). The traveller on
+the swing is drawn in dist/home.js.
 
 Destinations page
 The words and the order of the stamps are in templates/atlas.py. The places

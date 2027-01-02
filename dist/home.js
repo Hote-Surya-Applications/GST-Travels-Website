@@ -74,15 +74,6 @@ if(!live){q('.reef').dataset.tone='dark';poster.start();return}
 {const nums=all('.num'),near=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){near.disconnect();nums.forEach(n=>n.classList.add('near'))}},{rootMargin:'200% 0px'});all('.slab').forEach(s=>near.observe(s))}
 
 // ============================ Motion from here on ============================
-// palette as numbers, so scenes can blend between inks
-const probe=document.createElement('i');main.append(probe)
-const ink=Object.fromEntries(['cream','gold','ink','sea','coral','dusk','late','flood','abyss'].map(k=>{probe.style.color=`var(--${k})`;const c=getComputedStyle(probe).color,n=c.match(/[\d.]+/g).map(Number);return[k,c.startsWith('rgb')?n.slice(0,3):fromMix(probe,k)]}))
-probe.remove()
-function fromMix(el,k){const c=document.createElement('canvas').getContext('2d',{willReadFrequently:true});c.fillStyle=getComputedStyle(el).color;c.fillRect(0,0,1,1);return[...c.getImageData(0,0,1,1).data].slice(0,3)}
-const rgb=(c,a=1)=>`rgb(${c[0]|0} ${c[1]|0} ${c[2]|0}/${a})`
-const blend=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t))
-const along=(stops,p)=>{let i=1;while(i<stops.length-1&&p>stops[i][0])i++;const[a,A]=stops[i-1],[b,B]=stops[i];return blend(A,B,part(p,a,b))}
-
 // --- letters that float on the swell
 function floats(sel,{amp=.011,tilt=2.1}={}){
  const box=q(sel),set=all('.ltr',box).map((el,i)=>({el,i,y:0,v:0,a:0,w:0,out:'',air:false,wait:0}))
@@ -107,6 +98,9 @@ function floats(sel,{amp=.011,tilt=2.1}={}){
   }}
  return api
 }
+
+// Wake the drawing system before the first frame. Without this, Chrome often waits 150 ms in the first frame with the foam, and the page scores lower at Google
+{const c=document.createElement('canvas').getContext('2d',{willReadFrequently:true});c.fillRect(0,0,1,1);c.getImageData(0,0,1,1)}
 
 // --- 1. The bay from the air: the word comes up at once while the boat sails in. Scroll, and it takes you to the shore
 {
@@ -182,59 +176,110 @@ function floats(sel,{amp=.011,tilt=2.1}={}){
  },()=>{const top=el.getBoundingClientRect().top;edge=bits.map(b=>{const r=b.getBoundingClientRect();return r.top-top+r.height*.4+(r.left/vw)*r.height*.95})})
 }
 
-// --- 3. Sailing: photos stand on boats that pass by while the sun crosses the sky
+// --- 3. Swing through a day: a traveller swings from the sun, and the rope wipes the next photo over the one before
+// The drawing. Everything hangs from the seat: 0,0 is the middle of the seat, the rope runs up (-y), the traveller looks right (+x).
+// traveller(svg) returns a function that draws one position: a is the place on the way (-1 left end, 1 right end), dir the speed (-1 to the left, 1 to the right),
+// t the time in seconds, long the length of the rope and gear what the traveller wears
+function traveller(svg){
+ const R=Math.PI/180,f1=v=>v.toFixed(1),add=(p,q)=>[p[0]+q[0],p[1]+q[1]],mul=(p,k)=>[p[0]*k,p[1]*k],mid=(p,q,t=.5)=>[mix(p[0],q[0],t),mix(p[1],q[1],t)]
+ const down=d=>[Math.sin(d*R),Math.cos(d*R)] // a direction in degrees from straight down, + is forward
+ // a smooth line through points
+ const soft=(P,closed=true)=>{
+  const n=P.length,at=i=>closed?P[(i+n)%n]:P[clamp(i,0,n-1)],q=1/6;let d=`M${f1(P[0][0])} ${f1(P[0][1])}`
+  for(let i=0;i<(closed?n:n-1);i++){const a=at(i-1),b=at(i),c=at(i+1),e=at(i+2);d+=`C${f1(b[0]+(c[0]-a[0])*q)} ${f1(b[1]+(c[1]-a[1])*q)} ${f1(c[0]-(e[0]-b[0])*q)} ${f1(c[1]-(e[1]-b[1])*q)} ${f1(c[0])} ${f1(c[1])}`}
+  return d+(closed?'Z':'')
+ }
+ // an arm or a leg from a to b, thick at one end and thin at the other, and the place of its elbow
+ const limb=(a,b,r,s)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,w=Math.atan2(dy,dx),o=Math.acos(clamp((r-s)/l,-1,1)),p=(c,q,g)=>f1(c[0]+Math.cos(g)*q)+' '+f1(c[1]+Math.sin(g)*q);return`M${p(a,r,w+o)}A${r} ${r} 0 1 1 ${p(a,r,w-o)}L${p(b,s,w-o)}A${s} ${s} 0 0 1 ${p(b,s,w+o)}Z`}
+ const elbow=(a,b,l,m)=>{const dx=b[0]-a[0],dy=b[1]-a[1],D=Math.hypot(dx,dy),d=Math.min(D,l+m-.5),x=(l*l-m*m+d*d)/(2*d),h=Math.sqrt(Math.max(0,l*l-x*x));return[a[0]+dx/D*x-dy/D*h,a[1]+dy/D*x+dx/D*h]}
+ const parts=l=>l.split(' ').map(k=>{const[n,...c]=k.split('.');return`<path data-k="${n}" class="${c.map(x=>x==='far'?x:'sw-'+x).join(' ')}"/>`}).join('')
+ const head=`<g data-k="head"><path class="sw-dark" d="M-20 6Q-27-10-18-20Q0-31 15-18L10-2L2 4L-2 16Q-12 18-20 6Z"/><path class="sw-skin" d="M-7 2Q-4-16 14-17Q20-12 20-6Q20-3 22 0L26.500 6.500Q27 8.500 23.500 9L22.500 11.500Q25 13 22.800 15Q24 17 21.500 18.500Q21.500 25 14 25.500Q4 25-3 17Z"/><path class="sw-dark" d="M-10-14Q4-22 13-14Q7-2-1 1Q2 8-1 15Q-8 14-10 0Z"/><path class="sw-face" d="M12.500 1.500q3 2.200 5.500 .2M17 14.600q2.400 .6 4.600-.6"/><circle class="sw-gold" cx="-2.500" cy="12.500" r="2.600"/>
+<g data-g="hat"><path class="sw-gold" d="M-22-13Q-23-37-1-38Q21-38 21-14Z"/><path class="sw-red" d="M-22.300-13Q-22.800-18-22.200-22Q0-27 20.500-22.500Q21.300-18 21-14Z"/><path class="sw-gold" d="M-54-5Q-34-17-1-17T54-8Q56-5 52-5Q24-11-1-10T-50-1Q-56-1-54-5Z"/><path class="sw-straw" d="M-50-1Q-24-10-1-10T52-5Q26-4-1-4T-50-1Z"/></g>
+<g data-g="mask"><path class="sw-tube" d="M21 16Q17 26 4 24Q-9 20-10-2V-42"/><path class="sw-tip" d="M-10-42v-9"/><path class="sw-strip" d="M8-3L-22-9"/><path class="sw-gold" d="M8-11Q20-14 25-9Q31-2 30 6Q29 11 23 10Q10 11 8 4Q6-4 8-11Z"/><path class="sw-glass" d="M12-7.500Q20-9.500 23-6Q27 0 26.500 4.500Q25 7 21 6.500Q13 7 11.500 2.500Q10.500-3 12-7.500Z"/><path class="sw-shine" d="M15-4l3 7"/></g>
+<g data-g="helmet"><path class="sw-beam" style="fill:url(#sw-light)" d="M26-26L400-150V150L26-16Z"/><path class="sw-chin" d="M-9-8Q-8 16 9 25"/><path class="sw-gold" d="M-27-6Q-30-38 0-39Q28-39 27-9Q0-15-27-6Z"/><path class="sw-rib" d="M-14-35Q-20-22-18-9M0-39V-12M13-36Q18-24 17-11"/><path class="sw-straw" d="M-29-7Q0-17 34-10Q36-6 31-5Q0-10-27-1Q-31-3-29-7Z"/><circle class="sw-dark" cx="23" cy="-22" r="8.500"/><circle class="sw-pale" cx="25" cy="-22" r="5.200"/></g>
+<g data-g="flower"><path class="sw-dark" d="M-20-4Q-28-26-4-31Q16-32 19-13Q10-20-2-14Z"/><g transform="translate(-7 -8)">${[0,72,144,216,288].map(a=>`<path class="sw-gold" transform="rotate(${a})" d="M0 0Q-9-8-4-15Q0-18 4-15Q9-8 0 0Z"/>`).join('')}<circle class="sw-red" r="3.400"/></g></g></g>`
+ const LINES=/<path class="sw-(face|beam|shine|rib)"[^>]*>/g,EDGE='arm2 cloth leg2 hair seat leg skirt body top tails arm hand'.split(' ')
+ // the pale edge lies below the drawing: one thick line around all the parts, one around the ropes, and the head once more
+ svg.innerHTML=`<defs><radialGradient id="sw-light" gradientUnits="userSpaceOnUse" cx="25" cy="-22" r="330"><stop stop-color="#fff2db" stop-opacity=".8"/><stop offset=".4" stop-color="#fff2db" stop-opacity=".36"/><stop offset="1" stop-color="#fff2db" stop-opacity="0"/></radialGradient></defs><g class="sw-rim">${parts('ropes.rope edge.edge')+head.replace(LINES,'')}</g><g>${parts('rope2.rope.far arm2.skin.far cloth.shade fold2.fold trim2.trim leg2.skin.far hair.dark seat.seat leg.skin skirt.red fold.fold trim.trim body.skin top.red strap.strap vest.gold lace.lace sash.sash tails.gold')+head+parts('rope.rope twist.twist arm.skin hand.skin grip.grip')}</g>`
+ const el=Object.fromEntries(all('path[data-k]',svg).map(e=>[e.dataset.k,e])),heads=all('[data-k=head]',svg),gears=all('[data-g]',svg),now={};let worn
+ const set=(k,d)=>{if(now[k]!==d)el[k].setAttribute('d',now[k]=d)}
+ return({a,dir,t,long,gear})=>{
+  if(gear!==worn){worn=gear;for(const g of gears)g.style.display=g.dataset.g===(gear==='vest'?'hat':gear)?'':'none';el.vest.style.display=el.lace.style.display=gear==='vest'?'':'none'}
+  const sway=(s,p)=>Math.sin(t*s+p),out=clamp(.52+.4*a+.26*dir+.02*sway(1.3,0)),lean=17+9*a+5*dir // out: how far the legs are stretched
+  const H=[-19,-17],up=[-Math.sin(lean*R),-Math.cos(lean*R)],fw=[Math.cos(lean*R),-Math.sin(lean*R)],T=(u,v)=>add(H,add(mul(up,u),mul(fw,v))),P=(u,v)=>T(u,v).map(f1).join(' ')
+  const shin=mix(-38,70,out),thigh=mix(-3,13,out),leg=(g,lift,x)=>{
+   const h=add(H,[x,0]),k=add(h,[Math.cos((thigh+lift)*R)*84,-Math.sin((thigh+lift)*R)*84+3]),n=add(k,mul(down(shin+g),80)),p=(x,y)=>add(n,add(mul(down(shin+g+52),x),mul(down(shin+g-38),y)))
+   return{k,g:shin+g,d:limb(k,n,10.5,5.6)+soft([p(-4,-6),p(8,-5.5),p(20,-1.5),p(30,1.5),p(34,4.5),p(31,7),p(20,7),p(8,5.5),p(-3,7.5),p(-8.5,4),p(-8,-2)])}}
+  const near=leg(0,0,0),K=near.k;set('leg',near.d);set('leg2',leg(mix(10,-14,out),-2,4).d)
+  // the dress around the legs, and the part of it that falls behind the seat
+  const wind=-dir*14+sway(1.9,1)*2.4,gf=Math.max(near.g,-4)+8+wind*.4,gb=mix(Math.min(near.g,46)-18,18,out*.55)+wind,o=down((gf+gb)/2)
+  const hf=add(K,mul(down(gf),64)),hb=add(add(K,[-18,8]),mul(down(gb),mix(50,66,out))),hem=q=>add(mid(hf,hb,q),mul(o,7+4*Math.sin(q*9+t*2.2))),kt=add(K,[2,-15]),kf=add(K,mul(down(gf+68),15))
+  set('skirt',soft([T(30,12),T(13,18),add(mid(T(4,20),kt),[2,-3]),kt,kf,add(mid(kf,hf),mul(down(gf+90),2)),hf,hem(.22),hem(.5),hem(.78),hb,add(mid(hb,[26,3]),[mix(-4,2,out),out*7]),[26,3],[-24,1],T(-8,-20),T(8,-24),T(28,-16)]))
+  set('trim',soft([hf,hem(.22),hem(.5),hem(.78),hb].map((p,i)=>add(p,add(mul(o,-6),[i?0:-3,0]))),false))
+  const line=(p,g,l,c)=>{const q=add(p,mul(down(g),l));return`M${f1(p[0])} ${f1(p[1])}Q${f1((p[0]+q[0])/2+c)} ${f1((p[1]+q[1])/2)} ${f1(q[0])} ${f1(q[1])}`}
+  set('fold',line(add(K,[-7,2]),mix(gb,gf,.25),50,-3)+line(add(K,[2,-3]),mix(gb,gf,.62),55,2)+line(T(14,8),62,30,3)+line(T(12,-10),52,24,-3))
+  const c=-dir*44+sway(1.5,0)*5-5,c0=[-42,-8],c1=add(c0,mul(down(c*.5-8),32)),c2=add(c1,mul(down(c*.95+sway(2.1,2)*6),32)),c3=add(c2,mul(down(c*1.25+sway(2.1,1)*9),27)),b0=[14,3],b1=add(b0,mul(down(c*.45+3),25)),b2=add(b1,mul(down(c*.9+sway(2.1,1.4)*6),28)),b3=add(b2,mul(down(c*1.15+sway(2.1,.4)*9),22)),co=down(c*1.2),low=q=>add(mid(c3,b3,q),mul(co,5*Math.sin(q*12+t*2.6)))
+  set('cloth',soft([c0,c1,c2,c3,low(.25),low(.5),low(.75),b3,b2,b1,b0]));set('trim2',soft([c3,low(.25),low(.5),low(.75),b3].map(p=>add(p,mul(co,-6))),false))
+  set('fold2',soft([[-26,2],mid(c1,b1,.33),mid(c2,b2,.3),mid(mid(c2,b2,.3),mid(c3,b3,.3),.8)],false)+soft([[-4,4],mid(c1,b1,.68),mid(c2,b2,.64),mid(mid(c2,b2,.64),mid(c3,b3,.66),.8)],false))
+  // body, sash and arms
+  set('body',soft([T(106,5),T(96,7),T(86,10),T(74,15),T(60,10),T(58,-12),T(70,-16),T(82,-15),T(91,-11),T(106,-7)]))
+  set('top',soft([T(76,14),T(66,20),T(56,19),T(42,13),T(30,12),T(18,13),T(16,-18),T(32,-15),T(50,-17),T(64,-17.5),T(71,-14),T(75,0)]))
+  set('strap',`M${P(74,11)}Q${P(88,9)} ${P(91,-2)}Q${P(84,-14)} ${P(68,-15.5)}`);set('sash',`M${P(30,13)}Q${P(25,-2)} ${P(28,-16)}`)
+  const s=-dir*46-22+sway(2.4,1)*9,s0=T(28,-16),s1=add(s0,mul(down(s),18)),s2=add(s1,mul(down(s*1.2-6+sway(2.4,0)*10),17)),s3=add(s0,mul(down(s+26),15)),s4=add(s3,mul(down(s+14+sway(2.4,2)*10),14)),end=(y,z)=>soft([s0,add(y,[3,-2]),add(z,[4,1]),add(z,[-3,2]),add(y,[-3,2])])
+  set('tails',end(s1,s2)+end(s3,s4))
+  if(worn==='vest'){set('vest',soft([T(80,13),T(66,23),T(50,22),T(30,17),T(27,0),T(28,-19),T(50,-21),T(70,-20),T(84,-13),T(82,0)]));set('lace',`M${P(62,23)}L${P(60,-20)}M${P(44,20)}L${P(42,-20)}`)}
+  const A=T(85,-2),h=[4,-121],A2=T(86,4),h2=[-2,-133],E=elbow(A,h,46,43),E2=elbow(A2,h2,46,43)
+  set('arm',limb(A,E,8.4,6)+limb(E,h,6,4.2));set('arm2',limb(A2,E2,8,5.8)+limb(E2,h2,5.8,4.4)+limb(add(h2,[0,-4]),add(h2,[0,5]),6,6))
+  set('hand',soft([[-7,-7],[2,-9],[7,-5],[7,4],[4,9],[-3,9],[-7,4]].map(p=>add(h,p))));set('grip','M-3-124h8M-3-119.500h8M-2-115.500h7')
+  // head and hair
+  const C=add(T(105,-1),mul(down(180-6+lean*.5),19)),turn=a*17-4,tc=Math.cos(turn*R),ts=Math.sin(turn*R),on=(x,y)=>[C[0]+x*tc-y*ts,C[1]+x*ts+y*tc]
+  for(const e of heads)e.setAttribute('transform',`translate(${f1(C[0])} ${f1(C[1])}) rotate(${f1(turn)})`)
+  const w=-dir*38-6+sway(1.7,.6)*4,w0=on(-19,-10),w1=add(w0,mul(down(w*.5-9),30)),w2=add(w1,mul(down(w+sway(2,0)*5),30)),w3=add(w2,mul(down(w*1.2+6+sway(2,-1)*8),26)),v0=on(2,13),v1=add(v0,mul(down(w*.5-16),20)),v2=add(v1,mul(down(w*.9-4+sway(2,0)*5),24))
+  set('hair',soft([on(-6,-18),w0,w1,w2,w3,add(mid(w3,v2),[1,-3]),v2,v1,v0]))
+  set('seat','M-41-.5H30Q33-.5 33 2.500V5Q33 8 30 8H-41Q-44 8-44 5V2.500Q-44-.5-41-.5Z');set('rope2',`M-5 4L-3-${long}`);set('rope',`M4 11L2-${long}M0 13h8M1 17h6`);set('twist',`M4 8L2-${long}`)
+  set('ropes',now.rope2+now.rope);set('edge',EDGE.map(k=>now[k]).join('')+(worn==='vest'?now.vest:''))
+ }
+}
 {
- const el=q('.sail'),stage=q('.pin',el),sky=q('.sky',el),sol=q('.sol',el),hour=q('.hour',el),coast=q('.coast',el),title=q('.sail-title',el),bow=q('.bow',el),stars=q('.stars',el)
- const ships=all('.ship',el),notes=all('.note',el),canvas=q('.water',el),pen=canvas.getContext('2d'),N=ships.length
- const FAR=-.85,END=N-1+.62,skyInk=[[0,ink.gold],[.09,ink.cream],[.6,ink.cream],[.78,ink.dusk],[.87,ink.coral],[.94,ink.late],[1,ink.ink]],seaInk=[[0,ink.sea],[.68,ink.sea],[.86,ink.flood],[.97,ink.abyss],[1,ink.abyss]]
- const waves=Array.from({length:120},(_,i)=>({x:(Math.random()-.5)*3.4,z:Math.random(),w:mix(.5,1.5,Math.random()),k:i}))
- let W,H,hz,D,shown,deck,noon,room,unit // on phones the sun climbs to the gap between the words and the boat
- const place=g=>{const i=Math.floor(g),f=g-i;return i+f-.84*Math.sin(2*Math.PI*f)/(2*Math.PI)}
- scene('.sail',(p,t,dt,into)=>{
-  const g=mix(FAR,END,p),cam=place(g),day=part(g,FAR+.12,N-1+.3)
-  const skyC=along(skyInk,day),seaC=along(seaInk,day),alt=Math.sin(Math.PI*clamp(day*1.02-.005))
-  sky.style.background=rgb(skyC);put(stars,'opacity',part(g,N-.86,N-.5))
-  const dark=day>.84;el.dataset.tone=dark?'dark':'light';stage.style.color=dark?rgb(ink.cream):''
-  // the sun tells the time. It shifts a little each time the boat turns towards the next stop
-  const turn=Math.cos(Math.PI*g)*.038,size=mix(vh*.3,small?Math.max(84,Math.min(vh*.18,room-20)):vh*.18,Math.pow(alt,.6)),sx=vw*(small?.72:.5+turn),sy=mix(hz+size*.62,small?noon:hz*.14+size*.42,small?1-Math.pow(1-part(alt,0,.62),2):alt)
-  sol.style.transform=`translate3d(${sx-unit/2}px,${sy-unit/2}px,0) scale(${size/unit})`
-  const time=clock(mix(sun.rise,sun.set,clamp(day)));if(time!==shown)hour.textContent=shown=time
-  const roof=Math.min(...ships.map((s,i)=>{const z=(i-cam)*2.9,k=1/(1+z);return z<-.72?H:hz+H*.245*k-(ships[0].high+10)*k})) // the ropes of the nearest boat
-  hour.style.transform=`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0) translate(-50%,-50%)`;hour.style.opacity=small?part(roof-sy,4,18):part(hz-sy,vh*.035,vh*.085)
-  coast.style.color=rgb(blend(skyC,seaC,.62));coast.style.transform=`translateX(${((turn-day*.04)*100).toFixed(2)}vw)`
-  // boats
-  ships.forEach((s,i)=>{
-   const z=(i-cam)*2.9,k=1/(1+z)
-   if(z<-.8||z>9)return put(s,'visibility','hidden')
-   const side=(i%2?1:-1)*(small?.06:.245),rock=Math.sin(t*1.1+i*2)*.9
-   put(s,'visibility','');put(s,'zIndex',20-i)
-   s.style.transform=`translate3d(${vw/2+side*vw*k}px,${hz+H*.245*k}px,0) translate(-50%,-100%) scale(${k.toFixed(4)}) rotate(${rock.toFixed(2)}deg)`
-   put(s,'opacity',clamp((z+.78)/.16)*clamp((9-z)/2.5))
+ const el=q('.swing'),pin=q('.pin',el),days=all('.sw-days>li',el),views=days.map(d=>q('picture',d)),photos=days.map(d=>q('img',d)),cards=days.map(d=>q('.sw-card',d)),hello=q('.sw-hello',el),cut=q('.sw-cut',el),sheet=q('.sw-sheet',el),ride=q('.sw-ride',el),svg=q('svg',ride),sol=q('.sw-sun',el),hour=q('b',sol),hand=q('i',sol)
+ const N=days.length,END=N+.3,gear=['hat',...days.map(d=>d.dataset.gear)],light=[0,...days.map(d=>+d.dataset.sun)],FAR=6e3
+ const hold=g=>{const i=Math.floor(g),f=g-i;return i+f-.84*Math.sin(2*Math.PI*f)/(2*Math.PI)} // slower near each day, so there is time to read
+ let W,long,tilt,spots,pose,shown,was,skip,dir=0 // tilt: how far the swing goes to the left and to the right, in degrees
+ const lean=a=>a*(tilt[0]+tilt[1]+a*(tilt[1]-tilt[0]))/2
+ // sizes and the drawing wait until the section comes near: measuring while the page loads would slow it down
+ let old=true
+ const fit=()=>{
+  old=false;W=vw;el.style.removeProperty('--sheet');for(const e of[...cards,...views])put(e,'clipPath','none')
+  let H=ride.offsetHeight,k=H*.00153,L=H*.76,far=[.25,.25] // k: size of the traveller, L: from the top of the screen to the seat, far: the two ends, in parts of the width
+  if(small){const top=Math.min(...cards.map(c=>c.offsetTop));el.style.setProperty('--sheet',pin.offsetHeight-top+'px');k=Math.min((top-sol.offsetHeight)/360,W/450);L=top-76*k;far=[.19,.1]}
+  tilt=far.map(v=>Math.asin(Math.min(.66,W*v/L))*180/Math.PI);long=L/k+12;was=undefined;spots=cards.map(c=>[c.offsetLeft,c.offsetTop])
+  svg.setAttribute('viewBox',`-175 ${-L/k} 390 ${L/k+125}`);svg.style.cssText=`width:${390*k}px;height:${L+125*k}px;left:${-175*k}px;top:0`
+ }
+ scene('.swing',(p,t,dt,into)=>{
+  if(into<-vh*1.6)return
+  pose??=traveller(svg);if(old)fit()
+  // day i swings in over the one before it, from the left (side 1) or from the right (side -1); f says how far it has come
+  const g=hold(Math.min(N,p*END)),i=Math.min(N-1,Math.floor(g)),f=g-i,side=i%2?-1:1,a=-Math.cos(Math.PI*g),told=f>.5?i:i-1
+  const speed=(a-(was??a))/Math.max(dt,.008);was=a;dir+=(clamp(speed*1.15,-1,1)-dir)*Math.min(1,dt*6)
+  // the line between the two photos runs along the rope in the middle and hurries ahead of it at both ends
+  const turn=lean(a)+Math.sign(a)*(90-Math.abs(lean(Math.sign(a))))*Math.abs(a)**3,r=turn*Math.PI/180,dx=Math.sin(r)*FAR,dy=Math.cos(r)*FAR
+  const edge=(s,[l,o])=>{const nx=-dy*s*side,ny=dx*s*side;return`polygon(${[[-dx,-dy],[dx,dy],[dx+2*nx,dy+2*ny],[2*nx-dx,2*ny-dy]].map(c=>(W/2-l+c[0]).toFixed(1)+'px '+(c[1]-o).toFixed(1)+'px').join()})`} // the new side of the line (s 1) or the old one (s -1), for something that stands at l,o
+  days.forEach((d,n)=>{
+   const on=n===i&&f>0||n===i-1&&f<1;d.classList.toggle('out',!on);cards[n].classList.toggle('on',n===told);if(!on)return
+   put(views[n],'clipPath',n===i&&f<1?edge(1,[0,0]):'none')
+   if(!small)put(cards[n],'clipPath',f>0&&f<1?edge(n===i?1:-1,spots[n]):'none') // on phones the words stand still
+   photos[n].style.transform=`translate3d(${(-a*W*.016).toFixed(1)}px,0,0) scale(${(1.045+.05*Math.abs(g-n-1)).toFixed(4)})`
   })
-  notes.forEach((n,i)=>{const o=1-part(Math.abs(g-i),.2,.38);put(n,'opacity',o);put(n,'pointerEvents',o>.5?'':'none');if(o>.01)put(n,'transform',`translateY(${((i-g)*90).toFixed(1)}px)`)})
-  const tt=part(g,FAR+.02,-.42);put(title,'opacity',1-tt);put(title,'transform',`translateY(${-tt*vh*.16}px) scale(${1+tt*.12})`)
-  const speed=clamp(poster.speed/40,-1,1)
-  bow.style.transform=`translateY(${Math.sin(t*1.3)*.5+Math.abs(speed)*1.4}vh) rotate(${(Math.sin(t*.8)*1.1+speed*1.2).toFixed(2)}deg)`
-  // water
-  const h=H-hz;pen.setTransform(D,0,0,D,0,0);pen.fillStyle=rgb(seaC);pen.fillRect(0,0,W,h)
-  pen.fillStyle=rgb(blend(seaC,skyC,.34))
-  for(const o of waves){
-   const z=((o.z*7-cam*2.9)%7+7)%7,k=1/(.35+z),y=h*.36*k,w=vh*.075*o.w*k,x=W/2+o.x*W*.5*k
-   if(y<h+8&&x>-w&&x<W+w){const th=Math.max(1,3.4*k);pen.globalAlpha=clamp(k*1.5)*.85;pen.beginPath();pen.roundRect(x-w/2,y,w,th,th/2);pen.fill()}
-  }
-  // its reflection, only while part of the sun is above the horizon
-  const low=(1-part(alt,.1,.62))*part((hz-sy)/size+.5,0,.35)
-  if(low>0){
-   pen.fillStyle=rgb(ink.gold)
-   for(let j=0;j<20;j++){const f=j/19,y=Math.pow(f,1.5)*h*.94+3,w=size*mix(.92,.34,f)*(.62+.38*Math.sin(t*1.7+j*2.1)),th=mix(2,8,f);pen.globalAlpha=low*mix(.95,.5,f);pen.beginPath();pen.roundRect(sx-w/2+Math.sin(t+j)*5,y,w,th,th/2);pen.fill()}
-  }
-  pen.globalAlpha=1
- },()=>{
-  H=stage.offsetHeight;hz=coast.getBoundingClientRect().bottom-stage.getBoundingClientRect().top;hz=canvas.offsetTop;W=vw;D=Math.min(2,devicePixelRatio||1)
-  canvas.width=W*D;canvas.height=(H-hz)*D
-  ships[0].high=ships[0].offsetHeight;deck=hz+H*.245-ships[0].high;const words=Math.max(...notes.map(n=>n.offsetTop+n.offsetHeight));noon=(words+deck)/2;room=deck-words;unit=sol.offsetWidth
- })
- all('.more',el).forEach((a,i)=>reach(a,()=>at('.sail',(i-FAR)/(END-FAR))))
+  put(hello,'visibility',i?'hidden':'')
+  put(cut,'visibility',f>.002&&f<.998?'':'hidden');cut.style.transform=`rotate(${(-turn).toFixed(2)}deg)`
+  if(small){put(sheet,'visibility',g>.002?'':'hidden');put(sheet,'transform',`translateY(${i?0:(104-104*ease(part(f,0,.5))).toFixed(1)}%)`)}
+  const b=a+Math.sin(t*1.05)*.013 // never quite still
+  ride.style.transform=`rotate(${(-lean(b)).toFixed(3)}deg) scale(${(1+.05*(1-a*a)).toFixed(4)})`
+  if(!small||(skip=!skip))pose({a:b,dir,t,long,gear:gear[f>.5?i+1:i]}) // phones draw the traveller anew in every second frame, the swing itself moves in every one
+  const now=mix(light[i],light[i+1],f),time=clock(mix(sun.rise,sun.set,now));if(time!==shown)hour.textContent=shown=time
+  hand.style.transform=`rotate(${mix(76,-76,now).toFixed(2)}deg)`
+ },()=>{old=true})
+ all('a',el).forEach((e,n)=>reach(e,()=>at('.swing',(n+1)/END)))
 }
 
 // --- 4. The chart: north to south, one region at a time

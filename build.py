@@ -126,7 +126,7 @@ def version(m):
  return m[1]+m[2]+'?v='+hashlib.md5(f.read_bytes().replace(b'\r\n',b'\n')).hexdigest()[:8]+'"'
 # Photos that were replaced under their old name get a number too, or browsers keep showing the old one
 def fresh(s):
- return re.sub(r'(?<![\w/.-])((?:stamps/)?(?:27|57|59|61)\.webp|small/\d+-\d+\.webp)(?:\?v=\w+)?',lambda m:m[1]+'?v='+hashlib.md5((d/m[1]).read_bytes()).hexdigest()[:8],s)
+ return re.sub(r'(?<![\w/.-])((?:stamps/)?(?:27|57|59|61)\.webp|small/\d+-\d+\.webp|day/\d+(?:-tall)?\.webp)(?:\?v=\w+)?',lambda m:m[1]+'?v='+hashlib.md5((d/m[1]).read_bytes()).hexdigest()[:8],s)
 # main.js loads the two parts of the PDF itself
 f=d/'main.js';f.write_text(re.sub(r"(')(brochure(?:-data)?\.js)'",lambda m:version(m)[:-1]+"'",f.read_text(encoding='utf-8')),encoding='utf-8')
 for f in d.glob('*.html'):
